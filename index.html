@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DOPPEL by Innait — Learn who is right on Polymarket, and why</title>
-<meta name="description" content="DOPPEL learns who is right on Polymarket international and why — reconstructing operator strategies instead of copying their fills — then trades Polymarket US and Kalshi with that knowledge. Pre-launch: early access opens in cohorts.">
+<title>Innait — DOPPEL | Know who is right on Polymarket, and why</title>
+<meta name="description" content="DOPPEL is the flagship product of Innait. It learns who is right on Polymarket international and why — reconstructing operator strategies instead of copying their fills — then trades Polymarket US and Kalshi with that knowledge. Pre-launch: early access opens in cohorts.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,10 +13,11 @@
 <style>
   :root{
     --bg:#05080a; --bg-2:#070b0d;
-    --panel:#0a100d; --panel-2:#0c130f;
-    --line:#16302a; --line-soft:#10231e;
+    /* Surface ladder — each rung a small value step up, depth without shadow */
+    --panel:#0a100d; --panel-2:#0d130f; --panel-3:#111713;
+    --line:#1d3a32; --line-soft:#122720; --line-strong:#2a4a3f;
     --neon:#3dff9e; --neon-dim:#35c48d; --deep:#0b6e4f;
-    --ink:#e9f7ef; --body:#c3d6ca; --muted:#8fa89b;
+    --ink:#eefaf2; --body:#c3d6ca; --muted:#8fa89b;
     --red:#ff6b6b; --amber:#ffc24d;
     --font-display:"Space Grotesk","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
     --font-body:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
@@ -27,10 +28,13 @@
     --fs-h3:clamp(1.125rem,1.06rem + .35vw,1.3125rem);
     --fs-h2:clamp(1.75rem,1.4rem + 1.7vw,2.5rem);
     --fs-h1:clamp(2.375rem,1.55rem + 4.1vw,4.25rem);
+    --fs-lockup:clamp(3rem,1.4rem + 11vw,6.75rem);
     --section-y:clamp(4rem,3rem + 5vw,6.5rem);
     --hero-y:clamp(3.5rem,2.2rem + 6vw,6.5rem);
     --wrap-x:clamp(1.25rem,1rem + 2.5vw,2rem);
     --r-sm:10px; --r-md:14px; --r-lg:20px; --r-pill:999px;
+    --lift:inset 0 1px 0 rgba(255,255,255,.045);
+    --ease:cubic-bezier(.22,.61,.21,1);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth;scroll-padding-top:96px}
@@ -51,16 +55,19 @@
   .mono{font-family:var(--font-mono)}
   .kicker{font-family:var(--font-mono);font-size:.75rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--neon);margin:0 0 1rem}
   .kicker::before{content:"▸ "}
-  h1,h2,h3{font-family:var(--font-display);color:var(--ink);line-height:1.12;margin:0;letter-spacing:-.01em}
-  h2{font-size:var(--fs-h2);font-weight:700;margin-bottom:1rem}
-  h3{font-size:var(--fs-h3);font-weight:600}
+  .kicker .idx{color:var(--muted)}
+  h1,h2,h3{font-family:var(--font-display);color:var(--ink);margin:0}
+  h1{line-height:1.05;letter-spacing:-.03em}
+  h2{font-size:var(--fs-h2);font-weight:700;line-height:1.12;letter-spacing:-.02em;margin-bottom:1rem}
+  h3{font-size:var(--fs-h3);font-weight:600;line-height:1.25;letter-spacing:-.01em}
   .lede{font-size:var(--fs-lede);color:var(--body);max-width:44em}
   section{padding:var(--section-y) 0}
+  section.flush{padding-top:0}
   .sec-head{max-width:46em;margin-bottom:clamp(2rem,1.5rem + 2.5vw,3rem)}
   .sec-head p{color:var(--muted)}
 
   /* Scroll reveal — visible unless JS present AND observer runs */
-  html.js [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  html.js [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
   html.js [data-reveal].in{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -72,17 +79,17 @@
   /* ---------- Header ---------- */
   header.site{position:sticky;top:0;z-index:100;background:rgba(5,9,8,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line-soft)}
   .header-in{display:flex;align-items:center;gap:1.25rem;min-height:68px}
-  .brand{display:flex;align-items:baseline;gap:.6rem;text-decoration:none;flex:none}
-  .brand .word{font-family:var(--font-display);font-weight:700;font-size:1.375rem;letter-spacing:.14em;color:var(--ink)}
+  .brand{display:flex;align-items:baseline;gap:.65rem;text-decoration:none;flex:none}
+  .brand .word{font-family:var(--font-display);font-weight:700;font-size:1.4375rem;letter-spacing:.16em;color:var(--ink)}
   .brand .word b{color:var(--neon);font-weight:700;text-shadow:0 0 18px rgba(61,255,158,.55)}
-  .brand .by{font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .brand .by{font-family:var(--font-mono);font-size:.625rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);border-left:1px solid var(--line);padding-left:.65rem}
   .brand .by em{font-style:normal;color:var(--neon-dim)}
   nav.main{margin-left:auto}
   nav.main ul{display:flex;gap:.25rem;list-style:none;margin:0;padding:0}
-  nav.main a{display:inline-flex;align-items:center;min-height:44px;padding:.5rem .8rem;color:var(--body);text-decoration:none;font-size:.9375rem;font-weight:500;border-radius:var(--r-sm)}
+  nav.main a{display:inline-flex;align-items:center;min-height:44px;padding:.5rem .8rem;color:var(--body);text-decoration:none;font-size:.9375rem;font-weight:500;border-radius:var(--r-sm);transition:color .18s var(--ease),background .18s var(--ease)}
   nav.main a:hover{color:var(--neon);background:rgba(61,255,158,.06)}
-  .header-cta{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:.55rem 1.1rem;border-radius:var(--r-pill);background:var(--neon);color:#04120b;font-weight:700;font-size:.9375rem;text-decoration:none;box-shadow:0 0 22px rgba(61,255,158,.35)}
-  .header-cta:hover{background:#5cffb0}
+  .header-cta{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:.55rem 1.1rem;border-radius:var(--r-pill);background:var(--neon);color:#04120b;font-weight:700;font-size:.9375rem;text-decoration:none;box-shadow:0 0 22px rgba(61,255,158,.35);transition:background .18s var(--ease),box-shadow .18s var(--ease)}
+  .header-cta:hover{background:#5cffb0;box-shadow:0 0 30px rgba(61,255,158,.5)}
   .nav-toggle{display:none;margin-left:auto;background:transparent;border:1px solid var(--line);border-radius:var(--r-sm);width:48px;height:48px;cursor:pointer;padding:0}
   .nav-toggle span{display:block;width:22px;height:2px;background:var(--ink);margin:5px auto;transition:transform .25s ease,opacity .25s ease}
   .nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
@@ -90,6 +97,7 @@
   .nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
   @media (max-width:900px){
     .header-cta{display:none}
+    .brand .by{display:none}
     .nav-toggle{display:block}
     nav.main{position:absolute;left:0;right:0;top:100%;margin:0;background:rgba(6,11,10,.97);border-bottom:1px solid var(--line);padding:.5rem var(--wrap-x) 1rem}
     html.js nav.main{display:none}
@@ -100,22 +108,29 @@
   }
 
   /* ---------- Buttons ---------- */
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:52px;padding:.8rem 1.6rem;border-radius:var(--r-pill);font-weight:700;font-size:1rem;text-decoration:none;border:1px solid transparent;cursor:pointer}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:52px;padding:.8rem 1.6rem;border-radius:var(--r-pill);font-weight:700;font-size:1rem;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .18s var(--ease),box-shadow .18s var(--ease),border-color .18s var(--ease),color .18s var(--ease),transform .18s var(--ease)}
   .btn-primary{background:var(--neon);color:#04120b;box-shadow:0 0 28px rgba(61,255,158,.35)}
-  .btn-primary:hover{background:#5cffb0}
+  .btn-primary:hover{background:#5cffb0;box-shadow:0 0 38px rgba(61,255,158,.5)}
   .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
   .btn-ghost:hover{border-color:var(--neon-dim);color:var(--neon)}
   .cta-note{font-family:var(--font-mono);font-size:var(--fs-small);color:var(--muted);margin-top:.9rem;letter-spacing:.02em}
 
   /* ---------- Hero ---------- */
   .hero{padding:var(--hero-y) 0 clamp(3rem,2rem + 4vw,4.5rem);position:relative}
-  .hero h1{font-size:var(--fs-h1);font-weight:700;max-width:14em}
+  .hero-eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--font-mono);font-size:.6875rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);background:rgba(10,16,13,.7);border-radius:var(--r-pill);padding:.5rem .95rem;box-shadow:var(--lift)}
+  .hero-eyebrow b{color:var(--neon);font-weight:700}
+  .hero-eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--neon);box-shadow:0 0 10px rgba(61,255,158,.8);flex:none}
+  .product-lockup{font-family:var(--font-display);font-weight:700;font-size:var(--fs-lockup);line-height:1;letter-spacing:.05em;color:var(--ink);margin:1.6rem 0 0}
+  .product-lockup b{color:var(--neon);font-weight:700;text-shadow:0 0 34px rgba(61,255,158,.45)}
+  .lockup-spec{font-family:var(--font-mono);font-size:var(--fs-small);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:.9rem 0 0}
+  .lockup-spec .arr{color:var(--neon)}
+  .hero h1{font-size:var(--fs-h1);font-weight:700;max-width:14em;margin-top:2.6rem}
   .hero h1 .neon{color:var(--neon);text-shadow:0 0 26px rgba(61,255,158,.35)}
   .hero .sub{font-size:var(--fs-lede);max-width:40em;margin:1.4rem 0 0}
   .hero .sub strong{color:var(--ink)}
   .hero-ctas{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2.2rem}
   .chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:2.4rem;list-style:none;padding:0}
-  .chips li{font-family:var(--font-mono);font-size:var(--fs-small);color:var(--body);border:1px solid var(--line);background:rgba(10,16,13,.7);border-radius:var(--r-pill);padding:.45rem .85rem}
+  .chips li{font-family:var(--font-mono);font-size:var(--fs-small);color:var(--body);border:1px solid var(--line);background:rgba(10,16,13,.7);border-radius:var(--r-pill);padding:.45rem .85rem;box-shadow:var(--lift)}
   .chips li b{color:var(--neon);font-weight:700}
   .chips li.warn b{color:var(--amber)}
 
@@ -133,8 +148,8 @@
   /* ---------- Cards / grids ---------- */
   .grid-3{display:grid;gap:1.1rem;grid-template-columns:1fr}
   @media (min-width:760px){.grid-3{grid-template-columns:repeat(3,1fr)}}
-  .card{background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line-soft);border-radius:var(--r-lg);padding:1.6rem}
-  .card:hover{border-color:var(--line)}
+  .card{background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line-soft);border-radius:var(--r-lg);padding:1.6rem;box-shadow:var(--lift);transition:border-color .22s var(--ease),transform .22s var(--ease),background .22s var(--ease)}
+  .card:hover{border-color:var(--line-strong);transform:translateY(-2px)}
   .card .glyph{font-family:var(--font-mono);color:var(--red);font-size:.8125rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.9rem;display:block}
   .card h3{margin-bottom:.6rem}
   .card p{margin:0;color:var(--muted);font-size:.975rem}
@@ -143,14 +158,15 @@
   .steps{display:grid;gap:1.1rem;grid-template-columns:1fr}
   @media (min-width:760px){.steps{grid-template-columns:repeat(2,1fr)}}
   @media (min-width:1080px){.steps{grid-template-columns:repeat(5,1fr)}}
-  .step{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--r-lg);padding:1.4rem;position:relative}
+  .step{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--r-lg);padding:1.4rem;position:relative;box-shadow:var(--lift);transition:border-color .22s var(--ease),transform .22s var(--ease)}
+  .step:hover{border-color:var(--line-strong);transform:translateY(-2px)}
   .step .num{font-family:var(--font-mono);font-size:1.6rem;font-weight:700;color:var(--neon);text-shadow:0 0 16px rgba(61,255,158,.35);display:block;margin-bottom:.7rem}
   .step h3{margin-bottom:.5rem;font-size:1.0625rem}
   .step p{margin:0;color:var(--muted);font-size:.925rem}
   .step .tagline{font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;color:var(--neon-dim);display:block;margin-top:.9rem}
 
   /* ---------- Dossier ---------- */
-  .dossier{background:linear-gradient(180deg,#0b120e,#080d0a);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 44px rgba(61,255,158,.05)}
+  .dossier{background:linear-gradient(180deg,#0c130f,#080d0a);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--lift),0 24px 60px rgba(0,0,0,.5),0 0 44px rgba(61,255,158,.05)}
   .dossier-banner{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;background:rgba(255,194,77,.09);border-bottom:1px solid rgba(255,194,77,.35);color:var(--amber);font-family:var(--font-mono);font-size:var(--fs-small);letter-spacing:.06em;padding:.8rem 1.4rem;text-transform:uppercase}
   .dossier-body{padding:clamp(1.4rem,1rem + 2vw,2.2rem)}
   .dossier-head{display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-end;justify-content:space-between;border-bottom:1px solid var(--line-soft);padding-bottom:1.2rem;margin-bottom:1.2rem}
@@ -161,7 +177,7 @@
   .conf .big{font-size:1.75rem;color:var(--neon);font-weight:700}
   .conf .lbl{font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
   .dossier .table-scroll{overflow-x:auto}
-  .dossier table{width:100%;border-collapse:collapse;font-size:.9375rem}
+  .dossier table{width:100%;border-collapse:collapse;font-size:.9375rem;font-variant-numeric:tabular-nums}
   .dossier th{font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);text-align:left;padding:.6rem .7rem;border-bottom:1px solid var(--line)}
   .dossier td{padding:.85rem .7rem;border-bottom:1px solid var(--line-soft);vertical-align:top;color:var(--body)}
   .dossier td.cat{font-family:var(--font-mono);color:var(--ink);white-space:nowrap;font-size:.875rem}
@@ -173,13 +189,14 @@
   /* ---------- Venues / status ---------- */
   .grid-2{display:grid;gap:1.1rem;grid-template-columns:1fr}
   @media (min-width:820px){.grid-2{grid-template-columns:1fr 1fr}}
-  .venue{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--r-lg);padding:1.6rem}
+  .venue{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--r-lg);padding:1.6rem;box-shadow:var(--lift);transition:border-color .22s var(--ease),transform .22s var(--ease)}
+  .venue:hover{border-color:var(--line-strong);transform:translateY(-2px)}
   .venue .role{font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:.8rem;display:block}
   .venue.sensor .role{color:var(--amber)}
   .venue.exec .role{color:var(--neon)}
   .venue h3{margin-bottom:.6rem}
   .venue p{margin:0;color:var(--muted);font-size:.975rem}
-  .status-panel{background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(1.5rem,1.1rem + 2vw,2.4rem)}
+  .status-panel{background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(1.5rem,1.1rem + 2vw,2.4rem);box-shadow:var(--lift)}
   .status-list{list-style:none;margin:1.4rem 0 0;padding:0}
   .status-list li{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:baseline;justify-content:space-between;padding:.85rem 0;border-bottom:1px solid var(--line-soft)}
   .status-list li:last-child{border-bottom:none}
@@ -191,8 +208,32 @@
   .pill.zero{color:var(--amber);border:1px solid rgba(255,194,77,.5)}
   .pill.off{color:var(--muted);border:1px solid var(--line)}
 
+  /* ---------- Membership tiers ---------- */
+  .tiers{display:grid;gap:1.1rem;grid-template-columns:1fr;align-items:stretch}
+  @media (min-width:960px){.tiers{grid-template-columns:repeat(3,1fr)}}
+  .tier{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--r-lg);padding:1.7rem;display:flex;flex-direction:column;box-shadow:var(--lift);transition:border-color .22s var(--ease),transform .22s var(--ease)}
+  .tier:hover{border-color:var(--line-strong);transform:translateY(-2px)}
+  .tier.featured{background:linear-gradient(180deg,var(--panel-3),var(--panel-2));border-color:var(--neon-dim);box-shadow:var(--lift),0 0 44px rgba(61,255,158,.07)}
+  @media (min-width:960px){.tier.featured{transform:scale(1.02)}.tier.featured:hover{transform:scale(1.02) translateY(-2px)}}
+  .tier .tier-top{display:flex;align-items:center;justify-content:space-between;gap:.8rem;margin-bottom:.4rem}
+  .tier .tier-name{font-family:var(--font-mono);font-size:.8125rem;font-weight:700;letter-spacing:.22em;color:var(--ink)}
+  .tier.featured .tier-name{color:var(--neon)}
+  .tier .tier-badge{font-family:var(--font-mono);font-size:.625rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#04120b;background:var(--neon);border-radius:var(--r-pill);padding:.28rem .65rem;white-space:nowrap;box-shadow:0 0 16px rgba(61,255,158,.4)}
+  .tier h3{font-size:1.375rem;margin-bottom:.5rem}
+  .tier .tier-sub{color:var(--muted);font-size:.95rem;margin:0 0 1.2rem}
+  .tier .tier-price{font-family:var(--font-mono);font-size:var(--fs-small);color:var(--body);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);padding:.8rem 0;margin-bottom:1.2rem}
+  .tier .tier-price b{color:var(--neon);font-weight:700}
+  .tier ul{list-style:none;margin:0 0 1.6rem;padding:0;display:flex;flex-direction:column;gap:.6rem}
+  .tier li{color:var(--body);font-size:.9375rem;padding-left:1.45rem;position:relative;line-height:1.5}
+  .tier li::before{content:"+";position:absolute;left:0;font-family:var(--font-mono);color:var(--neon);font-weight:700}
+  .tier li.plus{color:var(--muted);font-family:var(--font-mono);font-size:.8125rem;letter-spacing:.04em;padding-left:0}
+  .tier li.plus::before{content:none}
+  .tier .btn{margin-top:auto;width:100%}
+  .tiers-note{font-family:var(--font-mono);font-size:var(--fs-small);color:var(--muted);margin-top:1.4rem;letter-spacing:.02em;max-width:62em}
+  .tiers-note b{color:var(--amber);font-weight:700}
+
   /* ---------- Access ---------- */
-  .access{background:linear-gradient(180deg,rgba(61,255,158,.05),rgba(11,110,79,.07));border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(1.6rem,1.2rem + 2.5vw,2.8rem)}
+  .access{background:linear-gradient(180deg,rgba(61,255,158,.05),rgba(11,110,79,.07));border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(1.6rem,1.2rem + 2.5vw,2.8rem);box-shadow:var(--lift)}
   .access .gets{display:grid;gap:1rem;grid-template-columns:1fr;margin:1.6rem 0 2rem}
   @media (min-width:820px){.access .gets{grid-template-columns:repeat(3,1fr)}}
   .get h3{font-size:1rem;margin-bottom:.4rem}
@@ -201,7 +242,8 @@
 
   /* ---------- FAQ ---------- */
   .faq{max-width:52em}
-  .faq details{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--r-md);margin-bottom:.7rem;padding:0 1.3rem}
+  .faq details{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--r-md);margin-bottom:.7rem;padding:0 1.3rem;box-shadow:var(--lift);transition:border-color .22s var(--ease)}
+  .faq details:hover{border-color:var(--line)}
   .faq summary{cursor:pointer;min-height:52px;display:flex;align-items:center;font-family:var(--font-display);font-weight:600;color:var(--ink);font-size:1.0625rem;list-style:none;padding:.4rem 0}
   .faq summary::-webkit-details-marker{display:none}
   .faq summary::after{content:"+";margin-left:auto;font-family:var(--font-mono);color:var(--neon);font-size:1.25rem;padding-left:1rem}
@@ -212,9 +254,12 @@
   footer.site{border-top:1px solid var(--line-soft);padding:3rem 0 7.5rem;background:var(--bg-2)}
   @media (min-width:960px){footer.site{padding-bottom:3rem}}
   .foot-grid{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-between;align-items:flex-start}
-  .foot-brand .word{font-family:var(--font-display);font-weight:700;font-size:1.25rem;letter-spacing:.14em;color:var(--ink)}
-  .foot-brand .word b{color:var(--neon);font-weight:700}
-  .foot-meta{font-family:var(--font-mono);font-size:var(--fs-small);color:var(--muted);margin-top:.5rem}
+  .foot-brand .word{font-family:var(--font-display);font-weight:700;font-size:1.375rem;letter-spacing:.16em;color:var(--ink)}
+  .foot-brand .word b{color:var(--neon);font-weight:700;text-shadow:0 0 16px rgba(61,255,158,.45)}
+  .foot-product{font-family:var(--font-mono);font-size:var(--fs-small);color:var(--muted);margin-top:.6rem}
+  .foot-product b{color:var(--ink);font-weight:700;letter-spacing:.1em}
+  .foot-product b i{font-style:normal;color:var(--neon)}
+  .foot-meta{font-family:var(--font-mono);font-size:var(--fs-small);color:var(--muted);margin-top:.4rem}
   .foot-meta a{color:var(--neon-dim);text-decoration:none}
   .foot-meta a:hover{color:var(--neon)}
   .foot-risk{color:var(--muted);font-size:var(--fs-small);max-width:62em;margin-top:2rem}
@@ -236,9 +281,9 @@
 
 <header class="site">
   <div class="wrap header-in">
-    <a class="brand" href="/" aria-label="DOPPEL by Innait — home">
-      <span class="word">DOPPE<b>L</b></span>
-      <span class="by">by <em>Innait</em></span>
+    <a class="brand" href="/" aria-label="Innait — home">
+      <span class="word">INN<b>AI</b>T</span>
+      <span class="by">Flagship · <em>DOPPEL</em></span>
     </a>
     <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Toggle navigation">
       <span></span><span></span><span></span>
@@ -248,8 +293,8 @@
         <li><a href="#thesis">Thesis</a></li>
         <li><a href="#how">How it works</a></li>
         <li><a href="#engine">The engine</a></li>
+        <li><a href="#plans">Membership</a></li>
         <li><a href="#status">Status</a></li>
-        <li><a href="#access">Early access</a></li>
       </ul>
     </nav>
     <a class="header-cta" href="mailto:hello@innait.ai?subject=DOPPEL%20early%20access">Request early access</a>
@@ -261,9 +306,11 @@
   <!-- ================= HERO ================= -->
   <div class="hero">
     <div class="wrap">
-      <p class="kicker">Polymarket intelligence · US execution</p>
+      <span class="hero-eyebrow"><span class="dot" aria-hidden="true"></span>Innait · Flagship product <b>001</b></span>
+      <div class="product-lockup" role="img" aria-label="DOPPEL">DOPPE<b>L</b></div>
+      <p class="lockup-spec">Polymarket intelligence <span class="arr">→</span> US-venue execution</p>
       <h1>Know who is right on Polymarket. <span class="neon">And why.</span></h1>
-      <p class="sub">DOPPEL learns which operators on Polymarket international are genuinely skilled — and reconstructs the rule behind their trades. Then it trades <strong>Polymarket US and Kalshi</strong> with that knowledge, <strong>in the same seconds</strong> the operators act.</p>
+      <p class="sub">DOPPEL is Innait's flagship product. It learns which operators on Polymarket international are genuinely skilled — and reconstructs the rule behind their trades. Then it trades <strong>Polymarket US and Kalshi</strong> with that knowledge, <strong>in the same seconds</strong> the operators act.</p>
       <p class="sub" style="margin-top:1rem">Copying a wallet makes you their exit liquidity. <strong>DOPPEL doesn't copy fills. It inverts the strategy</strong> — so you fire on the same trigger they do, not on their leftovers.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" href="mailto:hello@innait.ai?subject=DOPPEL%20early%20access">Request early access</a>
@@ -300,7 +347,7 @@
   <section id="problem">
     <div class="wrap">
       <div class="sec-head" data-reveal>
-        <p class="kicker">The problem</p>
+        <p class="kicker"><span class="idx">01 ·</span> The problem</p>
         <h2>Copy trading is a machine for donating money</h2>
         <p>Every wallet tracker and copy bot sells the same promise: see what the sharp money does, then do it too. The structure guarantees you lose. Three reasons, all mechanical:</p>
       </div>
@@ -326,10 +373,10 @@
   </section>
 
   <!-- ================= HOW IT WORKS ================= -->
-  <section id="how" style="padding-top:0">
+  <section id="how" class="flush">
     <div class="wrap">
       <div class="sec-head" data-reveal>
-        <p class="kicker">How DOPPEL works</p>
+        <p class="kicker"><span class="idx">02 ·</span> How DOPPEL works</p>
         <h2>Five stages between a stranger's fill and a strategy you can trust</h2>
         <p>Polymarket international is the deepest prediction market in the world — and the only one where every fill is public, with identity, about two seconds after it prints. DOPPEL turns that transparency into an engine.</p>
       </div>
@@ -369,10 +416,10 @@
   </section>
 
   <!-- ================= ENGINE / DOSSIER ================= -->
-  <section id="engine" style="padding-top:0">
+  <section id="engine" class="flush">
     <div class="wrap">
       <div class="sec-head" data-reveal>
-        <p class="kicker">The engine</p>
+        <p class="kicker"><span class="idx">03 ·</span> The engine</p>
         <h2>What a reconstruction looks like</h2>
         <p>This is the artifact DOPPEL produces for every operator it inverts: not a list of their trades, but the strategy itself — per category, with the confidence and the operating criteria attached. Judge the format for yourself.</p>
       </div>
@@ -424,10 +471,10 @@
   </section>
 
   <!-- ================= THESIS / VENUES ================= -->
-  <section id="thesis" style="padding-top:0">
+  <section id="thesis" class="flush">
     <div class="wrap">
       <div class="sec-head" data-reveal>
-        <p class="kicker">The thesis</p>
+        <p class="kicker"><span class="idx">04 ·</span> The thesis</p>
         <h2>One market knows. The other can't watch. You can.</h2>
         <p>The operators who are right on Polymarket international mostly can't trade Polymarket US or Kalshi. US traders can't trade international — but nothing stops them from reading it. That asymmetry is the whole business.</p>
       </div>
@@ -447,10 +494,10 @@
   </section>
 
   <!-- ================= STATUS ================= -->
-  <section id="status" style="padding-top:0">
+  <section id="status" class="flush">
     <div class="wrap">
       <div class="sec-head" data-reveal>
-        <p class="kicker">Status</p>
+        <p class="kicker"><span class="idx">05 ·</span> Status</p>
         <h2>We publish the gate, not promises</h2>
         <p>This category runs on win-rate screenshots and rented Lambos. DOPPEL runs on a gate: a strategy trades live only after it passes a preregistered paper trial, and only when the owner arms it. Here is exactly where things stand — the same panel we'd show an investor.</p>
       </div>
@@ -467,11 +514,66 @@
     </div>
   </section>
 
+  <!-- ================= MEMBERSHIP / TIERS ================= -->
+  <section id="plans" class="flush">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="kicker"><span class="idx">06 ·</span> Membership</p>
+        <h2>Three ways in, when the gate opens</h2>
+        <p>DOPPEL membership is built in three tiers, so you buy the layer you actually use — the atlas, the reconstructions, or the full desk. Membership opens with the first cohort; until then, every tier is a waitlist seat.</p>
+      </div>
+      <div class="tiers">
+        <article class="tier" data-reveal>
+          <div class="tier-top"><span class="tier-name">OBSERVER</span></div>
+          <h3>Read the atlas</h3>
+          <p class="tier-sub">Know who is actually skilled on Polymarket — and who is just loud.</p>
+          <p class="tier-price"><b>Founding pricing</b> — announced to the waitlist</p>
+          <ul>
+            <li>Operator leaderboards with point-in-time skill scores</li>
+            <li>Market flow digests — every fill labeled informed, neutral, or retail</li>
+            <li>Category heat maps across crypto windows and sports</li>
+            <li>The build log — gate results and status changes as they land</li>
+          </ul>
+          <a class="btn btn-ghost" href="mailto:hello@innait.ai?subject=DOPPEL%20early%20access%20%E2%80%94%20OBSERVER">Request early access</a>
+        </article>
+        <article class="tier featured" data-reveal>
+          <div class="tier-top"><span class="tier-name">OPERATOR</span><span class="tier-badge">The flagship tier</span></div>
+          <h3>Get the strategies</h3>
+          <p class="tier-sub">The full reconstruction — the rule, the criteria, the confidence — for every operator DOPPEL inverts.</p>
+          <p class="tier-price"><b>Founding pricing</b> — announced to the waitlist</p>
+          <ul>
+            <li class="plus">Everything in Observer, plus:</li>
+            <li>Full strategy reconstructions — rules, criteria, and confidence, per category</li>
+            <li>Complete operator dossiers: mechanism fingerprint and wallet-cluster map</li>
+            <li>New-reconstruction alerts the moment a new operator is inverted</li>
+            <li>Reconstruction updates when a rule decays, shifts, or is revised</li>
+          </ul>
+          <a class="btn btn-primary" href="mailto:hello@innait.ai?subject=DOPPEL%20early%20access%20%E2%80%94%20OPERATOR">Request early access</a>
+        </article>
+        <article class="tier" data-reveal>
+          <div class="tier-top"><span class="tier-name">DESK</span></div>
+          <h3>Run the gated feed</h3>
+          <p class="tier-sub">For traders who want the strategies that survive the gate — and the evidence behind every one.</p>
+          <p class="tier-price"><b>Founding pricing</b> — announced to the waitlist</p>
+          <ul>
+            <li class="plus">Everything in Operator, plus:</li>
+            <li>The gated strategy feed — every strategy that passes its preregistered gate, with the full trial record</li>
+            <li>Paper-trial results in real time: preregistrations, markouts, kill-rule status</li>
+            <li>Sentinel alerts — decay warnings and auto-demotions as they happen</li>
+            <li>Cohort briefings with the Innait desk</li>
+          </ul>
+          <a class="btn btn-ghost" href="mailto:hello@innait.ai?subject=DOPPEL%20early%20access%20%E2%80%94%20DESK">Request early access</a>
+        </article>
+      </div>
+      <p class="tiers-note" data-reveal><b>Nothing is billed today.</b> DOPPEL is pre-launch — there is no checkout and no charge. Founding pricing is announced to the waitlist before each cohort opens, and founding members keep the terms they join on.</p>
+    </div>
+  </section>
+
   <!-- ================= EARLY ACCESS ================= -->
-  <section id="access" style="padding-top:0">
+  <section id="access" class="flush">
     <div class="wrap">
       <div class="access" data-reveal>
-        <p class="kicker">Early access</p>
+        <p class="kicker"><span class="idx">07 ·</span> Early access</p>
         <h2>Early access opens in cohorts</h2>
         <p class="lede" style="font-size:var(--fs-body)">DOPPEL opens to a small cohort at a time, as capacity allows — and the first cohort opens when the first strategy passes its gate, not before. Joining the waitlist costs one email.</p>
         <div class="gets">
@@ -486,10 +588,10 @@
   </section>
 
   <!-- ================= FAQ ================= -->
-  <section id="faq" style="padding-top:0">
+  <section id="faq" class="flush">
     <div class="wrap">
       <div class="sec-head" data-reveal>
-        <p class="kicker">Questions</p>
+        <p class="kicker"><span class="idx">08 ·</span> Questions</p>
         <h2>Asked the way you'd ask them</h2>
       </div>
       <div class="faq">
@@ -507,7 +609,7 @@
         </details>
         <details data-reveal>
           <summary>What will it cost?</summary>
-          <p>Pricing hasn't been announced, and we won't invent a number to fill this space. It will be announced to the waitlist first, and founding members keep the founding-member terms they join on.</p>
+          <p>Pricing hasn't been announced, and we won't invent a number to fill this space. Membership comes in three tiers — Observer, Operator, and Desk — and founding pricing will be announced to the waitlist first, before each cohort opens. Founding members keep the founding-member terms they join on.</p>
         </details>
         <details data-reveal>
           <summary>Why not just use a wallet tracker?</summary>
@@ -527,13 +629,15 @@
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
-        <span class="word">DOPPE<b>L</b></span>
-        <p class="foot-meta">DOPPEL by Innait · Klamath Falls, Oregon · <a href="mailto:hello@innait.ai">hello@innait.ai</a></p>
+        <span class="word">INN<b>AI</b>T</span>
+        <p class="foot-product"><b>DOPPE<i>L</i></b> is a product of Innait</p>
+        <p class="foot-meta">Innait · Klamath Falls, Oregon · <a href="mailto:hello@innait.ai">hello@innait.ai</a></p>
       </div>
       <ul class="foot-links">
         <li><a href="#thesis">Thesis</a></li>
         <li><a href="#how">How it works</a></li>
         <li><a href="#engine">The engine</a></li>
+        <li><a href="#plans">Membership</a></li>
         <li><a href="#access">Early access</a></li>
         <li><a href="/check/">Innait tracking self-check</a></li>
         <li><a href="/assessment/">The INNAIT assessment</a></li>
