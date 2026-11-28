@@ -208,6 +208,63 @@
   .pill.zero{color:var(--amber);border:1px solid rgba(255,194,77,.5)}
   .pill.off{color:var(--muted);border:1px solid var(--line)}
 
+  /* ---------- Copy-cost calculator ---------- */
+  .calc{background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(1.5rem,1.1rem + 2vw,2.4rem);box-shadow:var(--lift)}
+  .calc-grid{display:grid;gap:1.8rem;grid-template-columns:1fr}
+  @media (min-width:900px){.calc-grid{grid-template-columns:1fr 1fr;gap:2.4rem}}
+  .calc-form{display:grid;gap:1.15rem;grid-template-columns:1fr}
+  @media (min-width:560px){.calc-form{grid-template-columns:1fr 1fr}}
+  .field label{display:block;font-family:var(--font-mono);font-size:.6875rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:.45rem;line-height:1.5}
+  .field .input-wrap{display:flex;align-items:center;background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:0 .9rem;transition:border-color .18s var(--ease)}
+  .field .input-wrap:focus-within{border-color:var(--neon-dim)}
+  .field .unit{font-family:var(--font-mono);color:var(--neon-dim);font-size:1rem;flex:none}
+  .field input{flex:1;min-width:0;background:transparent;border:none;color:var(--ink);font-family:var(--font-mono);font-size:1.125rem;padding:.8rem .5rem;min-height:52px}
+  .field input:focus{outline:none}
+  .field .hint{font-size:.8125rem;color:var(--muted);margin:.45rem 0 0;line-height:1.5}
+  .calc-out{display:flex;flex-direction:column}
+  .readout{padding:1.05rem 0;border-bottom:1px solid var(--line-soft)}
+  .readout:first-child{padding-top:0}
+  .readout:last-child{border-bottom:none}
+  .readout .r-lbl{font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:block}
+  .readout .r-val{font-family:var(--font-mono);font-size:clamp(1.6rem,1.3rem + 1.5vw,2.1rem);font-weight:700;color:var(--ink);display:block;margin:.25rem 0;font-variant-numeric:tabular-nums}
+  .readout .r-val .per{font-size:.875rem;color:var(--muted);font-weight:400}
+  .readout.replay .r-val{color:var(--body)}
+  .readout.real .r-val{color:var(--neon)}
+  .readout.real.neg .r-val{color:var(--red)}
+  .readout.tax .r-val{color:var(--amber)}
+  .readout .r-sub{font-size:.875rem;color:var(--muted);margin:0}
+  .calc-verdict{margin:1.9rem 0 0;font-size:1.0625rem;color:var(--body);max-width:46em}
+  .calc-verdict b{color:var(--ink)}
+  .calc-formula{margin-top:1.9rem;border-top:1px solid var(--line-soft);padding-top:1.6rem}
+  .calc-formula h3{margin-bottom:1rem}
+  .calc-formula pre{font-family:var(--font-mono);font-size:.8125rem;line-height:1.9;color:var(--body);background:var(--bg-2);border:1px solid var(--line-soft);border-radius:var(--r-md);padding:1.1rem 1.2rem;overflow-x:auto;margin:0 0 1rem;white-space:pre}
+  .calc-formula p{font-size:var(--fs-small);color:var(--muted);margin:0;max-width:62em}
+
+  /* ---------- Gate registry ---------- */
+  .registry{margin-top:1.6rem;background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(1.5rem,1.1rem + 2vw,2.4rem);box-shadow:var(--lift)}
+  .registry h3{font-size:1.375rem;margin-bottom:.6rem}
+  .registry-intro{color:var(--muted);margin:0 0 1.4rem;max-width:46em}
+  .registry-counters{display:grid;gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);border-radius:var(--r-md);overflow:hidden;grid-template-columns:1fr;margin-bottom:1.7rem}
+  @media (min-width:760px){.registry-counters{grid-template-columns:repeat(3,1fr)}}
+  .counter{background:var(--bg-2);padding:1.1rem 1.2rem}
+  .counter .c-num{font-family:var(--font-mono);font-size:1.9rem;font-weight:700;color:var(--amber);display:block;line-height:1.1;font-variant-numeric:tabular-nums}
+  .counter .c-num.off{color:var(--muted)}
+  .counter .c-lbl{font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);display:block;margin-top:.4rem}
+  .counter .c-sub{font-size:.8125rem;color:var(--muted);display:block;margin-top:.3rem;line-height:1.5}
+  .registry .rules-title{font-family:var(--font-mono);font-size:.75rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 .9rem}
+  .rules{list-style:none;margin:0 0 1.7rem;padding:0;display:grid;gap:.9rem;grid-template-columns:1fr}
+  @media (min-width:820px){.rules{grid-template-columns:1fr 1fr}}
+  .rules li{border:1px solid var(--line-soft);border-radius:var(--r-md);padding:1rem 1.1rem;background:rgba(7,11,10,.5);box-shadow:var(--lift)}
+  .rules .r-name{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--neon);display:block;margin-bottom:.4rem}
+  .rules p{margin:0;color:var(--muted);font-size:.9rem}
+  .registry .table-scroll{overflow-x:auto}
+  .registry table{width:100%;border-collapse:collapse;font-size:.9375rem}
+  .registry th{font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);text-align:left;padding:.6rem .7rem;border-bottom:1px solid var(--line)}
+  .registry td{padding:.85rem .7rem;border-bottom:1px solid var(--line-soft);color:var(--body)}
+  .registry td.empty{color:var(--muted);font-size:.95rem;line-height:1.65;padding:1.2rem .7rem}
+  .registry td.empty b{color:var(--ink)}
+  .hypo{margin:1.2rem 0 0;font-family:var(--font-mono);font-size:var(--fs-small);color:var(--amber);border:1px solid rgba(255,194,77,.35);background:rgba(255,194,77,.07);border-radius:var(--r-md);padding:.85rem 1.1rem;line-height:1.6}
+
   /* ---------- Membership tiers ---------- */
   .tiers{display:grid;gap:1.1rem;grid-template-columns:1fr;align-items:stretch}
   @media (min-width:960px){.tiers{grid-template-columns:repeat(3,1fr)}}
@@ -249,6 +306,7 @@
   .faq summary::after{content:"+";margin-left:auto;font-family:var(--font-mono);color:var(--neon);font-size:1.25rem;padding-left:1rem}
   .faq details[open ] summary::after{content:"–"}
   .faq details p{color:var(--muted);margin:0 0 1.2rem}
+  .faq details p strong{color:var(--ink)}
 
   /* ---------- Footer ---------- */
   footer.site{border-top:1px solid var(--line-soft);padding:3rem 0 7.5rem;background:var(--bg-2)}
@@ -292,9 +350,10 @@
       <ul>
         <li><a href="#thesis">Thesis</a></li>
         <li><a href="#how">How it works</a></li>
+        <li><a href="#calculator">Calculator</a></li>
         <li><a href="#engine">The engine</a></li>
         <li><a href="#plans">Membership</a></li>
-        <li><a href="#status">Status</a></li>
+        <li><a href="#status">Registry</a></li>
       </ul>
     </nav>
     <a class="header-cta" href="mailto:hello@innait.ai?subject=DOPPEL%20early%20access">Request early access</a>
@@ -372,11 +431,74 @@
     </div>
   </section>
 
+  <!-- ================= COPY-COST CALCULATOR ================= -->
+  <section id="calculator" class="flush">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="kicker"><span class="idx">02 ·</span> The copy tax</p>
+        <h2>Don't take our word for it. Price the copy yourself.</h2>
+        <p>The section above is our argument. This is your arithmetic. Set the numbers the way you would actually copy a leaderboard wallet — your stake, your pace, the edge a naive replay credits the operator — then charge the copy the one cost every replay leaves out: the lag.</p>
+      </div>
+      <div class="calc" data-reveal>
+        <div class="calc-grid">
+          <div class="calc-form" role="group" aria-label="Your copy-trading assumptions">
+            <div class="field">
+              <label for="ccStake">Stake per copied trade</label>
+              <div class="input-wrap"><span class="unit">$</span><input id="ccStake" type="number" inputmode="decimal" min="0" step="10" value="100"></div>
+              <p class="hint">What you would put on each trade you copy.</p>
+            </div>
+            <div class="field">
+              <label for="ccTrades">Copied trades per month</label>
+              <div class="input-wrap"><input id="ccTrades" type="number" inputmode="numeric" min="0" step="1" value="40"><span class="unit">/mo</span></div>
+              <p class="hint">How often the wallet you would follow actually trades.</p>
+            </div>
+            <div class="field">
+              <label for="ccSlip">Slippage per trade — ¢ per share</label>
+              <div class="input-wrap"><input id="ccSlip" type="number" inputmode="decimal" min="0" max="10" step="0.25" value="2.25"><span class="unit">¢</span></div>
+              <p class="hint">What the lag costs you per share, entering after the operator's fill has moved the price. The realistic range measured for copied fills is 1.5–3¢.</p>
+            </div>
+            <div class="field">
+              <label for="ccEdge">Operator's edge, per the replay — ¢ per share</label>
+              <div class="input-wrap"><input id="ccEdge" type="number" inputmode="decimal" min="0" max="10" step="0.1" value="1.3"><span class="unit">¢</span></div>
+              <p class="hint">The gross edge a naive replay credits the operator. ~1.3¢ is the break-even our own copy research measured — grant it in full.</p>
+            </div>
+          </div>
+          <div class="calc-out" aria-live="polite">
+            <div class="readout replay">
+              <span class="r-lbl">The replay promises</span>
+              <span class="r-val"><output id="ccReplay">+$104.00</output> <span class="per">/ month</span></span>
+              <p class="r-sub">The operator's trades at the operator's prices — the number the backtest shows you.</p>
+            </div>
+            <div class="readout real neg" id="ccRealWrap">
+              <span class="r-lbl">After the lag</span>
+              <span class="r-val"><output id="ccReal">−$76.00</output> <span class="per">/ month</span></span>
+              <p class="r-sub">The same trades, entered when a copier can actually enter — after slippage.</p>
+            </div>
+            <div class="readout tax">
+              <span class="r-lbl">The lag tax</span>
+              <span class="r-val"><output id="ccTax">$180.00</output> <span class="per">/ month</span></span>
+              <p class="r-sub">The difference. Not lost on a bad call — paid to the structure, every month, by construction.</p>
+            </div>
+          </div>
+        </div>
+        <p class="calc-verdict">The lag tax is not a trading loss. It is <b>rent — paid to the structure, every month</b>, on top of an edge that was measured before the crowd arrived. Change any input above; the mechanism doesn't move.</p>
+        <div class="calc-formula">
+          <h3>The arithmetic, in the open</h3>
+          <pre>shares per trade       =  stake ÷ $0.50
+replay result / month  =  shares × edge × trades ÷ 100
+realistic result / mo  =  shares × (edge − slippage) × trades ÷ 100
+lag tax / month        =  shares × slippage × trades ÷ 100</pre>
+          <p>Assumptions, stated so you can argue with them: contracts are bought at an average entry price of 50¢, so each $1 of stake controls 2 shares; edge and slippage are per share; and the operator's edge is granted exactly as the naive replay reports it — the model charges the copy nothing but its lag. The slippage band (1.5–3¢) and the replay break-even (~1.3¢) come from our own market research into copy-trading replays. This is an illustrative model of a mechanism, with its assumptions printed next to it — not a prediction about any specific wallet, and not a claim about DOPPEL's performance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= HOW IT WORKS ================= -->
   <section id="how" class="flush">
     <div class="wrap">
       <div class="sec-head" data-reveal>
-        <p class="kicker"><span class="idx">02 ·</span> How DOPPEL works</p>
+        <p class="kicker"><span class="idx">03 ·</span> How DOPPEL works</p>
         <h2>Five stages between a stranger's fill and a strategy you can trust</h2>
         <p>Polymarket international is the deepest prediction market in the world — and the only one where every fill is public, with identity, about two seconds after it prints. DOPPEL turns that transparency into an engine.</p>
       </div>
@@ -419,7 +541,7 @@
   <section id="engine" class="flush">
     <div class="wrap">
       <div class="sec-head" data-reveal>
-        <p class="kicker"><span class="idx">03 ·</span> The engine</p>
+        <p class="kicker"><span class="idx">04 ·</span> The engine</p>
         <h2>What a reconstruction looks like</h2>
         <p>This is the artifact DOPPEL produces for every operator it inverts: not a list of their trades, but the strategy itself — per category, with the confidence and the operating criteria attached. Judge the format for yourself.</p>
       </div>
@@ -474,7 +596,7 @@
   <section id="thesis" class="flush">
     <div class="wrap">
       <div class="sec-head" data-reveal>
-        <p class="kicker"><span class="idx">04 ·</span> The thesis</p>
+        <p class="kicker"><span class="idx">05 ·</span> The thesis</p>
         <h2>One market knows. The other can't watch. You can.</h2>
         <p>The operators who are right on Polymarket international mostly can't trade Polymarket US or Kalshi. US traders can't trade international — but nothing stops them from reading it. That asymmetry is the whole business.</p>
       </div>
@@ -497,7 +619,7 @@
   <section id="status" class="flush">
     <div class="wrap">
       <div class="sec-head" data-reveal>
-        <p class="kicker"><span class="idx">05 ·</span> Status</p>
+        <p class="kicker"><span class="idx">06 ·</span> Status</p>
         <h2>We publish the gate, not promises</h2>
         <p>This category runs on win-rate screenshots and rented Lambos. DOPPEL runs on a gate: a strategy trades live only after it passes a preregistered paper trial, and only when the owner arms it. Here is exactly where things stand — the same panel we'd show an investor.</p>
       </div>
@@ -510,6 +632,33 @@
           <li><span class="name">LIVE TRADING</span><span class="desc">Stays off until a strategy passes and the owner arms it. No exceptions, no soft launches</span><span class="pill off">Off</span></li>
         </ul>
       </div>
+      <div class="registry" data-reveal>
+        <h3>The gate registry</h3>
+        <p class="registry-intro">The panel above is the summary. This is the record itself — the promotion register, kept public and permanent. When strategies pass, fail, or are demoted, they appear here at equal weight, and they do not leave.</p>
+        <div class="registry-counters">
+          <div class="counter"><span class="c-num">0</span><span class="c-lbl">Gate passes</span><span class="c-sub">Strategies promoted past a preregistered profit gate</span></div>
+          <div class="counter"><span class="c-num">0</span><span class="c-lbl">Strategies live</span><span class="c-sub">Trading on Polymarket US or Kalshi today</span></div>
+          <div class="counter"><span class="c-num off">OFF</span><span class="c-lbl">Live trading</span><span class="c-sub">Stays off until a strategy passes and the owner arms it</span></div>
+        </div>
+        <p class="rules-title">Standing rules of the register</p>
+        <ul class="rules">
+          <li><span class="r-name">Preregistered before it runs</span><p>Every strategy's hypothesis, metric, and kill rule are written down and timestamped before its paper trial begins. Nothing is backdated, and nothing is quietly re-specified mid-trial.</p></li>
+          <li><span class="r-name">Promotion only past the gate</span><p>A strategy joins this register only by passing its preregistered profit gate in paper trading. There is no discretionary promotion and no soft launch.</p></li>
+          <li><span class="r-name">Demotion is automatic</span><p>The sentinel watches every promoted strategy's markouts for decay. When the numbers say the edge is gone, the strategy is demoted — no committee, no hope, no exceptions.</p></li>
+          <li><span class="r-name">Nothing leaves the record</span><p>Failed, demoted, and terminated strategies stay on the register, marked as such. A register that only shows passes is marketing; this one is a record.</p></li>
+        </ul>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th scope="col">Strategy</th><th scope="col">Preregistered</th><th scope="col">Paper trial</th><th scope="col">Gate result</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="empty" colspan="4"><b>No entries.</b> The register is empty because nothing has passed — and that emptiness is the product working as designed. The gate is the pitch, and the gate is currently shut. When the first strategy passes, its full record appears here: the preregistration, the trial, the result.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="hypo">Standing label: every result that ever appears on this register is a paper-trading result — hypothetical performance from a simulator, not live trading and not a promise of future results.</p>
+      </div>
       <p class="cta-note" data-reveal>When the first strategy passes, this panel changes — and the waitlist hears it first, with the trial record attached.</p>
     </div>
   </section>
@@ -518,7 +667,7 @@
   <section id="plans" class="flush">
     <div class="wrap">
       <div class="sec-head" data-reveal>
-        <p class="kicker"><span class="idx">06 ·</span> Membership</p>
+        <p class="kicker"><span class="idx">07 ·</span> Membership</p>
         <h2>Three ways in, when the gate opens</h2>
         <p>DOPPEL membership is built in three tiers, so you buy the layer you actually use — the atlas, the reconstructions, or the full desk. Membership opens with the first cohort; until then, every tier is a waitlist seat.</p>
       </div>
@@ -573,7 +722,7 @@
   <section id="access" class="flush">
     <div class="wrap">
       <div class="access" data-reveal>
-        <p class="kicker"><span class="idx">07 ·</span> Early access</p>
+        <p class="kicker"><span class="idx">08 ·</span> Early access</p>
         <h2>Early access opens in cohorts</h2>
         <p class="lede" style="font-size:var(--fs-body)">DOPPEL opens to a small cohort at a time, as capacity allows — and the first cohort opens when the first strategy passes its gate, not before. Joining the waitlist costs one email.</p>
         <div class="gets">
@@ -591,13 +740,25 @@
   <section id="faq" class="flush">
     <div class="wrap">
       <div class="sec-head" data-reveal>
-        <p class="kicker"><span class="idx">08 ·</span> Questions</p>
+        <p class="kicker"><span class="idx">09 ·</span> Questions</p>
         <h2>Asked the way you'd ask them</h2>
       </div>
       <div class="faq">
         <details data-reveal>
+          <summary>This sounds too good to be true.</summary>
+          <p>Parts of this category's pitch are — so judge us on the record instead of the copy. Here is the record, plainly: <strong>zero strategies have passed our gates.</strong> Nothing trades live. Nothing is billed today — there is no checkout on this page. The gate registry above is the entire pitch, and right now it is empty, because the gate stays shut until a strategy earns its way through it. If that record doesn't persuade you, no paragraph we could write should.</p>
+        </details>
+        <details data-reveal>
+          <summary>How many strategies have passed your gates?</summary>
+          <p>Zero. Not "none we're ready to announce" — zero, as of today. The registry above will show the first pass the day it happens, with the preregistered trial record attached, and failures and demotions will be published at the same weight. We would rather show you an empty register than a decorated one.</p>
+        </details>
+        <details data-reveal>
           <summary>Is this copy trading?</summary>
           <p>No — it's the opposite mechanism. Copy trading reacts to a skilled trader's fills after they print, which makes the copier structurally late and predictable — and the wallets ranked highest to copy are ranked by popularity, not performance. DOPPEL reconstructs the operator's rule from the information they had when they acted, then fires on the same trigger, in the same seconds. You trade as their peer, not their echo. We tested copying in our own preregistered trials: per-wallet copy tests failed our gates, and DOPPEL's design removes them entirely.</p>
+        </details>
+        <details data-reveal>
+          <summary>What would make me cancel?</summary>
+          <p>The honest answers. The gate goes quiet: if no strategy is passing, the gated feed has nothing new to sell you, and we will say so rather than fill it. Or a strategy decays: the sentinel demotes it automatically when its markouts say the edge is gone, and the demotion is published on the register, not whispered. Either way, the same record that would have sold you the membership is the record that tells you to leave.</p>
         </details>
         <details data-reveal>
           <summary>Is DOPPEL live? Can I use it today?</summary>
@@ -637,7 +798,9 @@
         <li><a href="#thesis">Thesis</a></li>
         <li><a href="#how">How it works</a></li>
         <li><a href="#engine">The engine</a></li>
+        <li><a href="#calculator">Copy-cost calculator</a></li>
         <li><a href="#plans">Membership</a></li>
+        <li><a href="#status">Gate registry</a></li>
         <li><a href="#access">Early access</a></li>
         <li><a href="/check/">Innait tracking self-check</a></li>
         <li><a href="/assessment/">The INNAIT assessment</a></li>
@@ -688,6 +851,47 @@
   } else {
     items.forEach(function(el){ el.classList.add('in'); });
   }
+})();
+</script>
+<script>
+(function(){
+  // Copy-cost calculator — the visitor's own inputs; the formula is printed beside it on the page.
+  var stake = document.getElementById('ccStake'),
+      trades = document.getElementById('ccTrades'),
+      slip = document.getElementById('ccSlip'),
+      edge = document.getElementById('ccEdge'),
+      outReplay = document.getElementById('ccReplay'),
+      outReal = document.getElementById('ccReal'),
+      outTax = document.getElementById('ccTax'),
+      realWrap = document.getElementById('ccRealWrap');
+  if (!stake || !trades || !slip || !edge || !outReplay || !outReal || !outTax) return;
+  function num(el){
+    var v = parseFloat(el.value);
+    if (isNaN(v) || v < 0) v = 0;
+    return v;
+  }
+  function fmt(v){
+    return Math.abs(v).toLocaleString('en-US', {style: 'currency', currency: 'USD'});
+  }
+  function signed(v){
+    return (v < 0 ? '−' : '+') + fmt(v);
+  }
+  function calc(){
+    var shares = num(stake) / 0.5;              // average entry price 50¢ → 2 shares per $1
+    var t = num(trades), s = num(slip), e = num(edge);
+    var replay = shares * e * t / 100;
+    var real = shares * (e - s) * t / 100;
+    var tax = shares * s * t / 100;
+    outReplay.textContent = signed(replay);
+    outReal.textContent = signed(real);
+    outTax.textContent = fmt(tax);
+    if (realWrap) realWrap.classList.toggle('neg', real < 0);
+  }
+  [stake, trades, slip, edge].forEach(function(el){
+    el.addEventListener('input', calc);
+    el.addEventListener('change', calc);
+  });
+  calc();
 })();
 </script>
 </body>
