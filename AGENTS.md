@@ -7,8 +7,7 @@
   JavaScript and needs no dependencies or build step. Coordinate ownership of
   index.html with other editors and inspect any newer remote commits before
   integrating. A push to main publishes through GitHub Pages.
-- Keep the visual system in the existing CSS variables. Use the dark research
-  interface, lime for actions and meaningful data, light paper for the report,
+- Keep the visual system in the existing CSS variables. Use the warm paper background, ink and vermilion editorial palette, dark interactive casebook,
   and native HTML for form, navigation, and disclosure controls. Check mobile
   and desktop keyboard focus, layouts, and reduced-motion behavior.
 - Show observations, hypotheses, and measured results as distinct claims.

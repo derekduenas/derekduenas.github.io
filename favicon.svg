@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Innait">
-  <rect width="64" height="64" rx="14" fill="#073a2c"/>
-  <text x="33" y="43" font-family="Georgia, 'Times New Roman', serif" font-size="29" font-weight="700" letter-spacing="1" text-anchor="middle" fill="#35c48d">AI</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="8" fill="#f6f3eb"/><g stroke="#ae321e" stroke-width="5"><path d="M5 20h30" transform="rotate(13 20 20)"/><path d="M5 20h30" transform="rotate(73 20 20)"/><path d="M5 20h30" transform="rotate(-47 20 20)"/></g></svg>

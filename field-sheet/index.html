@@ -7,19 +7,27 @@
 <meta name="description" content="Use this printable field sheet to turn an observed prediction-market trade into a testable hypothesis.">
 <link rel="canonical" href="https://innait.ai/field-sheet/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;font:100%/1.5 system-ui,sans-serif;color:#242c24;background:#f5f1e7}
+:root{color-scheme:light;font:100%/1.5 "DM Sans",system-ui,sans-serif;color:#242c24;background:#f5f1e7}
 *{box-sizing:border-box}body{margin:0}main,header,footer{width:min(100% - 2.5rem,54rem);margin:auto}
 header{border-bottom:1px solid #9ba391;padding:1rem 0;display:flex;align-items:center;justify-content:space-between;gap:.8rem}
 a{color:inherit;text-underline-offset:.22em}header a{font-weight:700}
-h1{font:normal clamp(3.2rem,8vw,6.25rem)/.95 Georgia,serif;letter-spacing:-.075em;max-width:12ch;margin:.65rem 0 1.3rem}
-.intro{max-width:56ch}.eyebrow,legend,dt{font:600 .77rem/1.5 ui-monospace,monospace;color:#3f5730}
+h1{font:normal clamp(3.2rem,8vw,6.25rem)/.95 "Instrument Serif",Georgia,serif;letter-spacing:-.075em;max-width:12ch;margin:.65rem 0 1.3rem}
+.intro{max-width:56ch}.eyebrow,legend,dt{font:600 .77rem/1.5 ui-monospace,monospace;color:#98311e}
 .intro,.guide{margin-block:clamp(2rem,6vw,4rem)}fieldset{margin:0 0 1.65rem;padding:1rem 0 0;border:0;border-top:1px solid #adb39f}
-legend{padding:0 .6rem 0 0}label{display:block;font:600 1.2rem/1.3 system-ui,sans-serif}
+legend{padding:0 .6rem 0 0}label{display:block;font:600 1.2rem/1.3 "DM Sans",system-ui,sans-serif}
 .hint{margin:.4rem 0 .7rem;color:#495442;max-width:68ch}
 textarea{width:100%;min-height:4rem;display:block;resize:vertical;border:1px solid #949f88;background:#fcfaf3;padding:.65rem;font:inherit;color:#242c24;border-radius:4px}
-button,.action{min-height:44px;background:#263624;color:#edffce;border:0;border-radius:4px;font:600 .9rem system-ui,sans-serif;padding:.7rem .9rem;cursor:pointer}
+button,.action{min-height:44px;background:#962e1c;color:#fff4e4;border:0;border-radius:4px;font:600 .9rem "DM Sans",system-ui,sans-serif;padding:.7rem .9rem;cursor:pointer}
 :focus-visible{outline:3px solid #456729;outline-offset:3px}footer{padding:1rem 0 3.5rem;border-top:1px solid #adb39f}.print-value{display:none}
+@media screen{
+main,header,footer{width:min(100% - 2.5rem,62rem)}
+.intro{padding-right:min(42%,26rem);max-width:none;position:relative;min-height:19rem;display:flow-root}
+.intro::after{content:"";position:absolute;inset:0 0 0 63%;background:url(/assets/notebook.webp) center/cover}
+h1 em{font-weight:400;color:#a33522}h1{max-width:none}fieldset{margin-bottom:2.4rem}textarea{background:#fffdf9}
+@media(max-width:650px){.intro{padding-right:0;min-height:0}.intro::after{display:none}}
+}
 @media print{
 :root{font-size:10pt;background:white;color:black}header,main,footer{width:100%}header{padding:0 0 .4rem}button,.action,footer,.screen{display:none}
 .intro,.guide{margin:1rem 0}h1{font-size:32pt;max-width:none;margin:.4rem 0}fieldset{break-inside:avoid;margin:0 0 .65rem;padding:.25rem 0 0}textarea{border:0;border-bottom:1px solid #aaa}
@@ -31,7 +39,7 @@ button,.action{min-height:44px;background:#263624;color:#edffce;border:0;border-
 <header><a href="/">DOPPEL <small>by Innait</small></a><button id="print" type="button" hidden>Print / save PDF</button></header>
 <main>
 <div class="intro"><p class="eyebrow">RESEARCH TOOLS &nbsp;/&nbsp; FIELD SHEET</p>
-<h1>Read a wallet.</h1><p>Use one observed trade and one comparable market the wallet skipped. Write the rule down before looking at the next result.</p>
+<h1>Read <em>a wallet.</em></h1><p>Use one observed trade and one comparable market the wallet skipped. Write the rule down before looking at the next result.</p>
 <p class="screen">Your answers stay in this tab. Print or save a PDF to keep a copy.</p></div>
 <div class="guide">
 <fieldset><legend>Observation</legend><label for="fill">What actually traded?</label><p id="fillHelp" class="hint">Record the public trade reference, market, side, price and UTC time. Separate the wallet’s fill from your estimate of when it decided.</p><textarea id="fill" aria-describedby="fillHelp"></textarea></fieldset>
@@ -50,7 +58,9 @@ for (const field of document.querySelectorAll('textarea')) {
   copy.className = 'print-value';
   field.after(copy);
   const sync = () => { copy.textContent = field.value; };
+  sync();
   field.addEventListener('input', sync);
+  window.addEventListener('pageshow', sync);
   window.addEventListener('beforeprint', sync);
 }
 </script>

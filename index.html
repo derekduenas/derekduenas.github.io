@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>DOPPEL by Innait | Would this wallet buy again?</title>
+<title>DOPPEL by Innait | Anatomy of a trade</title>
 <meta name="description" content="DOPPEL turns public Polymarket trades into testable strategy hypotheses. Explore a sample reconstruction and join the Innait research list.">
 <link rel="canonical" href="https://innait.ai/">
 <meta property="og:type" content="website">
@@ -11,400 +11,154 @@
 <meta property="og:url" content="https://innait.ai/">
 <meta property="og:title" content="DOPPEL by Innait">
 <meta property="og:description" content="See the evidence behind a candidate Polymarket strategy and what would make DOPPEL reject it.">
-<meta property="og:image" content="https://innait.ai/og-image.png?v=3">
+<meta property="og:image" content="https://innait.ai/og-image.png?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="DOPPEL by Innait, prediction-market strategy research">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://innait.ai/og-image.png?v=3">
+<meta name="twitter:image" content="https://innait.ai/og-image.png?v=4">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
-  :root {
-    color-scheme: dark;
-    --ink: #f4f5ec;
-    --body: #c0c6bd;
-    --muted: #a0a99f;
-    --night: #0b100e;
-    --panel: #151c16;
-    --line: #333e33;
-    --lime: #d8fb74;
-    --lime-ink: #19220e;
-    --paper: #f1efe4;
-    --paper-ink: #222921;
-    --paper-muted: #51594e;
-    --paper-line: #c9ccbc;
-    --display: "Space Grotesk", Inter, system-ui, sans-serif;
-    --sans: Inter, system-ui, sans-serif;
-    --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
-    --gutter: clamp(1rem, 4vw, 3.75rem);
-    --section: clamp(3.75rem, 8vw, 8rem);
-  }
-
-  *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-padding-block: 5.5rem 5rem; }
-  body { margin: 0; background: var(--night); color: var(--body); font: 1rem/1.6 var(--sans); }
-  h1, h2, h3, p, figure { margin: 0; }
-  h1, h2, h3 { font-family: var(--display); color: var(--ink); line-height: 1.06; }
-  h2 { font-size: clamp(2.125rem, 4vw, 4rem); letter-spacing: -.064em; text-wrap: balance; }
-  h3 { font-size: clamp(1.25rem, 2.2vw, 1.6rem); letter-spacing: -.035em; }
-  a { color: inherit; text-underline-offset: .22em; }
-  a, button, input, summary { -webkit-tap-highlight-color: transparent; }
-  button, input { font: inherit; }
-  [hidden] { display: none !important; }
-  :focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; }
-  .paper :focus-visible, .access :focus-visible { outline-color: #304b1c; }
-  .wrap { width: min(100%, 1440px); margin-inline: auto; padding-inline: var(--gutter); }
-  .skip { position: fixed; z-index: 50; top: .5rem; left: .5rem; transform: translateY(-200%); }
-  .skip:focus { transform: none; }
-  .eyebrow { font: 600 .75rem/1.45 var(--mono); letter-spacing: .095em; text-transform: uppercase; }
-  .label-link { display: inline-flex; min-height: 44px; align-items: center; gap: .6rem; font-weight: 700; }
-  .label-link:hover { text-decoration-thickness: 2px; }
-  .arrow { font-family: var(--sans); }
-  .button {
-    min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: .7rem;
-    padding: .68rem 1.12rem; border: 1px solid transparent; border-radius: 6px;
-    font-weight: 700; line-height: 1.28; text-align: center; text-decoration: none; cursor: pointer;
-    transition: background .18s, border-color .18s;
-  }
-  .primary { background: var(--lime); color: var(--lime-ink); }
-  .primary:hover { background: #e8ffa6; }
-  .ghost { background: transparent; border-color: var(--line); color: var(--ink); }
-  .ghost:hover { border-color: var(--lime); }
-  button:disabled, input:disabled { opacity: .65; cursor: wait; }
-
-  .site-head { position: sticky; top: 0; z-index: 10; background: #0b100ef5; border-bottom: 1px solid var(--line); }
-  .head-inner { display: flex; justify-content: space-between; align-items: center; min-height: 67px; gap: 1rem; }
-  .brand { display: inline-flex; align-items: center; gap: .55rem; color: var(--ink); text-decoration: none; white-space: nowrap; }
-  .brand strong { font: 700 1.25rem/1 var(--display); letter-spacing: -.055em; }
-  .brand small { font-size: .75rem; color: var(--muted); }
-  .mark { width: 1.34rem; height: 1.34rem; position: relative; display: inline-block; color: var(--lime); flex: none; }
-  .mark::before, .mark::after { content: ""; position: absolute; width: .48rem; height: 1.26rem; border: 1px solid currentColor; transform: skewX(-22deg); }
-  .mark::before { left: .16rem; background: currentColor; }
-  .mark::after { right: .14rem; top: .04rem; }
-  .site-nav { display: flex; align-items: center; gap: clamp(.7rem, 2vw, 2.2rem); }
-  .site-nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: .86rem; text-decoration: none; }
-  .site-nav a:hover { color: var(--lime); }
-  .head-inner .button { min-height: 42px; font-size: .85rem; padding-inline: .9rem; }
-  @media (max-width: 730px) { .site-nav { display: none; } }
-  @media (max-width: 359px) { .brand small { display: none; } }
-
-  .hero {
-    position: relative; isolation: isolate; overflow: clip; padding-block: clamp(2.4rem, 7vw, 7.3rem) clamp(2.25rem, 5vw, 4.1rem);
-    background: radial-gradient(ellipse at 80% 20%, #27341d 0, #141e13 30%, transparent 64%);
-  }
-  .hero::before {
-    content: ""; position: absolute; z-index: -1; inset: 0;
-    background: repeating-linear-gradient(90deg, transparent 0 61px, #d8fb740d 62px 63px),
-                repeating-linear-gradient(0deg, transparent 0 61px, #d8fb740d 62px 63px);
-    mask-image: linear-gradient(95deg, transparent, #000 90%);
-  }
-  .hero-grid { display: grid; gap: clamp(2.5rem, 5vw, 5.2rem); }
-  @media (min-width: 900px) { .hero-grid { grid-template-columns: minmax(0, .98fr) minmax(0, 1.02fr); align-items: center; } }
-  .hero-copy > .eyebrow { color: var(--lime); }
-  .hero h1 {
-    font-size: clamp(3.1rem, 7.25vw, 7.2rem); line-height: .93; letter-spacing: -.088em; margin: 1rem 0 1.4rem; max-width: 10ch;
-  }
-  .hero h1 span { color: var(--lime); }
-  .lede { max-width: 43ch; font-size: clamp(1rem, 1.5vw, 1.24rem); }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.75rem; }
-  .hero-note { font-size: .8rem; color: var(--muted); margin-top: .8rem; }
-  .hero-card { align-self: center; min-width: 0; background: #101810; border: 1px solid #526244; border-radius: 13px; box-shadow: 0 25px 72px #0006; }
-  .card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .35rem 1rem; padding: .95rem 1rem; border-bottom: 1px solid var(--line); }
-  .card-head strong { color: var(--ink); font: 700 1.08rem/1.2 var(--display); }
-  .card-head .eyebrow { color: var(--lime); font-size: .68rem; }
-  .case-controls { display: flex; flex-wrap: wrap; gap: .36rem; padding: .8rem 1rem .55rem; }
-  .case-controls button {
-    min-height: 44px; border: 1px solid var(--line); border-radius: 5px; background: #101810; color: var(--body);
-    padding: .35rem .74rem; cursor: pointer; font-size: .77rem; font-weight: 700;
-  }
-  .case-controls button:hover { border-color: var(--lime); }
-  .case-controls button[aria-pressed="true"] { background: var(--lime); border-color: var(--lime); color: var(--lime-ink); }
-  .demo-chart { padding: 0 1rem .8rem; }
-  .chart-main { display: grid; grid-template-columns: 1fr; align-items: end; min-width: 0; }
-  .chart-area {
-    position: relative; min-width: 0; height: clamp(8.5rem, 15vw, 13.5rem); isolation: isolate;
-    background: repeating-linear-gradient(0deg, #b5c49c21 0 1px, transparent 1px 25%),
-                repeating-linear-gradient(90deg, #b5c49c18 0 1px, transparent 1px 20%);
-    border-bottom: 1px solid #9ba59565;
-  }
-  .signal-zone {
-    position: absolute; z-index: -1; inset: 0 0 0 70%; border-left: 1px dashed #d8fb7490;
-    background: linear-gradient(90deg, #d8fb7422, #d8fb7408);
-  }
-  .signal-zone span { position: absolute; top: .4rem; left: .36rem; color: var(--lime); font: .65rem/1.25 var(--mono); }
-  .plot { position: absolute; inset: .95rem .35rem .1rem .1rem; width: calc(100% - .45rem); height: calc(100% - 1.05rem); display: block; }
-  .plot path:first-of-type { fill: #d8fb7418; }
-  .plot path:last-child { fill: none; stroke: var(--lime); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
-  .axis { display: flex; justify-content: space-between; color: var(--muted); font: .7rem/1.4 var(--mono); padding-top: .38rem; }
-  .verdict { border-top: 1px solid var(--line); padding: .95rem 1rem 1rem; min-height: 6rem; }
-  .verdict strong { display: block; color: var(--lime); margin-bottom: .3rem; font: 700 1.28rem/1.1 var(--display); letter-spacing: -.03em; }
-  .verdict p { font-size: .875rem; color: var(--body); line-height: 1.5; }
-  .status-strip { padding-top: 1.25rem; margin-top: clamp(2rem, 6vw, 5.1rem); border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.55rem; font-size: .79rem; color: var(--muted); }
-  .status-strip b { color: var(--ink); }
-  .status-strip a { margin-left: auto; min-height: 44px; display: inline-flex; align-items: center; }
-  .status-dot { width: .45rem; height: .45rem; display: inline-block; margin-right: .5rem; border-radius: 50%; background: var(--lime); vertical-align: .08em; }
-  @media (min-width: 900px) and (max-height: 780px) {
-    .hero { padding-block: clamp(2.5rem, 6vh, 4rem) 2.25rem; }
-    .hero h1 { font-size: clamp(3.2rem, min(7.25vw, 12vh), 7.2rem); }
-    .status-strip { margin-top: 2.25rem; }
-  }
-  @media (max-width: 599px) {
-    .hero h1 { margin-block: .8rem 1rem; }
-    .hero-actions { margin-top: 1.15rem; }
-    .hero-actions .button { flex: 1 1 8.5rem; padding-inline: .55rem; font-size: .9rem; }
-    .hero-actions .arrow { display: none; }
-    .status-strip a { margin-left: 0; }
-  }
-
-  section { padding-block: var(--section); }
-  .section-intro { display: grid; gap: .85rem; margin-bottom: clamp(1.7rem, 4vw, 3.5rem); }
-  .section-intro > p:last-child { max-width: 62ch; }
-  .paper { background: var(--paper); color: var(--paper-muted); color-scheme: light; }
-  .paper h2, .paper h3 { color: var(--paper-ink); }
-  .paper .eyebrow { color: #496029; }
-  .report-grid { display: grid; gap: clamp(1.7rem, 6vw, 6rem); }
-  @media (min-width: 880px) { .report-grid { grid-template-columns: .7fr 1.3fr; } }
-  .report-aside { display: grid; align-content: start; gap: .8rem; }
-  .report-aside .label-link { justify-self: start; color: #324819; }
-  .evidence-rows { border-top: 1px solid var(--paper-line); }
-  .evidence-row { display: grid; gap: .4rem; padding-block: 1.05rem; border-bottom: 1px solid var(--paper-line); }
-  @media (min-width: 620px) { .evidence-row { grid-template-columns: minmax(10rem, .61fr) 1fr; gap: 1.3rem; } }
-  .evidence-row h3 { font-size: 1.05rem; line-height: 1.45; letter-spacing: -.02em; }
-  .evidence-row p { font-size: .95rem; }
-  .paper .case-controls { padding: 0 0 .8rem; }
-  .paper .case-controls button { border-color: #9ba193; background: transparent; color: var(--paper-ink); }
-  .paper .case-controls button:hover { border-color: #3a5625; }
-  .paper .case-controls button[aria-pressed="true"] { background: #263a20; border-color: #263a20; color: var(--paper); }
-  .research-steps { display: grid; gap: 1.2rem; margin-top: 1.6rem; counter-reset: stage; }
-  @media (min-width: 760px) { .research-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  .research-steps article { padding: 1.15rem 0 .1rem; border-top: 1px solid var(--line); }
-  .research-steps article::before { counter-increment: stage; content: "0" counter(stage); color: var(--lime); font: 600 .84rem var(--mono); }
-  .research-steps h3 { margin: .5rem 0 .55rem; }
-  .research-steps p { color: var(--muted); max-width: 32ch; }
-  .research { background: var(--panel); }
-  .registry-top { display: flex; flex-wrap: wrap; gap: .6rem 2rem; justify-content: space-between; align-items: end; margin-bottom: 1.35rem; }
-  .registry-top time { font: .75rem var(--mono); color: var(--muted); }
-  .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--line); margin: 0; }
-  .metrics div { padding: 1rem clamp(.35rem, 2vw, 1.45rem); border-left: 1px solid var(--line); min-width: 0; }
-  .metrics div:first-child { border-left: 0; padding-left: 0; }
-  .metrics dt { font-size: clamp(.72rem, 1.8vw, .9rem); line-height: 1.4; }
-  .metrics dd { margin: .25rem 0 0; font: 700 clamp(1.7rem, 5vw, 3.4rem)/1 var(--display); color: var(--lime); letter-spacing: -.05em; }
-  .registry-note { padding-top: 1.1rem; color: var(--muted); max-width: 66ch; }
-  .details { margin-top: 1.4rem; border-block: 1px solid var(--line); }
-  .details summary, .faq summary {
-    min-height: 49px; padding: .82rem 0; display: flex; align-items: center; justify-content: space-between; gap: .85rem;
-    cursor: pointer; font-weight: 700; color: var(--ink); list-style: none;
-  }
-  summary::-webkit-details-marker { display: none; }
-  .details summary::after, .faq summary::after { content: "+"; color: var(--lime); font: 600 1.1rem var(--mono); }
-  .details[open] summary::after, .faq details[open] summary::after { content: "−"; }
-  .details > div { padding: 0 0 1.3rem; }
-  .details > div > p { max-width: 72ch; }
-  .calculator { padding-block: clamp(1.75rem, 4vw, 3.5rem); }
-  .calculator .details { margin: 0; }
-  .calc-grid { display: grid; gap: 1.3rem 2rem; align-items: start; margin-top: 1rem; }
-  @media (min-width: 680px) { .calc-grid { grid-template-columns: 1fr 1fr; } }
-  .calc-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
-  .calc-fields label { display: grid; gap: .35rem; font-size: .85rem; }
-  .calc-fields input { min-width: 0; min-height: 44px; width: 100%; padding: .45rem .6rem; background: var(--night); border: 1px solid var(--line); border-radius: 5px; color: var(--ink); font-size: 1rem; }
-  .calc-result strong { font: 700 clamp(1.75rem, 5vw, 3rem)/1 var(--display); color: var(--lime); display: block; margin: .45rem 0 .65rem; }
-  .calc-result p { color: var(--muted); font-size: .85rem; max-width: 46ch; }
-
-  .access { background: var(--lime); color: #2e3b21; color-scheme: light; }
-  .access h2, .access h3 { color: var(--lime-ink); }
-  .access-grid { display: grid; gap: 1.6rem clamp(2rem, 6vw, 7rem); align-items: start; }
-  @media (min-width: 850px) { .access-grid { grid-template-columns: .9fr 1.1fr; } }
-  .access h2 { margin: .55rem 0 .8rem; }
-  .access p { max-width: 57ch; }
-  .access form label { display: block; font-weight: 700; color: var(--lime-ink); margin-bottom: .48rem; font-size: .93rem; }
-  .field-row { display: flex; flex-wrap: wrap; gap: .5rem; }
-  .field-row input { flex: 1 1 12rem; min-width: 0; min-height: 52px; font-size: 1rem; border: 1px solid #647a39; border-radius: 6px; padding-inline: .8rem; background: #f5ffd9; color: var(--lime-ink); }
-  .field-row input[aria-invalid="true"] { border: 2px solid #792a1c; }
-  .access .button { min-height: 52px; background: var(--lime-ink); color: var(--lime); }
-  .access .button:hover { background: #364623; }
-  .form-note { margin-top: .6rem; font-size: .83rem; }
-  .form-message { margin-top: .8rem; font-size: .9rem; }
-  .form-error { color: #661e12; font-weight: 700; }
-  .confirm { border-top: 1px solid #5b7034; padding-top: 1.1rem; }
-  .confirm h3 { margin-bottom: .4rem; }
-  .confirm .label-link { color: var(--lime-ink); }
-  .preferences { margin-top: .75rem; border: 0; padding: 0; }
-  .preferences legend { font-size: .83rem; font-weight: 700; margin-bottom: .4rem; }
-  .preferences button { border-radius: 5px; border: 1px solid #647a39; background: transparent; color: var(--lime-ink); min-height: 44px; margin: .15rem .24rem .15rem 0; padding: .4rem .58rem; font-size: .81rem; cursor: pointer; }
-  .preferences button:hover, .preferences button[aria-pressed="true"] { background: #f5ffd9; }
-  @media (max-width: 500px) { .field-row > * { flex: 1 0 100%; } }
-
-  .faq-grid { display: grid; gap: 1rem clamp(2rem, 6vw, 7rem); }
-  @media (min-width: 830px) { .faq-grid { grid-template-columns: .65fr 1.35fr; } }
-  .faq details { border-bottom: 1px solid var(--line); }
-  .faq details:first-child { border-top: 1px solid var(--line); }
-  .faq details p { margin-bottom: 1.05rem; color: var(--muted); }
-  .footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); }
-  .footer p, .footer nav { font-size: .8rem; color: var(--muted); }
-  .footer p { margin-top: .6rem; max-width: 94ch; }
-  .footer nav { display: flex; flex-wrap: wrap; gap: .4rem 1.3rem; }
-  .footer nav a { min-height: 44px; display: inline-flex; align-items: center; }
-  .sticky-cta { display: none; }
-  @media (max-width: 730px) {
-    .sticky-cta:not([hidden]) {
-      display: block; position: fixed; z-index: 9; inset: auto 0 0; padding: .52rem var(--gutter) calc(.52rem + env(safe-area-inset-bottom));
-      border-top: 1px solid var(--line); background: var(--night);
-    }
-    .sticky-cta .button { width: 100%; }
-    body.has-sticky .footer { padding-bottom: calc(7rem + env(safe-area-inset-bottom)); }
-  }
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
-  :root { --night: #090c0b; --paper: #f5f1e7; --serif: "Instrument Serif", Georgia, serif; }
-  .site-head { background: #0a0d0bf5; border-color: #ffffff22; }
-  .site-nav a { color: #d4d7d1; }
-  .brand strong { letter-spacing: -.065em; }
-  .hero { background: #070a08; padding: 0; }
-  .hero::before { content: none; }
-  .hero-grid { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0,1fr); padding-block: clamp(3.6rem,6.7vw,6.9rem) clamp(2.75rem,5vw,5rem); }
-  .hero-copy { position: relative; width: min(56%, 44rem); }
-  .hero-copy > .eyebrow, .next-note .eyebrow { color: var(--lime); letter-spacing: .115em; }
-  .hero h1 { font: 500 clamp(3.8rem,6.35vw,6.6rem)/.98 var(--display); letter-spacing: -.085em; max-width: none; margin: 1.3rem 0 1.45rem; }
-  h1 em, h2 em { font: italic 400 1.12em/.93 var(--serif); letter-spacing: -.045em; }
-  .hero h1 em { color: #e2f8ae; }
-  .hero .lede { max-width: 40ch; color: #d6d9d1; font-size: clamp(1rem,1.37vw,1.19rem); }
-  .optics { position: absolute; z-index: -1; inset: 0 calc(-1 * var(--gutter)) 0 39%; pointer-events: none; }
-  .optics img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 54% 50%; mask-image: linear-gradient(90deg, transparent, black 23%); }
-  .signup-panel { margin-top: clamp(1.55rem,3vw,2.55rem); max-width: 29rem; scroll-margin-top: 1.5rem; }
-  .signup-panel label { display: block; font-size: .88rem; font-weight: 650; margin-bottom: .55rem; color: var(--ink); }
-  .signup-panel .field-row { gap: .3rem; padding: .28rem; border: 1px solid #718068; border-radius: 9px; background: #101510; flex-wrap: nowrap; }
-  .signup-panel input[type="email"] { flex: 1 1 8rem; min-width: 0; width: 100%; background: transparent; border: 0; color: var(--ink); min-height: 44px; }
-  .signup-panel input::placeholder { color: #aeb6ac; }
-  .signup-panel input[aria-invalid="true"] { outline: 2px solid #fdaea3; }
-  .signup-panel .button { flex: 0 0 auto; background: var(--lime); color: var(--lime-ink); min-height: 44px; font-size: .89rem; }
-  .signup-panel .button:hover { background: #e8ffa6; }
-  .signup-panel .form-note { color: #b9c0b6; font-size: .74rem; max-width: 49ch; }
-  .signup-panel .form-error { color: #ffb3a5; }
-  .signup-panel .confirm,.signup-panel .preferences button { color: var(--body); }
-  .signup-panel .confirm .label-link { color: var(--lime); }
-  .signup-panel .preferences button:hover,.signup-panel .preferences button[aria-pressed="true"] { color: var(--night); }
-  .sample-link { display: inline-flex; gap: .65rem; align-items: center; min-height: 44px; margin-top: .4rem; font-size: .86rem; color: var(--ink); }
-  .status-strip { margin: 0; padding: .5rem 0; }
-  .report-grid { align-items: start; }
-  .report-aside { gap: 1.1rem; }
-  .report-aside h2 { font-size: clamp(2.8rem,4.75vw,5.25rem); }
-  .report-aside > p { max-width: 38ch; }
-  .report-aside .eyebrow { padding-left: 2.2rem; position: relative; }
-  .report-aside .eyebrow::before { content:""; position:absolute; left:0; top:50%; width:1.55rem; border-top:1px solid; }
-  .paper .hero-card { border-radius: 8px; background: #111911; box-shadow: none; margin-bottom: 1.25rem; }
-  .paper .hero-card .case-controls { padding: .8rem 1rem .65rem; }
-  .paper .hero-card .case-controls button { color: #cbd0c8; border-color: #475242; }
-  .paper .hero-card .case-controls button[aria-pressed="true"] { color: var(--lime-ink); background: var(--lime); }
-  .paper .hero-card .eyebrow { color: var(--lime); }
-  .paper .hero-card :focus-visible { outline-color: var(--lime); }
-  .next-note { background: #202c23; border-bottom: 1px solid #445140; }
-  .note-grid { display: grid; grid-template-columns: 1fr .82fr; align-items: center; gap: clamp(1.4rem,6vw,7rem); }
-  .next-note h2 { max-width: 14ch; margin-top: .8rem; font-size: clamp(3rem,5.6vw,5.8rem); }
-  .next-note h2 em { color: #d6e9bd; }
-  .next-note p:not(.eyebrow) { font-size: clamp(1rem,1.6vw,1.28rem); max-width: 40ch; color: #e0e7dc; }
-  .next-note .button { margin-top: 1.35rem; }
-  .hero-card .verdict { min-height: 6rem; }
-  @media (max-width: 850px) {
-    .hero-copy { width: 66%; }
-    .optics { left: 45%; }
-  }
-  @media (max-width: 650px) {
-    .hero-grid { display: flex; flex-direction: column; padding-block: 0 1.6rem; gap: 0; }
-    .hero-copy { display: contents; }
-    .hero-copy > .eyebrow { order: 0; margin-top: 1.8rem; }
-    .hero h1 { order: 1; font-size: clamp(3.1rem,10vw,4.6rem); margin: .8rem 0 0; }
-    .optics { order: 2; position: relative; z-index: auto; inset: auto; margin: .5rem calc(-1 * var(--gutter)) .9rem; height: clamp(8rem,33vw,12rem); }
-    .optics img { object-position: 50% 50%; mask-image: linear-gradient(0deg, transparent, black 14% 86%, transparent); }
-    .hero .lede { order: 3; }
-    .signup-panel { order: 4; margin-top: 1rem; width: 100%; }
-    .sample-link { order: 5; align-self: start; }
-    .signup-panel .field-row input { flex: 1 1 7rem; }
-    .signup-panel .button { padding-inline: .7rem; }
-    .signup-panel .button .arrow { display: none; }
-    .status-strip { gap: .2rem .8rem; font-size: .72rem; }
-    .note-grid { grid-template-columns: 1fr; }
-  }
+:root{
+  color-scheme:light;--paper:#f6f3eb;--ink:#20211e;--muted:#555650;--red:#ae321e;--signal:#ff8465;--line:#bab9ae;
+  --serif:"Instrument Serif",Georgia,serif;--sans:"DM Sans",system-ui,sans-serif;--mono:ui-monospace,"SFMono-Regular",monospace;
+  --gutter:clamp(1.1rem,5vw,5rem);--space:clamp(3.8rem,7vw,7rem);
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 var(--sans)}
+html{scroll-padding-top:5.5rem}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+h1,h2{font:400 clamp(3.6rem,6.8vw,7rem)/.98 var(--serif);letter-spacing:-.04em}
+h1 em,h2 em{font-weight:400;color:var(--red)}
+h3{font:600 1.35rem/1.2 var(--sans);letter-spacing:-.035em}
+a{color:inherit;text-underline-offset:.24em}
+button,input{font:inherit}
+a,button,summary,input{touch-action:manipulation}
+:focus-visible{outline:3px solid #2076b6;outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{max-width:1560px;margin:auto;padding-inline:var(--gutter)}
+.skip{position:fixed;z-index:20;left:1rem;top:-5rem;background:white;padding:.6rem}.skip:focus{top:.6rem}
+.mast{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:8}
+.nav-wrap,.foot-top{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.nav-wrap{min-height:72px}
+.brand{display:inline-flex;align-items:center;gap:.4rem;text-decoration:none;font:600 2rem/1 var(--sans);letter-spacing:-.085em}
+.brand-by{font:500 .72rem/1 var(--sans);letter-spacing:0;align-self:flex-end;margin:0 0 .28rem .18rem}
+.mark{position:relative;display:inline-flex;align-items:center;width:1.65rem;height:1.65rem;margin-right:.14rem}
+.mark i{position:absolute;display:block;background:var(--red);width:1.65rem;height:.32rem;transform:rotate(-47deg)}.mark i:nth-child(2){transform:rotate(13deg)}.mark i:nth-child(3){transform:rotate(73deg)}
+nav{display:flex;align-items:center;gap:clamp(1rem,2.6vw,3rem)}
+nav a,.text-link{display:inline-flex;min-height:44px;align-items:center;font-size:.92rem;font-weight:600}
+nav a{text-decoration:none}nav a:hover,.text-link:hover{text-decoration:underline;color:var(--red)}
+.pill,.button{display:inline-flex;align-items:center;justify-content:center;gap:1.1rem;border:0;border-radius:2rem;min-height:47px;padding:.75rem 1.3rem;font:600 .93rem/1.2 var(--sans);cursor:pointer;text-decoration:none}
+.red,.button{background:var(--red);color:white}.ink{background:var(--ink);color:white}
+.pill:hover,.button:hover{background:#752a1f;color:white}
+.cover{padding-top:clamp(1.4rem,3vw,3rem);padding-bottom:clamp(1.8rem,3vw,3.2rem)}
+.section-line,.cover-top,figcaption,.rubric{display:flex;align-items:center}
+.section-line,.cover-top{justify-content:space-between;gap:1rem;font:500 .75rem/1.4 var(--mono)}
+.cover-top a{font-family:var(--sans);font-size:.83rem;text-decoration:none}
+.rubric{text-transform:uppercase;letter-spacing:.095em;gap:.65rem;font:600 .71rem/1.5 var(--mono)}
+.rubric i{width:.58rem;height:.58rem;background:var(--red);border-radius:50%;flex:none}
+.cover-spread{display:grid;grid-template-columns:.83fr 1.17fr;align-items:center;gap:0;min-height:clamp(33rem,38vw,40rem)}
+.cover-copy{position:relative;z-index:1;padding-block:2rem}
+.cover h1{font-size:clamp(6.8rem,9.55vw,10rem);line-height:.82;letter-spacing:-.05em}
+.cover h1 em{white-space:nowrap}
+.cover-copy p{font-size:clamp(1.05rem,1.35vw,1.3rem);line-height:1.5;max-width:37ch;margin:1.55rem 0}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem 1.25rem}
+.motion{min-width:0;position:relative}
+.motion img{width:100%;height:auto;display:block;aspect-ratio:1.64;object-fit:contain;mix-blend-mode:multiply}
+.motion figcaption{border-top:1px solid var(--line);gap:.7rem;padding-top:.45rem;font:.66rem/1.3 var(--mono);color:var(--muted)}
+.motion figcaption span:last-child{margin-left:auto}.cross{color:var(--red);font-size:1rem}
+.section-line{border-top:1px solid var(--line);padding-top:1rem;margin-bottom:clamp(1.8rem,3.4vw,3.3rem)}
+.casebook{padding-block:clamp(2.5rem,5vw,5rem);background:#202323;color:#f6f3eb}
+.casebook .section-line{border-color:#666964;color:#e6e2d7}.casebook i{background:var(--signal)}
+.case-layout,.split,.registry-grid,.dispatch-grid,.faq-wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2.2rem,6vw,7rem);align-items:start}
+.case-intro h2 em{color:var(--signal)}
+.case-intro p,.registry-grid p,.dispatch p{max-width:39ch;margin-top:1.1rem}
+.case-intro p{color:#d0d2c9}
+.hero-card{background:#2a2d2c;padding:clamp(1rem,2.5vw,2.4rem);border:1px solid #60635e}
+.card-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.45rem}
+.card-head strong{font-size:1.1rem}.eyebrow,.axis{font:.7rem/1.4 var(--mono)}
+.case-controls{display:flex;flex-wrap:wrap;gap:.35rem;margin:1rem 0}
+.case-controls button,.preferences button{min-height:44px;border:1px solid #777d74;border-radius:2rem;background:transparent;color:inherit;padding:.36rem .78rem;font:600 .8rem var(--sans);cursor:pointer}
+.case-controls button[aria-pressed="true"]{background:#f4ebd8;border-color:#f4ebd8;color:#242521}
+.chart-area{height:clamp(8rem,12vw,13rem);position:relative;isolation:isolate;background:repeating-linear-gradient(0deg,#c5cec025 0 1px,transparent 1px 25%),repeating-linear-gradient(90deg,#c5cec015 0 1px,transparent 1px 20%);border-bottom:1px solid #778075}
+.signal-zone{position:absolute;inset:0 0 0 70%;background:#ff846514;border-left:1px dashed var(--signal);z-index:-1}.signal-zone span{font:.68rem/1 var(--mono);color:var(--signal);padding:.3rem;display:block}
+.plot{position:absolute;inset:1rem 0 0;width:100%;height:calc(100% - 1rem)}
+#plotLine{fill:none;stroke:var(--signal);stroke-width:2;vector-effect:non-scaling-stroke}#plotArea{fill:#ff846518}
+.axis{display:flex;justify-content:space-between;padding-top:.35rem;color:#d3d3c8}
+.verdict{border-top:1px solid #636760;margin-top:1rem;padding-top:.85rem;min-height:5rem}.verdict strong{color:var(--signal)}.verdict p{font-size:.89rem}
+.evidence-rows,.tools-grid{display:grid;gap:clamp(1.4rem,3.7vw,4rem)}
+.evidence-rows{grid-template-columns:repeat(3,1fr);margin:2.4rem 0 1rem}
+.evidence-row{border-top:1px solid #636760;padding-top:1rem}.evidence-row h3{font-size:1.03rem}.evidence-row p{font-size:.92rem;color:#d0d2c9;margin-top:.5rem}
+.casebook .text-link:hover{color:var(--signal)}
+.method,.resources,.faq-wrap{padding-block:var(--space)}
+.stages{border-top:1px solid var(--ink)}
+.stages article{border-bottom:1px solid var(--line);padding:1.15rem 0}
+.stages article p,.tools-grid article>p{color:var(--muted);margin-top:.45rem;max-width:52ch}
+.resources{padding-top:0}.tools-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:2rem}
+.tool-img{display:block;overflow:hidden;background:#dedace}.tool-img img{display:block;width:100%;aspect-ratio:1.92;height:auto;object-fit:cover;transition:transform .3s}
+a.tool-img:hover img{transform:scale(1.025)}.tools-grid h3{font:400 clamp(2.15rem,3.3vw,3.4rem)/1.1 var(--serif);margin-top:1rem}
+.details summary,.faq summary{cursor:pointer;font-weight:600;min-height:46px;padding:.55rem 0;text-underline-offset:.24em}
+.details summary{text-decoration:underline}.details>div{margin-top:.5rem}.calc-fields{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}.calc-fields label{font-size:.87rem}
+.calc-grid input{display:block;min-width:0;width:100%;margin:.35rem 0;padding:.6rem;border:1px solid #8e9087;background:#fffdf8}
+.calc-grid{margin:.8rem 0}.calc-result{margin-top:.65rem}.calc-result strong{display:block;font-size:1.6rem}.calc-result p{font-size:.86rem}
+.registry{background:#e5e5dc;padding-block:var(--space)}
+.registry-grid dl div{display:flex;align-items:center;justify-content:space-between;padding:.6rem .1rem;border-bottom:1px solid #aaa99e}
+.registry-grid dd{font:400 clamp(2.6rem,3.9vw,4rem)/1 var(--serif)}
+.dispatch{color:#fff6e5;background:#96351f;padding-block:var(--space)}.dispatch-grid{align-items:center}
+.dispatch h2{margin-top:1rem}.dispatch h2 em{color:#ffe2b4}.dispatch .rubric i{background:#ffdeb0}
+.subscription label{display:block;font-weight:600;margin-bottom:.5rem}.field-row{display:flex;gap:.35rem;background:var(--paper);padding:.35rem;border-radius:.45rem}
+.field-row input{background:transparent;border:none;padding:.6rem;min-width:0;flex:1;color:var(--ink)}
+.field-row .button{background:var(--ink);border-radius:.23rem}.button:disabled{opacity:.7}
+.dispatch .form-note,.dispatch .form-message{font-size:.84rem;margin-top:.65rem}.form-error{font-weight:600}
+.preferences{border:0;padding:0;margin:1rem 0}.preferences button{border-color:#e7af98;margin:.35rem .12rem .1rem 0}.preferences button[aria-pressed="true"]{background:var(--paper);color:var(--ink)}
+.faq-wrap h2{font-size:clamp(3.2rem,5.3vw,5.5rem)}.faq details{border-bottom:1px solid var(--line)}.faq summary{padding:.85rem .15rem}.faq p{padding-bottom:1rem;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding-block:2rem}footer p{margin-top:1rem;color:var(--muted);font-size:.82rem}
+.sticky-cta{position:fixed;z-index:7;bottom:max(.8rem,env(safe-area-inset-bottom));right:1rem;filter:drop-shadow(0 .2rem .4rem #0003)}body.has-sticky footer{padding-bottom:5rem}
+@media(max-width:900px){.mast nav{gap:.85rem}.cover h1{font-size:clamp(5.5rem,10vw,7rem)}.case-layout,.split,.registry-grid,.dispatch-grid,.faq-wrap{gap:2rem}}
+@media(max-width:700px){
+ .mast nav{display:none}.nav-wrap{min-height:60px}.mast .pill{min-height:42px;font-size:.84rem;padding:.55rem .85rem}.brand{font-size:1.8rem}
+ .cover-top a{font-size:.73rem}.rubric,.section-line{font-size:.64rem}.cover-top{gap:.5rem}
+ .cover-spread,.case-layout,.split,.registry-grid,.dispatch-grid,.faq-wrap,.tools-grid,.evidence-rows{grid-template-columns:1fr}
+ .cover-spread{min-height:0;gap:.4rem}.cover-copy{padding:1.9rem 0 .4rem}.cover h1{font-size:clamp(5rem,15.7vw,7rem);line-height:.83}
+ .cover-copy p{font-size:1rem;margin:1.05rem 0}.actions{gap:.2rem .8rem}.actions .text-link{font-size:.83rem}.actions .pill{padding:.65rem .9rem;font-size:.85rem}
+ .motion img{aspect-ratio:1.65;object-fit:cover}.motion figcaption{margin-top:.1rem}
+ .evidence-rows{gap:1.1rem}.case-intro h2 br,.method h2 br,.registry h2 br{display:none}.case-intro h2 em,.method h2 em,.registry h2 em{margin-left:.1em}
+ .foot-top{align-items:start;flex-wrap:wrap}footer nav{gap:.2rem 1rem;flex-wrap:wrap}.casebook :focus-visible,.dispatch :focus-visible{outline-color:#ffdaa4}
+}
+@media(max-width:370px){.brand-by{display:none}.actions{gap:0 .6rem}.field-row{flex-direction:column}.field-row input{min-height:44px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+.mobile-menu{display:none}
+@media(max-width:700px){
+ .nav-wrap{gap:.5rem}.mobile-menu{display:block;margin-left:auto}.mobile-menu summary{cursor:pointer;min-height:44px;display:grid;place-items:center;padding-inline:.3rem;font-size:.83rem;font-weight:600;list-style:none}.mobile-menu summary::-webkit-details-marker{display:none}
+ .mobile-menu[open] nav{position:absolute;inset:100% 0 auto;display:grid;gap:0;background:var(--paper);padding:.5rem var(--gutter);border-block:1px solid var(--line);box-shadow:0 10px 20px #201d1710}.mobile-menu nav a{border-bottom:1px solid #d4d1c6}
+}
 </style>
 </head>
 <body>
-<a class="skip button primary" href="#main">Skip to content</a>
-<header class="site-head">
-  <div class="wrap head-inner">
-    <a class="brand" href="/" aria-label="DOPPEL by Innait, home"><span class="mark" aria-hidden="true"></span><strong>DOPPEL</strong><small>by Innait</small></a>
-    <nav class="site-nav" aria-label="Main">
-      <a href="#report" data-sample="navigation">Sample report</a>
-      <a href="/field-sheet/">Field sheet</a>
-      <a href="#status">Registry</a>
-    </nav>
-    <a class="button ghost" href="#early-access" data-cta="header">Get the notes <span class="arrow" aria-hidden="true">↗</span></a>
-  </div>
-</header>
-
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap nav-wrap"><a class="brand" href="/" aria-label="DOPPEL by Innait, home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Doppel<span class="brand-by">by Innait</span></a>
+<nav aria-label="Primary"><a href="#report" data-sample="navigation">Casebook</a><a href="#method">Method</a><a href="#tools">Field tools</a></nav>
+<details class="mobile-menu"><summary aria-label="Site navigation">Menu</summary><nav aria-label="Mobile navigation"><a href="#report" data-sample="navigation">Casebook</a><a href="#method">Method</a><a href="#tools">Field tools</a><a href="#status">Registry</a></nav></details>
+<a class="pill red" href="#early-access" data-cta="header">Get field notes <span aria-hidden="true">↗</span></a></div></header>
 <main id="main" tabindex="-1">
-  <div class="hero">
-    <div class="wrap">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">Innait Research &nbsp;/&nbsp; Prediction markets</p>
-          <h1>The wallet bought.<br><em>Would it again?</em></h1>
-          <p class="lede">We study the rules behind public Polymarket trades. Get the evidence for each wallet hypothesis and find out how it fares in markets it has never seen.</p>
-          <div class="signup-panel" id="early-access" tabindex="-1">
-            <form id="eaForm" action="https://formsubmit.co/hello@innait.ai" method="POST">
-              <input id="signupSource" type="hidden" name="signup_source" value="homepage">
-              <input type="hidden" name="_subject" value="DOPPEL early access">
-              <input type="hidden" name="_template" value="table">
-              <input type="hidden" name="_next" value="https://innait.ai/#early-access">
-              <label for="eaEmail">Email address for free research notes</label>
-              <div class="field-row">
-                <input id="eaEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="eaPrivacy eaError">
-                <button class="button" type="submit" id="eaSubmit">Send me the notes <span class="arrow" aria-hidden="true">↗</span></button>
-              </div>
-              <p class="form-note" id="eaPrivacy">Research notes and early-access invitations by email. FormSubmit processes your signup.</p>
-              <p class="form-message form-error" id="eaError" role="alert" hidden><span id="eaErrorText"></span> You can also <a href="mailto:hello@innait.ai?subject=DOPPEL%20early%20access">email Innait</a>.</p>
-            </form>
-            <div class="confirm" id="eaConfirm" hidden>
-              <h3 id="eaConfirmHead" tabindex="-1">Request received.</h3>
-              <p>While you wait for the next research note, try the field sheet on a wallet you follow.</p>
-              <a class="label-link" href="/field-sheet/">Open the wallet field sheet <span class="arrow" aria-hidden="true">↗</span></a>
-              <fieldset class="preferences" id="eaInterest">
-                <legend>What would you like to follow? <span>(Optional)</span></legend>
-                <button type="button" data-interest="Wallet research" aria-pressed="false">Wallet research</button>
-                <button type="button" data-interest="Strategy reports" aria-pressed="false">Strategy reports</button>
-                <button type="button" data-interest="The gated feed" aria-pressed="false">Gated strategy feed</button>
-              </fieldset>
-              <p class="form-message" id="eaInterestStatus" role="status"></p>
-            </div>
-          </div>
-          <a class="sample-link" href="#report" data-sample="hero">Try a sample investigation <span aria-hidden="true">↓</span></a>
-        </div>
-        <div class="optics" aria-hidden="true">
-          <img src="/assets/refraction-1280.webp" srcset="/assets/refraction-640.webp 640w, /assets/refraction-1280.webp 1280w" sizes="(max-width: 740px) 100vw, 58vw" width="1280" height="1280" fetchpriority="high" alt="">
-        </div>
-      </div>
-      <div class="status-strip" aria-label="Research status">
-        <span><span class="status-dot" aria-hidden="true"></span><b>Pre-launch</b></span>
-        <span>Public data · Paper research</span>
-        <span><b>0</b> live strategies</span>
-        <a href="#status">Research registry <span class="arrow" aria-hidden="true">&nbsp;↘</span></a>
-      </div>
-    </div>
-  </div>
-
-  <section class="paper" id="report" aria-labelledby="reportTitle" tabindex="-1">
-    <div class="wrap report-grid">
-      <div class="report-aside">
-        <p class="eyebrow">Inside a research note</p>
-        <h2 id="reportTitle">Same wallet.<br><em>Different evidence.</em></h2>
-        <p>Suppose a wallet buys YES near the end of a five-minute BTC market. Our hypothesis is that it needs two things: a rising price and greater buy-side depth in the book.</p>
-        <p>Switch between three simulated windows to see when that explanation calls for a trade, a pass, or an open question.</p>
-        <a class="label-link" href="/field-sheet/">Use the wallet field sheet <span aria-hidden="true">↗</span></a>
-      </div>
-      <div>
-        <figure class="hero-card" aria-labelledby="demoTitle">
+<section class="cover wrap" aria-labelledby="cover-title">
+<div class="cover-top"><span class="rubric"><i></i> Prediction market research</span><a href="#status">Pre-launch research <span aria-hidden="true">↘</span></a></div>
+<div class="cover-spread">
+<div class="cover-copy"><h1 id="cover-title">Anatomy<br><em>of a trade.</em></h1>
+<p>One trade tells you what a wallet did. We use public Polymarket data to investigate what made it act, then test the rule on the next market.</p>
+<div class="actions"><a class="pill ink" href="#report" data-sample="hero">Explore the casebook <span aria-hidden="true">↓</span></a><a class="text-link" href="#early-access" data-cta="hero">Get free field notes ↗</a></div></div>
+<figure class="motion"><img src="/assets/motion-1280.webp" srcset="/assets/motion-640.webp 640w, /assets/motion-1280.webp 1280w" sizes="(max-width: 700px) 100vw, 62vw" width="1280" height="850" fetchpriority="high" alt="Overlapping black and vermilion impressions of a horse in full stride."><figcaption><span class="cross">+</span> Motion study <span>Equine gait</span></figcaption></figure>
+</div></section>
+<section class="casebook" id="report" aria-labelledby="reportTitle" tabindex="-1"><div class="wrap">
+<div class="section-line"><span class="rubric"><i></i> The casebook</span><span>Interactive sample</span></div>
+<div class="case-layout"><div class="case-intro"><h2 id="reportTitle">When does <br>the wallet <em>buy?</em></h2>
+<p>A wallet buys YES near the close of a BTC market. The proposed rule needs two things: a rising price and greater buy-side depth in the final 90 seconds.</p>
+<p>Change the evidence to see when the rule fires, when it passes, and when the data runs out.</p></div>
+<figure class="hero-card" aria-labelledby="demoTitle">
           <figcaption class="card-head">
-            <strong id="demoTitle">BTC · 5-minute market</strong>
+            <strong id="demoTitle">BTC / Five-minute market</strong>
             <span class="eyebrow">Illustrative example</span>
           </figcaption>
           <div class="case-controls" id="caseControls" role="group" aria-label="Example scenarios" hidden>
@@ -429,66 +183,27 @@
             <strong id="caseVerdict">Candidate trigger</strong>
             <p id="caseSummary">BTC rises and the public order book shows greater buy depth in the final 90 seconds.</p>
           </div>
-        </figure>
-        <div class="evidence-rows">
+        </figure></div><div class="evidence-rows">
           <article class="evidence-row"><h3>What the market showed</h3><p id="reportObserved">BTC moved higher near the close, and the order book recorded increased buy depth before the candidate entry.</p></article>
           <article class="evidence-row"><h3>What the rule would do</h3><p id="reportRule">Flag a candidate buy only when both conditions occur inside the final 90 seconds.</p></article>
           <article class="evidence-row"><h3>What would rule it out</h3><p id="reportTest">New windows where the rule repeatedly fires late, triggers when the wallet passes, or loses its edge after fees and available depth.</p></article>
         </div>
-        <a class="label-link" href="#early-access" data-cta="report">Send me future research notes <span class="arrow" aria-hidden="true">↗</span></a>
-      </div>
-    </div>
-  </section>
 
-  <section class="next-note" aria-labelledby="nextTitle">
-    <div class="wrap note-grid">
-      <div><p class="eyebrow">The next question</p><h2 id="nextTitle">What if the wallet <em>walks away?</em></h2></div>
-      <div><p>A wallet that skips a trade can teach us as much as one that buys. Get the proposed rule, the evidence that could break it, and the verdict when a test is published.</p>
-      <a class="button primary" href="#early-access" data-cta="next_question">Send me the research notes <span aria-hidden="true">↗</span></a></div>
-    </div>
-  </section>
-
-  <section id="method">
-    <div class="wrap">
-      <div class="section-intro">
-        <p class="eyebrow">Method</p>
-        <h2>Put the idea on trial.</h2>
-        <p>A public trade tells us what happened. DOPPEL asks whether a rule based on information available at the time can explain the trade and hold up in new markets.</p>
-      </div>
-      <div class="research-steps">
-        <article><h3>Reconstruct</h3><p>Use public fills and order books to propose a rule. Record when the evidence is too thin to infer one.</p></article>
-        <article><h3>Test forward</h3><p>Freeze the rule before replaying unseen windows. Test timing, trading fees, and the depth actually available.</p></article>
-        <article><h3>Publish the decision</h3><p>Record whether a trial passed, failed, or lacked enough evidence. Live trading requires a separate approval.</p></article>
-      </div>
-      <details class="details">
-        <summary>Read the methodology in more detail</summary>
-        <div><p>DOPPEL uses Polymarket international as a public, read-only research source. The research workflow timestamps what was observable, defines the acceptance criteria before evaluation, and uses paper or replay results to judge each candidate. Polymarket US and Kalshi are the intended execution venues after the required gates and owner approval.</p></div>
-      </details>
-    </div>
-  </section>
-
-  <section class="research" id="status">
-    <div class="wrap">
-      <div class="registry-top">
-        <div>
-          <p class="eyebrow">Research status</p>
-          <h2>The gate registry.</h2>
-        </div>
-        <time datetime="2026-11-28">Status as of Nov 28, 2026</time>
-      </div>
-      <dl class="metrics">
-        <div><dt>Published trials</dt><dd>0</dd></div>
-        <div><dt>Gate passes</dt><dd>0</dd></div>
-        <div><dt>Live strategies</dt><dd>0</dd></div>
-      </dl>
-      <p class="registry-note">Live trading is off. As public records become available, this registry will include passes, failures, and abstentions with their trial evidence.</p>
-    </div>
-  </section>
-
-  <section class="calculator" id="calculator" aria-label="Copy-cost calculator">
-    <div class="wrap">
-      <details class="details" id="costDetails">
-        <summary>Explore the cost of entering after a fill</summary>
+<a class="text-link" href="#early-access" data-cta="report">Get the next investigation ↗</a>
+</div></section>
+<section class="method wrap" id="method"><div class="section-line"><span class="rubric"><i></i> The method</span></div>
+<div class="split"><h2>How we read <br><em>a wallet.</em></h2><div class="stages">
+<article><h3>Observe the decision</h3><p>Start with the fill, the public book and what was visible before the wallet acted. Look for comparable windows it skipped.</p></article>
+<article><h3>Freeze the rule</h3><p>Write down the inputs, timing and failure criteria before opening the next set of markets.</p></article>
+<article><h3>Test it forward</h3><p>Replay unseen markets with trading fees and available depth. Record a pass, a failure or an abstention.</p></article></div></div>
+</section>
+<section class="resources wrap" id="tools"><div class="section-line"><span class="rubric"><i></i> Field tools</span></div>
+<h2>On the <em>workbench.</em></h2>
+<div class="tools-grid">
+<article><a href="/field-sheet/" class="tool-img" aria-label="Open the wallet field sheet"><img src="/assets/notebook.webp" loading="lazy" width="640" height="370" alt="A vermilion field notebook in sunlight."></a>
+<h3>Wallet field sheet</h3><p>Record the fill, the possible rule and what would change your mind. Fill it in privately and print a copy.</p><a class="text-link" href="/field-sheet/">Open the field sheet ↗</a></article>
+<article id="calculator"><div class="tool-img"><img src="/assets/caliper.webp" loading="lazy" width="640" height="370" alt="A steel caliper on slate blue paper."></div><h3>Cost of a late entry</h3><p>See how a small move in price changes the cost of entering after a wallet has already traded.</p><details class="details" id="costDetails">
+        <summary>Open cost calculator</summary>
         <div>
           <p>This illustration shows how an assumed price change affects a trade entered later. The model uses a 50¢ starting contract price and excludes fees.</p>
           <div class="calc-grid">
@@ -503,34 +218,59 @@
             </div>
           </div>
         </div>
-      </details>
-    </div>
-  </section>
-
-  <section id="faq">
-    <div class="wrap faq-grid">
-      <div><p class="eyebrow">FAQ</p><h2>Before you join.</h2></div>
-      <div class="faq">
+      </details></article>
+</div></section>
+<section id="status" class="registry"><div class="wrap"><div class="section-line"><span class="rubric"><i></i> Research registry</span><time datetime="2026-11-28">28 November 2026</time></div>
+<div class="registry-grid"><div><h2>The public <br><em>record.</em></h2><p>Live trading is off. As trial evidence is published, the registry will include failures and abstentions alongside passes.</p></div>
+<dl><div><dt>Published trials</dt><dd>0</dd></div><div><dt>Gate passes</dt><dd>0</dd></div><div><dt>Live strategies</dt><dd>0</dd></div></dl></div></div></section>
+<section id="early-access" class="dispatch" tabindex="-1"><div class="wrap dispatch-grid"><div><span class="rubric"><i></i> Field notes by email</span><h2>Follow the<br><em>evidence.</em></h2><p>Get the rule under investigation, the evidence that could break it, and the verdict when the trial is published.</p></div><div class="subscription"><form id="eaForm" action="https://formsubmit.co/hello@innait.ai" method="POST">
+              <input id="signupSource" type="hidden" name="signup_source" value="homepage">
+              <input type="hidden" name="_subject" value="DOPPEL early access">
+              <input type="hidden" name="_template" value="table">
+              <input type="hidden" name="_next" value="https://innait.ai/#early-access">
+              <label for="eaEmail">Email address</label>
+              <div class="field-row">
+                <input id="eaEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="eaPrivacy eaError">
+                <button class="button" type="submit" id="eaSubmit">Subscribe free <span class="arrow" aria-hidden="true">↗</span></button>
+              </div>
+              <p class="form-note" id="eaPrivacy">Research notes and early-access invitations by email. FormSubmit processes your signup.</p>
+              <p class="form-message form-error" id="eaError" role="alert" hidden><span id="eaErrorText"></span> You can also <a href="mailto:hello@innait.ai?subject=DOPPEL%20early%20access">email Innait</a>.</p>
+            </form>
+            <div class="confirm" id="eaConfirm" hidden>
+              <h3 id="eaConfirmHead" tabindex="-1">Request received.</h3>
+              <p>While you wait for the next research note, try the field sheet on a wallet you follow.</p>
+              <a class="label-link" href="/field-sheet/">Open the wallet field sheet <span class="arrow" aria-hidden="true">↗</span></a>
+              <fieldset class="preferences" id="eaInterest">
+                <legend>What would you like to follow? <span>(Optional)</span></legend>
+                <button type="button" data-interest="Wallet research" aria-pressed="false">Wallet research</button>
+                <button type="button" data-interest="Strategy reports" aria-pressed="false">Strategy reports</button>
+                <button type="button" data-interest="The gated feed" aria-pressed="false">Gated strategy feed</button>
+              </fieldset>
+              <p class="form-message" id="eaInterestStatus" role="status"></p>
+            </div></div></div></section>
+<section class="faq-wrap wrap" id="faq"><h2>Reader <em>questions.</em></h2><div class="faq">
         <details><summary>What can I use today?</summary><p>The sample report, printable wallet field sheet, and calculator are public. You can also follow the registry and request early access. Live trading is off.</p></details>
         <details><summary>How is this different from a wallet alert?</summary><p>A wallet alert tells you a fill happened. DOPPEL uses observed fills to propose a rule, then tests whether the rule could identify opportunities using only information available at the time.</p></details>
         <details><summary>When does early access open?</summary><p>Invitations are planned in cohorts after a strategy clears its research gates. Pricing and timing will be shared before any paid offer.</p></details>
         <details><summary>Do I need to connect a wallet?</summary><p>Joining takes one email address. Innait will never ask you for a private key or seed phrase.</p></details>
-      </div>
-    </div>
-  </section>
+      </div></section>
 </main>
-
-<footer class="footer">
-  <div class="wrap">
-    <a class="brand" href="/" aria-label="DOPPEL by Innait, home"><span class="mark" aria-hidden="true"></span><strong>DOPPEL</strong><small>by Innait</small></a>
-    <nav aria-label="Footer"><a href="#report" data-sample="footer">Sample report</a><a href="#status">Registry</a><a href="/field-sheet/">Field sheet</a><a href="#calculator">Calculator</a><a href="mailto:hello@innait.ai">Contact Innait</a></nav>
-    <p>Innait · Klamath Falls, Oregon. DOPPEL is pre-launch research. Illustrative examples and paper trials are hypothetical. Prediction markets involve risk of loss.</p>
-  </div>
-</footer>
-<div class="sticky-cta" id="stickyCta" hidden>
-  <a class="button primary" href="#early-access" data-cta="sticky">Get the notes <span class="arrow" aria-hidden="true">↗</span></a>
-</div>
+<footer><div class="wrap"><div class="foot-top"><a class="brand" href="/" aria-label="DOPPEL by Innait, home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Doppel<span class="brand-by">by Innait</span></a><nav aria-label="Footer"><a href="#report" data-sample="footer">Casebook</a><a href="/field-sheet/">Field sheet</a><a href="#status">Registry</a><a href="mailto:hello@innait.ai">Contact</a></nav></div><p>Innait · Klamath Falls, Oregon. Examples and paper trials are hypothetical. Prediction markets involve risk of loss.</p></div></footer>
+<div id="stickyCta" class="sticky-cta" hidden><a class="pill red" href="#early-access" data-cta="sticky">Get the free field notes ↗</a></div>
 <script>
+  const menu = document.querySelector('.mobile-menu');
+  menu.addEventListener('click', event => {
+    if (event.target.closest('a')) menu.open = false;
+  });
+  document.addEventListener('click', event => {
+    if (menu.open && !menu.contains(event.target)) menu.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    }
+  });
   // Keep sample paths continuous only while the example has data.
   const triggerLine = document.querySelector('#plotLine').getAttribute('d');
   const scenarios = {
@@ -610,7 +350,7 @@
   const report = document.querySelector('#report');
   const access = document.querySelector('#early-access');
   const sticky = document.querySelector('#stickyCta');
-  const entrySources = new Set(['header', 'report', 'next_question', 'sticky']);
+  const entrySources = new Set(['header', 'report', 'hero', 'sticky']);
   const sourceField = document.querySelector('#signupSource');
   let placement = new URLSearchParams(location.search).get('from') === 'field-sheet' ? 'field_sheet' : 'homepage';
   sourceField.value = placement;
@@ -644,7 +384,7 @@
     frame = 0;
     const accessBox = access.getBoundingClientRect();
     const formInView = accessBox.top < innerHeight && accessBox.bottom > 0;
-    const show = mobile.matches && !formInView && !signupConfirmed && accessBox.bottom < 67
+    const show = mobile.matches && !formInView && !signupConfirmed && document.querySelector('.cover').getBoundingClientRect().bottom < 0
       && !document.activeElement.matches('input, textarea, select');
     sticky.hidden = !show;
     document.body.classList.toggle('has-sticky', show);

@@ -1,0 +1,18 @@
+/* Shared print-inspired visual system for the two standalone Innait services. */
+:root{
+  --ink:#222420;--muted:#585951;--bg:#f6f3eb;--band:#e9e6db;--line:#bab9ae;
+  --green-950:#252725;--green-900:#31332e;--green-800:#573a30;--accent:#a33522;--accent-strong:#74271a;
+  --green-600:#8d3426;--green-050:#f4ede2;--green-100:#efe1d5;--green-bright:#ffb095;
+  --shadow-sm:none;--shadow-lg:none;--r-sm:4px;--r-md:5px;--r-lg:6px;
+  --font-display:"Instrument Serif",Georgia,serif;--font-body:"DM Sans",system-ui,sans-serif
+}
+.site-header{background:#f6f3ebf5}.wordmark{font:700 1.6rem/1 var(--font-body);letter-spacing:-.07em}
+.page-hero{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);padding-block:clamp(3.2rem,7vw,6.5rem)}
+.page-hero::before,.page-hero::after{content:none}
+.page-hero h1{font:400 clamp(3.2rem,7.3vw,6.9rem)/.95 var(--font-display);letter-spacing:-.048em}
+.page-hero h1 em{color:var(--accent);font-weight:400}
+.page-hero p{color:var(--muted);max-width:50ch;margin-top:1.2rem}
+h2{font:400 clamp(2.1rem,4.2vw,3.8rem)/1.05 var(--font-display)}
+.note,.faq details,.card{background:#fbf9f3;border-radius:4px;box-shadow:none}
+.btn-primary{box-shadow:none}.site-header .wordmark .ai{color:var(--accent)}
+footer{color:#e2ded2}
