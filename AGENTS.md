@@ -1,7 +1,7 @@
 # Innait GitHub Pages
 
-- The production site is https://innait.ai. The root homepage is the self-contained
-  DOPPEL landing page in index.html. check/index.html and assessment/index.html
+- The production site is https://innait.ai. The root homepage is the DOPPEL landing page in index.html, with responsive WebP art in assets/.
+  field-sheet/index.html is the public printable wallet worksheet. check/index.html and assessment/index.html
   are separate legacy entry points with their own audiences and navigation.
 - Pull the latest main before editing. The homepage has inline HTML, CSS, and
   JavaScript and needs no dependencies or build step. Coordinate ownership of

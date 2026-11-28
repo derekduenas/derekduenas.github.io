@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>DOPPEL by Innait | See the rule behind the trade</title>
+<title>DOPPEL by Innait | Would this wallet buy again?</title>
 <meta name="description" content="DOPPEL turns public Polymarket trades into testable strategy hypotheses. Explore a sample reconstruction and join the Innait research list.">
 <link rel="canonical" href="https://innait.ai/">
 <meta property="og:type" content="website">
@@ -11,16 +11,16 @@
 <meta property="og:url" content="https://innait.ai/">
 <meta property="og:title" content="DOPPEL by Innait">
 <meta property="og:description" content="See the evidence behind a candidate Polymarket strategy and what would make DOPPEL reject it.">
-<meta property="og:image" content="https://innait.ai/og-image.png?v=2">
+<meta property="og:image" content="https://innait.ai/og-image.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="DOPPEL by Innait, prediction-market strategy research">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://innait.ai/og-image.png?v=2">
+<meta name="twitter:image" content="https://innait.ai/og-image.png?v=3">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     color-scheme: dark;
@@ -257,6 +257,75 @@
     body.has-sticky .footer { padding-bottom: calc(7rem + env(safe-area-inset-bottom)); }
   }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+  :root { --night: #090c0b; --paper: #f5f1e7; --serif: "Instrument Serif", Georgia, serif; }
+  .site-head { background: #0a0d0bf5; border-color: #ffffff22; }
+  .site-nav a { color: #d4d7d1; }
+  .brand strong { letter-spacing: -.065em; }
+  .hero { background: #070a08; padding: 0; }
+  .hero::before { content: none; }
+  .hero-grid { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0,1fr); padding-block: clamp(3.6rem,6.7vw,6.9rem) clamp(2.75rem,5vw,5rem); }
+  .hero-copy { position: relative; width: min(56%, 44rem); }
+  .hero-copy > .eyebrow, .next-note .eyebrow { color: var(--lime); letter-spacing: .115em; }
+  .hero h1 { font: 500 clamp(3.8rem,6.35vw,6.6rem)/.98 var(--display); letter-spacing: -.085em; max-width: none; margin: 1.3rem 0 1.45rem; }
+  h1 em, h2 em { font: italic 400 1.12em/.93 var(--serif); letter-spacing: -.045em; }
+  .hero h1 em { color: #e2f8ae; }
+  .hero .lede { max-width: 40ch; color: #d6d9d1; font-size: clamp(1rem,1.37vw,1.19rem); }
+  .optics { position: absolute; z-index: -1; inset: 0 calc(-1 * var(--gutter)) 0 39%; pointer-events: none; }
+  .optics img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 54% 50%; mask-image: linear-gradient(90deg, transparent, black 23%); }
+  .signup-panel { margin-top: clamp(1.55rem,3vw,2.55rem); max-width: 29rem; scroll-margin-top: 1.5rem; }
+  .signup-panel label { display: block; font-size: .88rem; font-weight: 650; margin-bottom: .55rem; color: var(--ink); }
+  .signup-panel .field-row { gap: .3rem; padding: .28rem; border: 1px solid #718068; border-radius: 9px; background: #101510; flex-wrap: nowrap; }
+  .signup-panel input[type="email"] { flex: 1 1 8rem; min-width: 0; width: 100%; background: transparent; border: 0; color: var(--ink); min-height: 44px; }
+  .signup-panel input::placeholder { color: #aeb6ac; }
+  .signup-panel input[aria-invalid="true"] { outline: 2px solid #fdaea3; }
+  .signup-panel .button { flex: 0 0 auto; background: var(--lime); color: var(--lime-ink); min-height: 44px; font-size: .89rem; }
+  .signup-panel .button:hover { background: #e8ffa6; }
+  .signup-panel .form-note { color: #b9c0b6; font-size: .74rem; max-width: 49ch; }
+  .signup-panel .form-error { color: #ffb3a5; }
+  .signup-panel .confirm,.signup-panel .preferences button { color: var(--body); }
+  .signup-panel .confirm .label-link { color: var(--lime); }
+  .signup-panel .preferences button:hover,.signup-panel .preferences button[aria-pressed="true"] { color: var(--night); }
+  .sample-link { display: inline-flex; gap: .65rem; align-items: center; min-height: 44px; margin-top: .4rem; font-size: .86rem; color: var(--ink); }
+  .status-strip { margin: 0; padding: .5rem 0; }
+  .report-grid { align-items: start; }
+  .report-aside { gap: 1.1rem; }
+  .report-aside h2 { font-size: clamp(2.8rem,4.75vw,5.25rem); }
+  .report-aside > p { max-width: 38ch; }
+  .report-aside .eyebrow { padding-left: 2.2rem; position: relative; }
+  .report-aside .eyebrow::before { content:""; position:absolute; left:0; top:50%; width:1.55rem; border-top:1px solid; }
+  .paper .hero-card { border-radius: 8px; background: #111911; box-shadow: none; margin-bottom: 1.25rem; }
+  .paper .hero-card .case-controls { padding: .8rem 1rem .65rem; }
+  .paper .hero-card .case-controls button { color: #cbd0c8; border-color: #475242; }
+  .paper .hero-card .case-controls button[aria-pressed="true"] { color: var(--lime-ink); background: var(--lime); }
+  .paper .hero-card .eyebrow { color: var(--lime); }
+  .paper .hero-card :focus-visible { outline-color: var(--lime); }
+  .next-note { background: #202c23; border-bottom: 1px solid #445140; }
+  .note-grid { display: grid; grid-template-columns: 1fr .82fr; align-items: center; gap: clamp(1.4rem,6vw,7rem); }
+  .next-note h2 { max-width: 14ch; margin-top: .8rem; font-size: clamp(3rem,5.6vw,5.8rem); }
+  .next-note h2 em { color: #d6e9bd; }
+  .next-note p:not(.eyebrow) { font-size: clamp(1rem,1.6vw,1.28rem); max-width: 40ch; color: #e0e7dc; }
+  .next-note .button { margin-top: 1.35rem; }
+  .hero-card .verdict { min-height: 6rem; }
+  @media (max-width: 850px) {
+    .hero-copy { width: 66%; }
+    .optics { left: 45%; }
+  }
+  @media (max-width: 650px) {
+    .hero-grid { display: flex; flex-direction: column; padding-block: 0 1.6rem; gap: 0; }
+    .hero-copy { display: contents; }
+    .hero-copy > .eyebrow { order: 0; margin-top: 1.8rem; }
+    .hero h1 { order: 1; font-size: clamp(3.1rem,10vw,4.6rem); margin: .8rem 0 0; }
+    .optics { order: 2; position: relative; z-index: auto; inset: auto; margin: .5rem calc(-1 * var(--gutter)) .9rem; height: clamp(8rem,33vw,12rem); }
+    .optics img { object-position: 50% 50%; mask-image: linear-gradient(0deg, transparent, black 14% 86%, transparent); }
+    .hero .lede { order: 3; }
+    .signup-panel { order: 4; margin-top: 1rem; width: 100%; }
+    .sample-link { order: 5; align-self: start; }
+    .signup-panel .field-row input { flex: 1 1 7rem; }
+    .signup-panel .button { padding-inline: .7rem; }
+    .signup-panel .button .arrow { display: none; }
+    .status-strip { gap: .2rem .8rem; font-size: .72rem; }
+    .note-grid { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
@@ -266,10 +335,10 @@
     <a class="brand" href="/" aria-label="DOPPEL by Innait, home"><span class="mark" aria-hidden="true"></span><strong>DOPPEL</strong><small>by Innait</small></a>
     <nav class="site-nav" aria-label="Main">
       <a href="#report" data-sample="navigation">Sample report</a>
-      <a href="#method">Method</a>
+      <a href="/field-sheet/">Field sheet</a>
       <a href="#status">Registry</a>
     </nav>
-    <a class="button ghost" href="#early-access" data-cta="header">Join early access <span class="arrow" aria-hidden="true">↗</span></a>
+    <a class="button ghost" href="#early-access" data-cta="header">Get the notes <span class="arrow" aria-hidden="true">↗</span></a>
   </div>
 </header>
 
@@ -278,15 +347,61 @@
     <div class="wrap">
       <div class="hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">Polymarket strategy research</p>
-          <h1>See the rule behind <span>the trade.</span></h1>
-          <p class="lede">DOPPEL turns public Polymarket trades into testable strategies. See what triggered the trade, how the rule is tested, and what would make us discard it.</p>
-          <div class="hero-actions" id="heroActions">
-            <a class="button primary" href="#early-access" data-cta="hero">Join early access <span class="arrow" aria-hidden="true">↗</span></a>
-            <a class="button ghost" href="#report" data-sample="hero">View sample report <span class="arrow" aria-hidden="true">↓</span></a>
+          <p class="eyebrow">Innait Research &nbsp;/&nbsp; Prediction markets</p>
+          <h1>The wallet bought.<br><em>Would it again?</em></h1>
+          <p class="lede">We study the rules behind public Polymarket trades. Get the evidence for each wallet hypothesis and find out how it fares in markets it has never seen.</p>
+          <div class="signup-panel" id="early-access" tabindex="-1">
+            <form id="eaForm" action="https://formsubmit.co/hello@innait.ai" method="POST">
+              <input id="signupSource" type="hidden" name="signup_source" value="homepage">
+              <input type="hidden" name="_subject" value="DOPPEL early access">
+              <input type="hidden" name="_template" value="table">
+              <input type="hidden" name="_next" value="https://innait.ai/#early-access">
+              <label for="eaEmail">Email address for free research notes</label>
+              <div class="field-row">
+                <input id="eaEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="eaPrivacy eaError">
+                <button class="button" type="submit" id="eaSubmit">Send me the notes <span class="arrow" aria-hidden="true">↗</span></button>
+              </div>
+              <p class="form-note" id="eaPrivacy">Research notes and early-access invitations by email. FormSubmit processes your signup.</p>
+              <p class="form-message form-error" id="eaError" role="alert" hidden><span id="eaErrorText"></span> You can also <a href="mailto:hello@innait.ai?subject=DOPPEL%20early%20access">email Innait</a>.</p>
+            </form>
+            <div class="confirm" id="eaConfirm" hidden>
+              <h3 id="eaConfirmHead" tabindex="-1">Request received.</h3>
+              <p>While you wait for the next research note, try the field sheet on a wallet you follow.</p>
+              <a class="label-link" href="/field-sheet/">Open the wallet field sheet <span class="arrow" aria-hidden="true">↗</span></a>
+              <fieldset class="preferences" id="eaInterest">
+                <legend>What would you like to follow? <span>(Optional)</span></legend>
+                <button type="button" data-interest="Wallet research" aria-pressed="false">Wallet research</button>
+                <button type="button" data-interest="Strategy reports" aria-pressed="false">Strategy reports</button>
+                <button type="button" data-interest="The gated feed" aria-pressed="false">Gated strategy feed</button>
+              </fieldset>
+              <p class="form-message" id="eaInterestStatus" role="status"></p>
+            </div>
           </div>
-          <p class="hero-note">Free to join. One email address.</p>
+          <a class="sample-link" href="#report" data-sample="hero">Try a sample investigation <span aria-hidden="true">↓</span></a>
         </div>
+        <div class="optics" aria-hidden="true">
+          <img src="/assets/refraction-1280.webp" srcset="/assets/refraction-640.webp 640w, /assets/refraction-1280.webp 1280w" sizes="(max-width: 740px) 100vw, 58vw" width="1280" height="1280" fetchpriority="high" alt="">
+        </div>
+      </div>
+      <div class="status-strip" aria-label="Research status">
+        <span><span class="status-dot" aria-hidden="true"></span><b>Pre-launch</b></span>
+        <span>Public data · Paper research</span>
+        <span><b>0</b> live strategies</span>
+        <a href="#status">Research registry <span class="arrow" aria-hidden="true">&nbsp;↘</span></a>
+      </div>
+    </div>
+  </div>
+
+  <section class="paper" id="report" aria-labelledby="reportTitle" tabindex="-1">
+    <div class="wrap report-grid">
+      <div class="report-aside">
+        <p class="eyebrow">Inside a research note</p>
+        <h2 id="reportTitle">Same wallet.<br><em>Different evidence.</em></h2>
+        <p>Suppose a wallet buys YES near the end of a five-minute BTC market. Our hypothesis is that it needs two things: a rising price and greater buy-side depth in the book.</p>
+        <p>Switch between three simulated windows to see when that explanation calls for a trade, a pass, or an open question.</p>
+        <a class="label-link" href="/field-sheet/">Use the wallet field sheet <span aria-hidden="true">↗</span></a>
+      </div>
+      <div>
         <figure class="hero-card" aria-labelledby="demoTitle">
           <figcaption class="card-head">
             <strong id="demoTitle">BTC · 5-minute market</strong>
@@ -315,37 +430,21 @@
             <p id="caseSummary">BTC rises and the public order book shows greater buy depth in the final 90 seconds.</p>
           </div>
         </figure>
-      </div>
-      <div class="status-strip" aria-label="Research status">
-        <span><span class="status-dot" aria-hidden="true"></span><b>Pre-launch</b></span>
-        <span>Public data · Paper research</span>
-        <span><b>0</b> live strategies</span>
-        <a href="#status">See the research status <span class="arrow" aria-hidden="true">&nbsp;↘</span></a>
-      </div>
-    </div>
-  </div>
-
-  <section class="paper" id="report" aria-labelledby="reportTitle" tabindex="-1">
-    <div class="wrap report-grid">
-      <div class="report-aside">
-        <p class="eyebrow">Sample reconstruction</p>
-        <h2 id="reportTitle">One rule.<br>Three outcomes.</h2>
-        <p>Compare three simulated BTC windows. Each one shows the public evidence, the rule’s decision, and what could overturn it.</p>
-        <a class="label-link" href="#method">See how the test works <span class="arrow" aria-hidden="true">↗</span></a>
-      </div>
-      <div>
-        <div class="case-controls" role="group" aria-label="Sample report scenarios" hidden>
-          <button type="button" data-case="trigger" aria-pressed="true">Trigger</button>
-          <button type="button" data-case="nearMiss" aria-pressed="false">Near miss</button>
-          <button type="button" data-case="missing" aria-pressed="false">Missing data</button>
-        </div>
         <div class="evidence-rows">
           <article class="evidence-row"><h3>What the market showed</h3><p id="reportObserved">BTC moved higher near the close, and the order book recorded increased buy depth before the candidate entry.</p></article>
           <article class="evidence-row"><h3>What the rule would do</h3><p id="reportRule">Flag a candidate buy only when both conditions occur inside the final 90 seconds.</p></article>
           <article class="evidence-row"><h3>What would rule it out</h3><p id="reportTest">New windows where the rule repeatedly fires late, triggers when the wallet passes, or loses its edge after fees and available depth.</p></article>
         </div>
-        <a class="label-link" href="#early-access" data-cta="report">Get DOPPEL research updates <span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="label-link" href="#early-access" data-cta="report">Send me future research notes <span class="arrow" aria-hidden="true">↗</span></a>
       </div>
+    </div>
+  </section>
+
+  <section class="next-note" aria-labelledby="nextTitle">
+    <div class="wrap note-grid">
+      <div><p class="eyebrow">The next question</p><h2 id="nextTitle">What if the wallet <em>walks away?</em></h2></div>
+      <div><p>A wallet that skips a trade can teach us as much as one that buys. Get the proposed rule, the evidence that could break it, and the verdict when a test is published.</p>
+      <a class="button primary" href="#early-access" data-cta="next_question">Send me the research notes <span aria-hidden="true">↗</span></a></div>
     </div>
   </section>
 
@@ -408,47 +507,11 @@
     </div>
   </section>
 
-  <section class="access" id="early-access" tabindex="-1">
-    <div class="wrap access-grid">
-      <div>
-        <p class="eyebrow">Early access</p>
-        <h2>Follow the research.</h2>
-        <p>Join for registry updates and cohort invitations as DOPPEL develops. Early access is free to request.</p>
-      </div>
-      <div>
-        <form id="eaForm" action="https://formsubmit.co/hello@innait.ai" method="POST">
-          <input type="hidden" name="_subject" value="DOPPEL early access">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_next" value="https://innait.ai/#early-access">
-          <label for="eaEmail">Email address</label>
-          <div class="field-row">
-            <input id="eaEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="eaPrivacy eaError">
-            <button class="button" type="submit" id="eaSubmit">Join early access <span class="arrow" aria-hidden="true">↗</span></button>
-          </div>
-          <p class="form-note" id="eaPrivacy">We use your email for DOPPEL research updates and invitations. FormSubmit handles delivery. No wallet connection or payment.</p>
-          <p class="form-message form-error" id="eaError" role="alert" hidden><span id="eaErrorText"></span> You can also <a href="mailto:hello@innait.ai?subject=DOPPEL%20early%20access">email Innait</a>.</p>
-        </form>
-        <div class="confirm" id="eaConfirm" hidden>
-          <h3 id="eaConfirmHead" tabindex="-1">Request received.</h3>
-          <p>You can read the sample report while you wait for DOPPEL research updates.</p>
-          <a class="label-link" href="#report" data-sample="confirmation">Read the sample report <span class="arrow" aria-hidden="true">↗</span></a>
-          <fieldset class="preferences" id="eaInterest">
-            <legend>What would you like to follow? <span>(Optional)</span></legend>
-            <button type="button" data-interest="Wallet research" aria-pressed="false">Wallet research</button>
-            <button type="button" data-interest="Strategy reports" aria-pressed="false">Strategy reports</button>
-            <button type="button" data-interest="The gated feed" aria-pressed="false">Gated strategy feed</button>
-          </fieldset>
-          <p class="form-message" id="eaInterestStatus" role="status"></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section id="faq">
     <div class="wrap faq-grid">
       <div><p class="eyebrow">FAQ</p><h2>Before you join.</h2></div>
       <div class="faq">
-        <details><summary>What can I use today?</summary><p>The sample report and calculator are public. You can also follow the registry and request early access. Live trading is off.</p></details>
+        <details><summary>What can I use today?</summary><p>The sample report, printable wallet field sheet, and calculator are public. You can also follow the registry and request early access. Live trading is off.</p></details>
         <details><summary>How is this different from a wallet alert?</summary><p>A wallet alert tells you a fill happened. DOPPEL uses observed fills to propose a rule, then tests whether the rule could identify opportunities using only information available at the time.</p></details>
         <details><summary>When does early access open?</summary><p>Invitations are planned in cohorts after a strategy clears its research gates. Pricing and timing will be shared before any paid offer.</p></details>
         <details><summary>Do I need to connect a wallet?</summary><p>Joining takes one email address. Innait will never ask you for a private key or seed phrase.</p></details>
@@ -460,12 +523,12 @@
 <footer class="footer">
   <div class="wrap">
     <a class="brand" href="/" aria-label="DOPPEL by Innait, home"><span class="mark" aria-hidden="true"></span><strong>DOPPEL</strong><small>by Innait</small></a>
-    <nav aria-label="Footer"><a href="#report" data-sample="footer">Sample report</a><a href="#status">Registry</a><a href="#calculator">Calculator</a><a href="mailto:hello@innait.ai">Contact Innait</a></nav>
+    <nav aria-label="Footer"><a href="#report" data-sample="footer">Sample report</a><a href="#status">Registry</a><a href="/field-sheet/">Field sheet</a><a href="#calculator">Calculator</a><a href="mailto:hello@innait.ai">Contact Innait</a></nav>
     <p>Innait · Klamath Falls, Oregon. DOPPEL is pre-launch research. Illustrative examples and paper trials are hypothetical. Prediction markets involve risk of loss.</p>
   </div>
 </footer>
 <div class="sticky-cta" id="stickyCta" hidden>
-  <a class="button primary" href="#early-access" data-cta="sticky">Join early access <span class="arrow" aria-hidden="true">↗</span></a>
+  <a class="button primary" href="#early-access" data-cta="sticky">Get the notes <span class="arrow" aria-hidden="true">↗</span></a>
 </div>
 <script>
   // Keep sample paths continuous only while the example has data.
@@ -546,17 +609,20 @@
 
   const report = document.querySelector('#report');
   const access = document.querySelector('#early-access');
-  const heroActions = document.querySelector('#heroActions');
   const sticky = document.querySelector('#stickyCta');
-  let placement = 'direct';
+  const entrySources = new Set(['header', 'report', 'next_question', 'sticky']);
+  const sourceField = document.querySelector('#signupSource');
+  let placement = new URLSearchParams(location.search).get('from') === 'field-sheet' ? 'field_sheet' : 'homepage';
+  sourceField.value = placement;
   let samplePlacement = 'scroll';
   let sampleViewed = false;
   let signupConfirmed = false;
   document.addEventListener('click', event => {
     const link = event.target.closest('a');
     if (!link) return;
-    if (link.dataset.cta) {
+    if (entrySources.has(link.dataset.cta)) {
       placement = link.dataset.cta;
+      sourceField.value = placement;
       track('signup_cta_clicked', { placement });
     }
     if (link.dataset.sample && !sampleViewed) samplePlacement = link.dataset.sample;
@@ -578,7 +644,7 @@
     frame = 0;
     const accessBox = access.getBoundingClientRect();
     const formInView = accessBox.top < innerHeight && accessBox.bottom > 0;
-    const show = mobile.matches && !formInView && !signupConfirmed && heroActions.getBoundingClientRect().bottom < 67
+    const show = mobile.matches && !formInView && !signupConfirmed && accessBox.bottom < 67
       && !document.activeElement.matches('input, textarea, select');
     sticky.hidden = !show;
     document.body.classList.toggle('has-sticky', show);
@@ -671,7 +737,7 @@
     form.setAttribute('aria-busy', 'true');
     submit.textContent = 'Joining…';
 
-    const failure = await sendForm({ email: address, _subject: 'DOPPEL early access' });
+    const failure = await sendForm({ email: address, signup_source: submittedFrom, _subject: 'DOPPEL early access' });
     signupPending = false;
     form.removeAttribute('aria-busy');
     if (!failure) {

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wallet field sheet | DOPPEL by Innait</title>
+<meta name="description" content="Use this printable field sheet to turn an observed prediction-market trade into a testable hypothesis.">
+<link rel="canonical" href="https://innait.ai/field-sheet/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:light;font:100%/1.5 system-ui,sans-serif;color:#242c24;background:#f5f1e7}
+*{box-sizing:border-box}body{margin:0}main,header,footer{width:min(100% - 2.5rem,54rem);margin:auto}
+header{border-bottom:1px solid #9ba391;padding:1rem 0;display:flex;align-items:center;justify-content:space-between;gap:.8rem}
+a{color:inherit;text-underline-offset:.22em}header a{font-weight:700}
+h1{font:normal clamp(3.2rem,8vw,6.25rem)/.95 Georgia,serif;letter-spacing:-.075em;max-width:12ch;margin:.65rem 0 1.3rem}
+.intro{max-width:56ch}.eyebrow,legend,dt{font:600 .77rem/1.5 ui-monospace,monospace;color:#3f5730}
+.intro,.guide{margin-block:clamp(2rem,6vw,4rem)}fieldset{margin:0 0 1.65rem;padding:1rem 0 0;border:0;border-top:1px solid #adb39f}
+legend{padding:0 .6rem 0 0}label{display:block;font:600 1.2rem/1.3 system-ui,sans-serif}
+.hint{margin:.4rem 0 .7rem;color:#495442;max-width:68ch}
+textarea{width:100%;min-height:4rem;display:block;resize:vertical;border:1px solid #949f88;background:#fcfaf3;padding:.65rem;font:inherit;color:#242c24;border-radius:4px}
+button,.action{min-height:44px;background:#263624;color:#edffce;border:0;border-radius:4px;font:600 .9rem system-ui,sans-serif;padding:.7rem .9rem;cursor:pointer}
+:focus-visible{outline:3px solid #456729;outline-offset:3px}footer{padding:1rem 0 3.5rem;border-top:1px solid #adb39f}.print-value{display:none}
+@media print{
+:root{font-size:10pt;background:white;color:black}header,main,footer{width:100%}header{padding:0 0 .4rem}button,.action,footer,.screen{display:none}
+.intro,.guide{margin:1rem 0}h1{font-size:32pt;max-width:none;margin:.4rem 0}fieldset{break-inside:avoid;margin:0 0 .65rem;padding:.25rem 0 0}textarea{border:0;border-bottom:1px solid #aaa}
+.js textarea{display:none}.js .print-value{display:block;white-space:pre-wrap;overflow-wrap:anywhere;min-height:3em;border-bottom:1px solid #b4baad;margin:.25rem 0}.hint{margin:.15rem 0}.eyebrow{margin:0}
+}
+</style>
+</head>
+<body>
+<header><a href="/">DOPPEL <small>by Innait</small></a><button id="print" type="button" hidden>Print / save PDF</button></header>
+<main>
+<div class="intro"><p class="eyebrow">RESEARCH TOOLS &nbsp;/&nbsp; FIELD SHEET</p>
+<h1>Read a wallet.</h1><p>Use one observed trade and one comparable market the wallet skipped. Write the rule down before looking at the next result.</p>
+<p class="screen">Your answers stay in this tab. Print or save a PDF to keep a copy.</p></div>
+<div class="guide">
+<fieldset><legend>Observation</legend><label for="fill">What actually traded?</label><p id="fillHelp" class="hint">Record the public trade reference, market, side, price and UTC time. Separate the wallet’s fill from your estimate of when it decided.</p><textarea id="fill" aria-describedby="fillHelp"></textarea></fieldset>
+<fieldset><legend>Public evidence</legend><label for="inputs">What could the wallet see beforehand?</label><p id="inputsHelp" class="hint">Name the observable inputs and their timestamps. Mark gaps in the book or uncertainty about clock alignment.</p><textarea id="inputs" aria-describedby="inputsHelp"></textarea></fieldset>
+<fieldset><legend>Candidate rule</legend><label for="rule">What would make it buy or pass?</label><p id="ruleHelp" class="hint">Write an if–then statement. Specify the market, the threshold and how much time is left. Find a similar window where one condition is missing.</p><textarea id="rule" aria-describedby="ruleHelp"></textarea></fieldset>
+<fieldset><legend>Forward test</legend><label for="test">What result would change your mind?</label><p id="testHelp" class="hint">Choose an unseen period, fee assumption and executable size. Define a failure and the missing evidence that would force you to withhold judgment.</p><textarea id="test" aria-describedby="testHelp"></textarea></fieldset>
+</div></main>
+<footer><p>Follow how DOPPEL tests wallet hypotheses on new markets.</p><a class="action" href="/?from=field-sheet#early-access">Get the free research notes ↗</a></footer>
+<script>
+document.documentElement.classList.add('js');
+const printButton = document.getElementById('print');
+printButton.hidden = false;
+printButton.addEventListener('click', () => window.print());
+for (const field of document.querySelectorAll('textarea')) {
+  const copy = document.createElement('p');
+  copy.className = 'print-value';
+  field.after(copy);
+  const sync = () => { copy.textContent = field.value; };
+  field.addEventListener('input', sync);
+  window.addEventListener('beforeprint', sync);
+}
+</script>
+</body></html>
