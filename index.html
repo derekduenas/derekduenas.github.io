@@ -3,516 +3,587 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Innait — Meta Ads for Home Services | Leads You Can Verify</title>
-<meta name="description" content="Innait audits, builds, and manages Facebook & Instagram lead campaigns for home-service businesses. Tracking verified before spend. Reporting in plain English.">
+<title>DOPPEL by Innait — Learn who is right on Polymarket, and why</title>
+<meta name="description" content="DOPPEL learns who is right on Polymarket international and why — reconstructing operator strategies instead of copying their fills — then trades Polymarket US and Kalshi with that knowledge. Pre-launch: early access opens in cohorts.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js');</script>
 <style>
   :root{
-    --ink:#12211b; --muted:#51645a;
-    --green-950:#052e23; --green-900:#073a2c; --green-800:#0a4f3a;
-    --accent:#0b6e4f; --accent-strong:#095c42; --green-600:#0e7d5a;
-    --green-bright:#35c48d;
-    --green-050:#eef5f0; --green-100:#dfece3;
-    --bg:#ffffff; --band:#f7f4ec; --line:#dde4dc; --card:#ffffff;
-    --amber:#e9a13b;
-    --shadow-sm:0 1px 2px rgba(6,43,32,.06),0 4px 14px rgba(6,43,32,.05);
-    --shadow-lg:0 2px 4px rgba(6,43,32,.06),0 18px 36px rgba(6,43,32,.13);
-    --r-sm:10px; --r-md:16px; --r-lg:22px; --r-pill:999px;
+    --bg:#05080a; --bg-2:#070b0d;
+    --panel:#0a100d; --panel-2:#0c130f;
+    --line:#16302a; --line-soft:#10231e;
+    --neon:#3dff9e; --neon-dim:#35c48d; --deep:#0b6e4f;
+    --ink:#e9f7ef; --body:#c3d6ca; --muted:#8fa89b;
+    --red:#ff6b6b; --amber:#ffc24d;
+    --font-display:"Space Grotesk","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
     --font-body:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    --font-display:"Fraunces",Georgia,"Times New Roman",serif;
-    /* Fluid type scale — clamp() with rem at both ends (respects user zoom/settings) */
-    --fs-small:clamp(.875rem,.855rem + .12vw,.9375rem);
+    --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --fs-small:clamp(.8125rem,.79rem + .12vw,.875rem);
     --fs-body:clamp(1rem,.96rem + .2vw,1.0625rem);
-    --fs-lede:clamp(1.125rem,1.04rem + .45vw,1.3125rem);
-    --fs-h3:clamp(1.1875rem,1.12rem + .35vw,1.3125rem);
-    --fs-price:clamp(1.75rem,1.55rem + 1vw,2.125rem);
-    --fs-h2:clamp(1.75rem,1.42rem + 1.65vw,2.375rem);
-    --fs-h1:clamp(2.125rem,1.5rem + 3.1vw,3.5625rem);
-    /* Fluid spacing */
-    --section-y:clamp(3.5rem,2.6rem + 4.5vw,5.5rem);
-    --hero-y:clamp(3.5rem,2.5rem + 5vw,6rem);
+    --fs-lede:clamp(1.125rem,1.03rem + .5vw,1.375rem);
+    --fs-h3:clamp(1.125rem,1.06rem + .35vw,1.3125rem);
+    --fs-h2:clamp(1.75rem,1.4rem + 1.7vw,2.5rem);
+    --fs-h1:clamp(2.375rem,1.55rem + 4.1vw,4.25rem);
+    --section-y:clamp(4rem,3rem + 5vw,6.5rem);
+    --hero-y:clamp(3.5rem,2.2rem + 6vw,6.5rem);
     --wrap-x:clamp(1.25rem,1rem + 2.5vw,2rem);
+    --r-sm:10px; --r-md:14px; --r-lg:20px; --r-pill:999px;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth;scroll-padding-top:92px}
+  html{scroll-behavior:smooth;scroll-padding-top:96px}
   html,body{overflow-x:clip}
-  body{margin:0;font-family:var(--font-body);color:var(--ink);background:var(--bg);line-height:1.6;font-size:var(--fs-body)}
+  body{margin:0;font-family:var(--font-body);color:var(--body);background:var(--bg);line-height:1.65;font-size:var(--fs-body);
+    background-image:
+      radial-gradient(1100px 520px at 85% -10%,rgba(61,255,158,.07),transparent 60%),
+      radial-gradient(900px 600px at -10% 30%,rgba(11,110,79,.12),transparent 55%),
+      linear-gradient(rgba(61,255,158,.028) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(61,255,158,.028) 1px,transparent 1px);
+    background-size:auto,auto,44px 44px,44px 44px}
   img,svg{max-width:100%}
-  a{color:var(--accent)}
-  :focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:4px}
-  .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 var(--wrap-x)}
-  .skip{position:absolute;left:-999px;top:0;background:var(--green-950);color:#fff;padding:10px 16px;z-index:100;border-radius:0 0 10px 0;text-decoration:none;font-weight:600}
+  a{color:var(--neon-dim)}
+  :focus-visible{outline:2px solid var(--neon);outline-offset:3px;border-radius:4px}
+  .wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 var(--wrap-x)}
+  .skip{position:absolute;left:-999px;top:0;background:var(--neon);color:#04120b;padding:10px 16px;z-index:200;border-radius:0 0 10px 0;text-decoration:none;font-weight:700}
   .skip:focus{left:0}
+  .mono{font-family:var(--font-mono)}
+  .kicker{font-family:var(--font-mono);font-size:.75rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--neon);margin:0 0 1rem}
+  .kicker::before{content:"▸ "}
+  h1,h2,h3{font-family:var(--font-display);color:var(--ink);line-height:1.12;margin:0;letter-spacing:-.01em}
+  h2{font-size:var(--fs-h2);font-weight:700;margin-bottom:1rem}
+  h3{font-size:var(--fs-h3);font-weight:600}
+  .lede{font-size:var(--fs-lede);color:var(--body);max-width:44em}
+  section{padding:var(--section-y) 0}
+  .sec-head{max-width:46em;margin-bottom:clamp(2rem,1.5rem + 2.5vw,3rem)}
+  .sec-head p{color:var(--muted)}
 
-  /* Scroll reveal — content is visible unless JS is present AND the observer runs */
-  html.js [data-reveal]{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+  /* Scroll reveal — visible unless JS present AND observer runs */
+  html.js [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
   html.js [data-reveal].in{opacity:1;transform:none}
-  html.js .grid [data-reveal]:nth-child(2){transition-delay:.07s}
-  html.js .grid [data-reveal]:nth-child(3){transition-delay:.14s}
-  html.js .grid [data-reveal]:nth-child(4){transition-delay:.21s}
-
-  /* Header */
-  .site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(12px) saturate(1.4);-webkit-backdrop-filter:blur(12px) saturate(1.4);border-bottom:1px solid var(--line)}
-  .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0}
-  .wordmark{font-family:var(--font-display);font-weight:700;letter-spacing:.13em;font-size:clamp(1.375rem,1.24rem + .6vw,1.625rem);line-height:1;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;min-height:48px}
-  .wordmark .ai{color:var(--accent)}
-  .wordmark-light{color:#eaf3ee}
-  .wordmark-light .ai{color:var(--green-bright)}
-
-  /* Mobile nav toggle */
-  .nav-toggle{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;flex:none;background:transparent;border:1.5px solid var(--line);border-radius:var(--r-sm);cursor:pointer;padding:0}
-  .nav-toggle-bars{display:flex;flex-direction:column;gap:5px;width:22px}
-  .nav-toggle-bars span{display:block;height:2.5px;border-radius:2px;background:var(--ink);transition:transform .25s ease,opacity .2s ease}
-  .nav-toggle[aria-expanded="true"] .nav-toggle-bars span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
-  .nav-toggle[aria-expanded="true"] .nav-toggle-bars span:nth-child(2){opacity:0}
-  .nav-toggle[aria-expanded="true"] .nav-toggle-bars span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
-
-  /* Nav — stacked panel on mobile (visible without JS), inline row on desktop */
-  .site-nav{display:grid;grid-template-rows:1fr}
-  .nav-inner{overflow:hidden;min-height:0;display:flex;flex-direction:column}
-  .site-nav a{display:flex;align-items:center;min-height:52px;padding:10px 6px;text-decoration:none;color:var(--ink);font-size:16px;font-weight:500;border-top:1px solid var(--line)}
-  .site-nav a:hover{color:var(--accent)}
-  .site-nav a.nav-mail{color:var(--accent);font-weight:700}
-  html.js .site-nav{grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .32s ease,visibility 0s linear .32s}
-  html.js .site-nav.open{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .32s ease}
-
-  /* Buttons */
-  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 26px;border-radius:var(--r-sm);font-weight:600;font-size:16px;text-decoration:none;border:1.5px solid transparent;transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease,box-shadow .2s ease}
-  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 6px 16px rgba(11,110,79,.25)}
-  .btn-ghost{background:transparent;color:var(--accent);border-color:var(--accent)}
-  @media (hover:hover){
-    .btn-primary:hover{background:var(--accent-strong);transform:translateY(-1px)}
-    .btn-ghost:hover{background:var(--green-050)}
-  }
-  .btn:active{transform:translateY(0)}
-
-  /* Hero */
-  .hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(128deg,var(--green-950) 0%,var(--green-900) 34%,var(--accent) 78%,var(--green-600) 100%)}
-  .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:46px 46px}
-  .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(620px 320px at 88% -10%,rgba(255,255,255,.16),transparent 62%),radial-gradient(520px 380px at -8% 108%,rgba(53,196,141,.22),transparent 60%)}
-  .hero .wrap{position:relative;z-index:1;padding-top:var(--hero-y);padding-bottom:var(--hero-y)}
-  .hero-motif{display:block;position:absolute;right:-24px;top:18px;width:clamp(140px,38vw,320px);height:auto;opacity:.13;z-index:0;pointer-events:none}
-  .eyebrow{display:inline-block;font-size:var(--fs-small);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#d9efe4;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);border-radius:var(--r-pill);padding:7px 14px;margin:0 0 20px}
-  .hero h1{font-family:var(--font-display);font-weight:600;font-size:var(--fs-h1);line-height:1.08;letter-spacing:-.015em;margin:0 0 18px;max-width:820px}
-  .hero p{font-size:var(--fs-lede);line-height:1.55;color:rgba(255,255,255,.88);max-width:680px;margin:0 0 30px}
-  .hero .btn-row{display:flex;flex-direction:column;gap:12px}
-  .hero .btn-row .btn{width:100%}
-  .btn-light{background:#fff;color:var(--green-900);box-shadow:0 6px 16px rgba(5,46,35,.25)}
-  .btn-outline-light{background:transparent;color:#fff;border-color:rgba(255,255,255,.65)}
-  @media (hover:hover){
-    .btn-light:hover{background:var(--green-050);transform:translateY(-1px)}
-    .btn-outline-light:hover{border-color:#fff;background:rgba(255,255,255,.08)}
-  }
-  .hero .hero-note{margin:24px 0 0;font-size:16px;color:rgba(255,255,255,.85);max-width:680px}
-  .hero .hero-note a{color:#fff;font-weight:600;text-underline-offset:3px}
-
-  /* Sections */
-  .section{padding:var(--section-y) 0}
-  .band{background:var(--band)}
-  .section-dark{background:linear-gradient(140deg,var(--green-950),var(--green-900) 55%,var(--green-800));color:#e6f0ea}
-  .section-dark h2{color:#fff}
-  h2{font-family:var(--font-display);font-weight:600;font-size:var(--fs-h2);line-height:1.15;letter-spacing:-.01em;margin:0 0 12px}
-  .sub{color:var(--muted);max-width:760px;margin:0 0 30px}
-  .section-dark .sub{color:rgba(230,240,234,.75)}
-  .grid{display:grid;grid-template-columns:1fr;gap:18px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:clamp(1.375rem,1.1rem + 1.2vw,1.75rem);box-shadow:var(--shadow-sm);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
-  @media (hover:hover){.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}}
-  .card h3{margin:0 0 8px;font-size:var(--fs-h3);line-height:1.3}
-  .card p{margin:0;color:var(--muted);font-size:16px}
-  .icon-chip{width:48px;height:48px;border-radius:14px;background:var(--green-050);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
-  .icon-chip svg{width:24px;height:24px;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  .price{font-family:var(--font-display);font-size:var(--fs-price);font-weight:700;margin:4px 0 10px;color:var(--ink)}
-  .price small{font-family:var(--font-body);font-size:15px;color:var(--muted);font-weight:500}
-  .card .card-link{margin:16px 0 0}
-  .card .card-link a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none;border-bottom:2px solid var(--green-100);padding-bottom:1px}
-  .card .card-link a:hover{border-color:var(--accent)}
-  .card-featured{border:2px solid var(--accent);box-shadow:var(--shadow-lg)}
-
-  /* Offer chips + risk reversal */
-  .chip{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:var(--r-pill);background:var(--green-100);color:var(--accent-strong);margin-bottom:12px}
-  .chip-dark{background:var(--accent);color:#fff}
-  .credit-note{background:var(--green-050);border:1px solid var(--green-100);border-left:4px solid var(--accent);border-radius:12px;padding:14px 16px;margin-top:16px}
-  .credit-note strong{display:block;color:var(--ink);margin-bottom:2px;font-size:15.5px}
-  .credit-note p{color:var(--muted);font-size:15px;margin:0}
-  .hero-credit{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:16px 18px;max-width:680px;margin:26px 0 0;color:#fff;font-size:15.5px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-  .hero-credit svg{flex:none;width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
-  .hero-credit p{margin:0;font-size:15.5px;color:#fff;max-width:none}
-
-  /* Leak calculator */
-  .calc{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);padding:clamp(1.5rem,1.1rem + 2vw,2.25rem);max-width:820px}
-  .calc .field{margin-bottom:22px}
-  .calc label{display:block;font-weight:600;margin-bottom:8px}
-  .calc label .val{color:var(--accent-strong)}
-  .calc .hintline{color:var(--muted);font-size:14.5px;margin:6px 0 0;font-weight:400}
-  .calc input[type=number]{width:100%;min-height:52px;padding:12px 14px;border:1.5px solid var(--line);border-radius:var(--r-sm);font:inherit;font-size:16px;color:var(--ink);background:#fff}
-  .calc input[type=number]:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--green-100)}
-  .calc input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:48px;background:transparent;cursor:pointer;--fill:10%}
-  .calc input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:var(--r-pill);background:linear-gradient(to right,var(--accent) var(--fill),var(--green-100) var(--fill))}
-  .calc input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid var(--accent);margin-top:-11px;box-shadow:var(--shadow-sm)}
-  .calc input[type=range]::-moz-range-track{height:8px;border-radius:var(--r-pill);background:var(--green-100)}
-  .calc input[type=range]::-moz-range-progress{height:8px;border-radius:var(--r-pill);background:var(--accent)}
-  .calc input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid var(--accent);box-shadow:var(--shadow-sm)}
-  .calc .out{border-top:1px solid var(--line);padding-top:18px;margin-top:2px}
-  .calc .out .big{font-family:var(--font-display);font-size:clamp(1.5rem,1.3rem + 1vw,1.875rem);font-weight:700;line-height:1.25}
-  .calc .out p{color:var(--muted);margin:6px 0 0}
-  .calc .formula{color:var(--muted);font-size:13.5px;margin:16px 0 0}
-  .calc .cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:20px}
-  .calc .cta-row .btn{width:100%}
-  .calc .cta-row a.alt{font-weight:600;display:inline-flex;align-items:center;min-height:44px}
-
-  /* Front Door panel */
-  .feature-panel{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(1.5rem,1.1rem + 2vw,2.25rem);box-shadow:var(--shadow-sm)}
-  .feature-panel h2{margin-top:0}
-  .feature-panel .sub{margin-bottom:0}
-  .fd-price{background:var(--green-050);border:1px solid var(--green-100);border-radius:14px;padding:20px 22px;margin:22px 0 0;color:var(--muted)}
-  .fd-price strong{display:block;font-family:var(--font-display);font-size:clamp(1.375rem,1.2rem + .8vw,1.5625rem);font-weight:700;color:var(--ink);margin-bottom:6px}
-  .fd-price a{font-weight:600}
-
-  /* Process (dark section) */
-  ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:16px;counter-reset:step}
-  ol.steps li{position:relative;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:var(--r-md);padding:22px 22px 22px 78px;color:rgba(230,240,234,.82)}
-  ol.steps li strong{color:#fff}
-  ol.steps li::before{counter-increment:step;content:counter(step);position:absolute;left:22px;top:20px;width:38px;height:38px;border-radius:50%;background:var(--green-bright);color:var(--green-950);font-family:var(--font-display);font-weight:700;font-size:19px;display:flex;align-items:center;justify-content:center}
-
-  /* FAQ */
-  .faq details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;box-shadow:var(--shadow-sm)}
-  .faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:52px;padding:17px 20px;font-weight:600;cursor:pointer;list-style:none}
-  .faq summary::-webkit-details-marker{display:none}
-  .faq summary::after{content:"";flex:none;width:11px;height:11px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg);transition:transform .25s ease}
-  .faq details[open ] summary::after{transform:rotate(225deg)}
-  .faq details p{color:var(--muted);margin:0;padding:0 20px 18px}
-
-  /* Footer */
-  footer{background:var(--green-950);color:#b9cec2;padding:38px 0 48px;font-size:15px}
-  footer a{color:#fff}
-  footer .foot-brand{margin:0 0 14px}
-  footer .foot-line{margin:0 0 6px}
-  footer .foot-line:last-child{margin-bottom:0}
-  footer .foot-line a{display:inline-flex;align-items:center;min-height:44px}
-
-  /* Sticky mobile CTA */
-  .mobile-cta{display:none}
-
-  @media (min-width:640px){
-    .hero .btn-row{flex-direction:row;flex-wrap:wrap}
-    .hero .btn-row .btn{width:auto}
-    .calc .cta-row .btn{width:auto}
-    .grid{grid-template-columns:repeat(2,1fr)}
-  }
-  @media (min-width:960px){
-    .site-header .wrap{display:flex;align-items:center}
-    .bar{flex:none;padding:10px 0}
-    .nav-toggle{display:none}
-    .site-nav{display:block;margin-left:auto}
-    html.js .site-nav{visibility:visible}
-    .nav-inner{flex-direction:row;align-items:center;gap:4px;overflow:visible}
-    .site-nav a{min-height:48px;padding:8px 12px;border-top:none;border-radius:8px;white-space:nowrap}
-    .hero-motif{right:4%;top:50%;transform:translateY(-50%);width:320px;opacity:.16}
-    /* Bento: leaks — editorial 7/5/5/7 spans */
-    .grid-leaks{grid-template-columns:repeat(12,1fr)}
-    .grid-leaks .card:nth-child(1){grid-column:span 7}
-    .grid-leaks .card:nth-child(2){grid-column:span 5}
-    .grid-leaks .card:nth-child(3){grid-column:span 5}
-    .grid-leaks .card:nth-child(4){grid-column:span 7}
-    /* Bento: services — audit tile spans full width under the top pair */
-    .grid-services{grid-template-columns:repeat(2,1fr)}
-    .grid-services .card:nth-child(3){grid-column:1 / -1}
-    ol.steps{grid-template-columns:1fr 1fr}
-    .feature-panel{display:grid;grid-template-columns:1.55fr 1fr;gap:34px;align-items:center}
-    .fd-price{margin:0}
-  }
-  @media (max-width:959.98px){
-    body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
-    .mobile-cta{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(6,43,32,.1);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
-    .mobile-cta .btn{flex:1;padding-left:12px;padding-right:12px;min-height:52px}
-    .mobile-cta .btn-ghost{flex:0 1 auto}
-  }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
-    html.js [data-reveal]{opacity:1;transform:none}
-    *,*::before,*::after{transition:none!important;animation:none!important}
+    html.js [data-reveal]{opacity:1;transform:none;transition:none}
+    .tape-track{animation:none !important}
+    *{transition:none !important}
+  }
+
+  /* ---------- Header ---------- */
+  header.site{position:sticky;top:0;z-index:100;background:rgba(5,9,8,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line-soft)}
+  .header-in{display:flex;align-items:center;gap:1.25rem;min-height:68px}
+  .brand{display:flex;align-items:baseline;gap:.6rem;text-decoration:none;flex:none}
+  .brand .word{font-family:var(--font-display);font-weight:700;font-size:1.375rem;letter-spacing:.14em;color:var(--ink)}
+  .brand .word b{color:var(--neon);font-weight:700;text-shadow:0 0 18px rgba(61,255,158,.55)}
+  .brand .by{font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .brand .by em{font-style:normal;color:var(--neon-dim)}
+  nav.main{margin-left:auto}
+  nav.main ul{display:flex;gap:.25rem;list-style:none;margin:0;padding:0}
+  nav.main a{display:inline-flex;align-items:center;min-height:44px;padding:.5rem .8rem;color:var(--body);text-decoration:none;font-size:.9375rem;font-weight:500;border-radius:var(--r-sm)}
+  nav.main a:hover{color:var(--neon);background:rgba(61,255,158,.06)}
+  .header-cta{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:.55rem 1.1rem;border-radius:var(--r-pill);background:var(--neon);color:#04120b;font-weight:700;font-size:.9375rem;text-decoration:none;box-shadow:0 0 22px rgba(61,255,158,.35)}
+  .header-cta:hover{background:#5cffb0}
+  .nav-toggle{display:none;margin-left:auto;background:transparent;border:1px solid var(--line);border-radius:var(--r-sm);width:48px;height:48px;cursor:pointer;padding:0}
+  .nav-toggle span{display:block;width:22px;height:2px;background:var(--ink);margin:5px auto;transition:transform .25s ease,opacity .25s ease}
+  .nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  @media (max-width:900px){
+    .header-cta{display:none}
+    .nav-toggle{display:block}
+    nav.main{position:absolute;left:0;right:0;top:100%;margin:0;background:rgba(6,11,10,.97);border-bottom:1px solid var(--line);padding:.5rem var(--wrap-x) 1rem}
+    html.js nav.main{display:none}
+    html.js nav.main.open{display:block}
+    nav.main ul{flex-direction:column;gap:0}
+    nav.main a{width:100%;padding:.8rem .5rem;border-bottom:1px solid var(--line-soft);border-radius:0}
+    nav.main li:last-child a{border-bottom:none}
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:52px;padding:.8rem 1.6rem;border-radius:var(--r-pill);font-weight:700;font-size:1rem;text-decoration:none;border:1px solid transparent;cursor:pointer}
+  .btn-primary{background:var(--neon);color:#04120b;box-shadow:0 0 28px rgba(61,255,158,.35)}
+  .btn-primary:hover{background:#5cffb0}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--neon-dim);color:var(--neon)}
+  .cta-note{font-family:var(--font-mono);font-size:var(--fs-small);color:var(--muted);margin-top:.9rem;letter-spacing:.02em}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:var(--hero-y) 0 clamp(3rem,2rem + 4vw,4.5rem);position:relative}
+  .hero h1{font-size:var(--fs-h1);font-weight:700;max-width:14em}
+  .hero h1 .neon{color:var(--neon);text-shadow:0 0 26px rgba(61,255,158,.35)}
+  .hero .sub{font-size:var(--fs-lede);max-width:40em;margin:1.4rem 0 0}
+  .hero .sub strong{color:var(--ink)}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2.2rem}
+  .chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:2.4rem;list-style:none;padding:0}
+  .chips li{font-family:var(--font-mono);font-size:var(--fs-small);color:var(--body);border:1px solid var(--line);background:rgba(10,16,13,.7);border-radius:var(--r-pill);padding:.45rem .85rem}
+  .chips li b{color:var(--neon);font-weight:700}
+  .chips li.warn b{color:var(--amber)}
+
+  /* ---------- Tape ---------- */
+  .tape{border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);background:rgba(7,11,10,.75);overflow:hidden;padding:.65rem 0;position:relative}
+  .tape-label{position:absolute;left:0;top:0;bottom:0;display:flex;align-items:center;padding:0 .9rem;background:var(--bg-2);border-right:1px solid var(--line);font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.18em;color:var(--amber);z-index:2;text-transform:uppercase}
+  .tape-track{display:flex;gap:3rem;width:max-content;animation:tape 46s linear infinite;padding-left:11.5rem}
+  .tape:hover .tape-track{animation-play-state:paused}
+  @keyframes tape{to{transform:translateX(-50%)}}
+  .tape-item{font-family:var(--font-mono);font-size:.8125rem;color:var(--muted);white-space:nowrap}
+  .tape-item b{color:var(--ink);font-weight:500}
+  .tape-item .up{color:var(--neon)}
+  .tape-item .tag{color:var(--neon-dim);border:1px solid var(--line);border-radius:4px;padding:.05rem .35rem;font-size:.6875rem;letter-spacing:.08em}
+
+  /* ---------- Cards / grids ---------- */
+  .grid-3{display:grid;gap:1.1rem;grid-template-columns:1fr}
+  @media (min-width:760px){.grid-3{grid-template-columns:repeat(3,1fr)}}
+  .card{background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line-soft);border-radius:var(--r-lg);padding:1.6rem}
+  .card:hover{border-color:var(--line)}
+  .card .glyph{font-family:var(--font-mono);color:var(--red);font-size:.8125rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.9rem;display:block}
+  .card h3{margin-bottom:.6rem}
+  .card p{margin:0;color:var(--muted);font-size:.975rem}
+
+  /* ---------- Pipeline ---------- */
+  .steps{display:grid;gap:1.1rem;grid-template-columns:1fr}
+  @media (min-width:760px){.steps{grid-template-columns:repeat(2,1fr)}}
+  @media (min-width:1080px){.steps{grid-template-columns:repeat(5,1fr)}}
+  .step{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--r-lg);padding:1.4rem;position:relative}
+  .step .num{font-family:var(--font-mono);font-size:1.6rem;font-weight:700;color:var(--neon);text-shadow:0 0 16px rgba(61,255,158,.35);display:block;margin-bottom:.7rem}
+  .step h3{margin-bottom:.5rem;font-size:1.0625rem}
+  .step p{margin:0;color:var(--muted);font-size:.925rem}
+  .step .tagline{font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;color:var(--neon-dim);display:block;margin-top:.9rem}
+
+  /* ---------- Dossier ---------- */
+  .dossier{background:linear-gradient(180deg,#0b120e,#080d0a);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 44px rgba(61,255,158,.05)}
+  .dossier-banner{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;background:rgba(255,194,77,.09);border-bottom:1px solid rgba(255,194,77,.35);color:var(--amber);font-family:var(--font-mono);font-size:var(--fs-small);letter-spacing:.06em;padding:.8rem 1.4rem;text-transform:uppercase}
+  .dossier-body{padding:clamp(1.4rem,1rem + 2vw,2.2rem)}
+  .dossier-head{display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-end;justify-content:space-between;border-bottom:1px solid var(--line-soft);padding-bottom:1.2rem;margin-bottom:1.2rem}
+  .dossier-head .who{font-family:var(--font-mono)}
+  .dossier-head .who .addr{color:var(--ink);font-size:1.0625rem}
+  .dossier-head .who .sub2{color:var(--muted);font-size:var(--fs-small)}
+  .conf{font-family:var(--font-mono);text-align:right}
+  .conf .big{font-size:1.75rem;color:var(--neon);font-weight:700}
+  .conf .lbl{font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .dossier .table-scroll{overflow-x:auto}
+  .dossier table{width:100%;border-collapse:collapse;font-size:.9375rem}
+  .dossier th{font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);text-align:left;padding:.6rem .7rem;border-bottom:1px solid var(--line)}
+  .dossier td{padding:.85rem .7rem;border-bottom:1px solid var(--line-soft);vertical-align:top;color:var(--body)}
+  .dossier td.cat{font-family:var(--font-mono);color:var(--ink);white-space:nowrap;font-size:.875rem}
+  .dossier td .cf{font-family:var(--font-mono);color:var(--neon);white-space:nowrap}
+  .dossier td .watch{font-family:var(--font-mono);color:var(--amber);white-space:nowrap}
+  .dossier-foot{font-size:var(--fs-small);color:var(--muted);margin-top:1.1rem}
+  .dossier-foot b{color:var(--body)}
+
+  /* ---------- Venues / status ---------- */
+  .grid-2{display:grid;gap:1.1rem;grid-template-columns:1fr}
+  @media (min-width:820px){.grid-2{grid-template-columns:1fr 1fr}}
+  .venue{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--r-lg);padding:1.6rem}
+  .venue .role{font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:.8rem;display:block}
+  .venue.sensor .role{color:var(--amber)}
+  .venue.exec .role{color:var(--neon)}
+  .venue h3{margin-bottom:.6rem}
+  .venue p{margin:0;color:var(--muted);font-size:.975rem}
+  .status-panel{background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(1.5rem,1.1rem + 2vw,2.4rem)}
+  .status-list{list-style:none;margin:1.4rem 0 0;padding:0}
+  .status-list li{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:baseline;justify-content:space-between;padding:.85rem 0;border-bottom:1px solid var(--line-soft)}
+  .status-list li:last-child{border-bottom:none}
+  .status-list .name{font-family:var(--font-mono);color:var(--ink);font-size:.9375rem;letter-spacing:.04em}
+  .status-list .desc{color:var(--muted);font-size:.9rem;flex:1 1 16em}
+  .pill{font-family:var(--font-mono);font-size:.6875rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border-radius:var(--r-pill);padding:.3rem .7rem;white-space:nowrap}
+  .pill.live{color:#04120b;background:var(--neon)}
+  .pill.run{color:var(--neon);border:1px solid var(--neon-dim)}
+  .pill.zero{color:var(--amber);border:1px solid rgba(255,194,77,.5)}
+  .pill.off{color:var(--muted);border:1px solid var(--line)}
+
+  /* ---------- Access ---------- */
+  .access{background:linear-gradient(180deg,rgba(61,255,158,.05),rgba(11,110,79,.07));border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(1.6rem,1.2rem + 2.5vw,2.8rem)}
+  .access .gets{display:grid;gap:1rem;grid-template-columns:1fr;margin:1.6rem 0 2rem}
+  @media (min-width:820px){.access .gets{grid-template-columns:repeat(3,1fr)}}
+  .get h3{font-size:1rem;margin-bottom:.4rem}
+  .get p{margin:0;color:var(--muted);font-size:.925rem}
+  .get .n{font-family:var(--font-mono);color:var(--neon);font-size:.8125rem;display:block;margin-bottom:.5rem}
+
+  /* ---------- FAQ ---------- */
+  .faq{max-width:52em}
+  .faq details{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--r-md);margin-bottom:.7rem;padding:0 1.3rem}
+  .faq summary{cursor:pointer;min-height:52px;display:flex;align-items:center;font-family:var(--font-display);font-weight:600;color:var(--ink);font-size:1.0625rem;list-style:none;padding:.4rem 0}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";margin-left:auto;font-family:var(--font-mono);color:var(--neon);font-size:1.25rem;padding-left:1rem}
+  .faq details[open ] summary::after{content:"–"}
+  .faq details p{color:var(--muted);margin:0 0 1.2rem}
+
+  /* ---------- Footer ---------- */
+  footer.site{border-top:1px solid var(--line-soft);padding:3rem 0 7.5rem;background:var(--bg-2)}
+  @media (min-width:960px){footer.site{padding-bottom:3rem}}
+  .foot-grid{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-between;align-items:flex-start}
+  .foot-brand .word{font-family:var(--font-display);font-weight:700;font-size:1.25rem;letter-spacing:.14em;color:var(--ink)}
+  .foot-brand .word b{color:var(--neon);font-weight:700}
+  .foot-meta{font-family:var(--font-mono);font-size:var(--fs-small);color:var(--muted);margin-top:.5rem}
+  .foot-meta a{color:var(--neon-dim);text-decoration:none}
+  .foot-meta a:hover{color:var(--neon)}
+  .foot-risk{color:var(--muted);font-size:var(--fs-small);max-width:62em;margin-top:2rem}
+  .foot-links{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;padding:0;margin:1.4rem 0 0;font-size:var(--fs-small)}
+  .foot-links a{color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+  .foot-links a:hover{color:var(--neon)}
+
+  /* ---------- Sticky mobile CTA ---------- */
+  .sticky-cta{display:none}
+  @media (max-width:959px){
+    .sticky-cta{display:flex;gap:.6rem;position:fixed;left:0;right:0;bottom:0;z-index:90;padding:.65rem var(--wrap-x) calc(.65rem + env(safe-area-inset-bottom));background:rgba(6,11,10,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+    .sticky-cta a{flex:1}
+    .sticky-cta .btn{min-height:50px;width:100%;padding:.6rem .8rem;font-size:.9375rem}
   }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="wrap">
-    <div class="bar">
-      <a class="wordmark" href="/" aria-label="Innait — home">INN<span class="ai">AI</span>T</a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
-        <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
-      </button>
-    </div>
-    <nav class="site-nav" id="site-nav" aria-label="Main">
-      <div class="nav-inner">
-        <a href="/check/">Free tracking check</a>
-        <a href="#offers">Services</a>
-        <a href="#process">How it works</a>
-        <a href="#faq">FAQ</a>
-        <a class="nav-mail" href="mailto:hello@innait.ai">hello@innait.ai</a>
-      </div>
+
+<header class="site">
+  <div class="wrap header-in">
+    <a class="brand" href="/" aria-label="DOPPEL by Innait — home">
+      <span class="word">DOPPE<b>L</b></span>
+      <span class="by">by <em>Innait</em></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main" id="mainNav" aria-label="Main">
+      <ul>
+        <li><a href="#thesis">Thesis</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#engine">The engine</a></li>
+        <li><a href="#status">Status</a></li>
+        <li><a href="#access">Early access</a></li>
+      </ul>
     </nav>
+    <a class="header-cta" href="mailto:hello@innait.ai?subject=DOPPEL%20early%20access">Request early access</a>
   </div>
 </header>
 
 <main id="main">
-<section class="hero">
-  <svg class="hero-motif" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-    <g fill="#ffffff">
-      <rect x="28" y="112" width="26" height="58" rx="8"/>
-      <rect x="72" y="86" width="26" height="84" rx="8"/>
-      <rect x="116" y="58" width="26" height="112" rx="8"/>
-    </g>
-    <path d="M22 118 L70 88 L112 100 L166 42" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="168" cy="40" r="9" fill="#ffffff"/>
-  </svg>
-  <div class="wrap">
-    <p class="eyebrow">Facebook &amp; Instagram Lead Generation</p>
-    <h1>Meta Ads for Home Services — Leads You Can Verify</h1>
-    <p>Innait audits, builds, and manages Facebook &amp; Instagram lead campaigns for home-service businesses. Tracking verified before spend. Reporting in plain English. No ghost leads.</p>
-    <div class="btn-row">
-      <a class="btn btn-light" href="mailto:hello@innait.ai?subject=Meta%20Ads%20Audit%20request">Get the $199 Audit</a>
-      <a class="btn btn-outline-light" href="#sample">See a sample audit</a>
-    </div>
-    <div class="hero-credit">
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 L19 5.8 V11 C19 15.8 15.9 19.4 12 21 C8.1 19.4 5 15.8 5 11 V5.8 Z"/><path d="M8.8 11.8 L11.2 14.2 L15.4 9.8"/></svg>
-      <p><strong>The audit fee comes back as credit.</strong> Start with the $199 audit — if you book a Build &amp; Launch Sprint within 30 days, the full $199 is credited toward it. If you don't, the audit and the 90-day plan are yours to keep either way.</p>
-    </div>
-    <p class="hero-note">Not sure your tracking works? <a href="/check/">Take the free 2-minute tracking self-check</a> — no email required, nothing leaves your browser.</p>
-  </div>
-</section>
 
-<section class="section" aria-labelledby="leaks-h">
-  <div class="wrap">
-    <h2 id="leaks-h" data-reveal>Where lead campaigns actually leak</h2>
-    <p class="sub" data-reveal>Most underperforming campaigns aren't losing on the ad. They're losing in the plumbing around it:</p>
-    <div class="grid grid-leaks">
-      <div class="card" data-reveal>
-        <div class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M5.5 5.5 L18.5 18.5"/></svg></div>
-        <h3>Broken tracking</h3><p>Decisions made on wrong numbers — conversions double-counted, missing, or credited to the wrong ad.</p>
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <div class="wrap">
+      <p class="kicker">Polymarket intelligence · US execution</p>
+      <h1>Know who is right on Polymarket. <span class="neon">And why.</span></h1>
+      <p class="sub">DOPPEL learns which operators on Polymarket international are genuinely skilled — and reconstructs the rule behind their trades. Then it trades <strong>Polymarket US and Kalshi</strong> with that knowledge, <strong>in the same seconds</strong> the operators act.</p>
+      <p class="sub" style="margin-top:1rem">Copying a wallet makes you their exit liquidity. <strong>DOPPEL doesn't copy fills. It inverts the strategy</strong> — so you fire on the same trigger they do, not on their leftovers.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="mailto:hello@innait.ai?subject=DOPPEL%20early%20access">Request early access</a>
+        <a class="btn btn-ghost" href="#how">See how it works</a>
       </div>
-      <div class="card" data-reveal>
-        <div class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1.5"/><rect x="3" y="16" width="6" height="5" rx="1.5"/><rect x="15" y="16" width="6" height="5" rx="1.5"/><path d="M12 8 V12 M12 12 H6 V16 M12 12 H18 V16"/></svg></div>
-        <h3>Structure that fights the algorithm</h3><p>Fragmented campaigns and audiences that starve Meta's delivery system of the signal it needs.</p>
-      </div>
-      <div class="card" data-reveal>
-        <div class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5 V13 L14.5 15"/><path d="M9.5 3.5 H14.5"/></svg></div>
-        <h3>Slow follow-up</h3><p>Lead forms nobody touches inside the hour, while the prospect calls the next company on the list.</p>
-      </div>
-      <div class="card" data-reveal>
-        <div class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4 V20 H20"/><path d="M8 16 V11 M12.5 16 V7.5 M17 16 V9.5"/></svg></div>
-        <h3>Vanity reporting</h3><p>Agencies reporting clicks and impressions while the phone stays quiet.</p>
-      </div>
+      <p class="cta-note">One email, subject already set. No wallet connection, no payment — we will never ask for your keys.</p>
+      <ul class="chips" aria-label="Key facts">
+        <li><b>~2s</b> identity tape after every intl fill</li>
+        <li><b>3</b> settlement indexes replicated</li>
+        <li><b>2</b> US venues — execution only</li>
+        <li class="warn"><b>0</b> strategies live — gates first</li>
+      </ul>
     </div>
   </div>
-</section>
 
-<section class="section band" id="leak-calc" aria-labelledby="calc-h">
-  <div class="wrap">
-    <h2 id="calc-h" data-reveal>What is a tracking leak costing you?</h2>
-    <p class="sub" data-reveal>Run your own numbers. The spend and cost per lead are yours; the leak percentage is an assumption you choose — we don't fill it in with an industry average, because there isn't an honest one for your account. Pick the smallest leak you'd still care about.</p>
-    <div class="calc" data-reveal>
-      <div class="field">
-        <label for="calcSpend">Your monthly Meta ad spend</label>
-        <input type="number" id="calcSpend" min="0" step="any" inputmode="decimal" placeholder="$ per month">
-      </div>
-      <div class="field">
-        <label for="calcCpl">Your average cost per lead</label>
-        <input type="number" id="calcCpl" min="0" step="any" inputmode="decimal" placeholder="$ per lead">
-      </div>
-      <div class="field">
-        <label for="calcLeak">Assumed tracking leak: <span class="val" id="calcLeakVal">5%</span></label>
-        <input type="range" id="calcLeak" min="0" max="50" step="1" value="5" aria-describedby="calcLeakVal">
-        <p class="hintline">The share of leads you suspect are miscounted, double-counted, or credited to the wrong ad. Drag it — the math updates as you move.</p>
-      </div>
-      <div class="out" aria-live="polite">
-        <p class="big" id="calcOut">Enter your spend and cost per lead to see the math.</p>
-        <p id="calcOutSub"></p>
-      </div>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="/check/">Take the free tracking self-check</a>
-        <a class="alt" href="mailto:hello@innait.ai?subject=Meta%20Ads%20Audit%20request">Or skip ahead: get the $199 Audit</a>
-      </div>
-      <p class="formula">How it's calculated — leads per month = your monthly spend ÷ your cost per lead. Leads affected = leads per month × your assumed leak %. Dollar value = leads affected × your cost per lead. Your numbers, your assumption; nothing here is a benchmark or a promise.</p>
+  <!-- ================= TAPE (illustrative) ================= -->
+  <div class="tape" aria-label="Illustrative sample of the identity tape format">
+    <span class="tape-label">Sample tape</span>
+    <div class="tape-track" aria-hidden="true">
+      <span class="tape-item"><b>0x7f3a…c41d</b> BTC-5M · YES 0.62 · 850 sh <span class="up">+1.9s</span> <span class="tag">INFORMED</span></span>
+      <span class="tape-item"><b>0x19be…77a0</b> ETH-15M · NO 0.44 · 2,300 sh <span class="up">+2.1s</span> <span class="tag">NEUTRAL</span></span>
+      <span class="tape-item"><b>0xd402…9e18</b> NBA · LAL 0.57 · 640 sh <span class="up">+1.7s</span> <span class="tag">INFORMED</span></span>
+      <span class="tape-item"><b>0x63c9…02bf</b> SOL-5M · YES 0.51 · 410 sh <span class="up">+2.0s</span> <span class="tag">RETAIL</span></span>
+      <span class="tape-item"><b>0xaa17…f3d6</b> BTC-15M · NO 0.38 · 1,975 sh <span class="up">+1.8s</span> <span class="tag">INFORMED</span></span>
+      <span class="tape-item"><b>0x7f3a…c41d</b> BTC-5M · YES 0.62 · 850 sh <span class="up">+1.9s</span> <span class="tag">INFORMED</span></span>
+      <span class="tape-item"><b>0x19be…77a0</b> ETH-15M · NO 0.44 · 2,300 sh <span class="up">+2.1s</span> <span class="tag">NEUTRAL</span></span>
+      <span class="tape-item"><b>0xd402…9e18</b> NBA · LAL 0.57 · 640 sh <span class="up">+1.7s</span> <span class="tag">INFORMED</span></span>
+      <span class="tape-item"><b>0x63c9…02bf</b> SOL-5M · YES 0.51 · 410 sh <span class="up">+2.0s</span> <span class="tag">RETAIL</span></span>
+      <span class="tape-item"><b>0xaa17…f3d6</b> BTC-15M · NO 0.38 · 1,975 sh <span class="up">+1.8s</span> <span class="tag">INFORMED</span></span>
     </div>
   </div>
-</section>
 
-<section class="section" id="offers" aria-labelledby="offers-h">
-  <div class="wrap">
-    <h2 id="offers-h" data-reveal>Services</h2>
-    <p class="sub" data-reveal>A simple ladder: verify what's true, fix the foundation, then scale what works. Every engagement starts with measurement — if the tracking is wrong, nothing downstream can be trusted.</p>
-    <div class="grid grid-services">
-      <div class="card" data-reveal>
-        <h3>Managed Growth Retainer</h3>
-        <div class="price">from $1,500<small>/mo</small></div>
-        <p>Ongoing management: creative testing, budget discipline, and a weekly scorecard — spend, leads, cost per lead, what changed and why.</p>
-        <p class="card-link"><a href="mailto:hello@innait.ai?subject=Managed%20Growth%20Retainer">Talk about management</a></p>
+  <!-- ================= PROBLEM ================= -->
+  <section id="problem">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="kicker">The problem</p>
+        <h2>Copy trading is a machine for donating money</h2>
+        <p>Every wallet tracker and copy bot sells the same promise: see what the sharp money does, then do it too. The structure guarantees you lose. Three reasons, all mechanical:</p>
       </div>
-      <div class="card card-featured" data-reveal>
-        <span class="chip chip-dark">Our recommended path</span>
-        <h3>Campaign Build &amp; Launch Sprint</h3>
-        <div class="price">$750</div>
-        <p>Tracking, structure, and launch done for you: pixel and Conversions API verified, campaigns built to current best practice, and a clean handoff.</p>
-        <p class="card-link"><a href="mailto:hello@innait.ai?subject=Build%20%26%20Launch%20Sprint">Ask about the Sprint</a></p>
+      <div class="grid-3">
+        <article class="card" data-reveal>
+          <span class="glyph">Failure 01 — Latency</span>
+          <h3>You're late by design</h3>
+          <p>A copy alert fires after the operator's fill has printed, settled into the book, and moved the price. You enter at the price their trade created — the worst version of their idea, every single time.</p>
+        </article>
+        <article class="card" data-reveal>
+          <span class="glyph">Failure 02 — Liquidity</span>
+          <h3>You're their exit liquidity</h3>
+          <p>When a skilled operator unwinds, someone has to be on the other side. Copy bots queue their followers up to be exactly that: the predictable flow a sharp trader can sell into.</p>
+        </article>
+        <article class="card" data-reveal>
+          <span class="glyph">Failure 03 — Decay</span>
+          <h3>The edge is gone before you arrive</h3>
+          <p>A fill is a fossil — evidence an edge existed a moment ago. By the time it's copied, the information is in the price. You're not trading their strategy. You're trading its remains.</p>
+        </article>
       </div>
-      <div class="card" data-reveal>
-        <span class="chip">Start here</span>
-        <h3>Meta Ads Audit + 90-Day Plan</h3>
-        <div class="price">$199</div>
-        <p>A full audit of your account, tracking, and funnel, with a written 90-day plan. Delivered in 72 hours. The fee is credited toward a Build &amp; Launch Sprint within 30 days.</p>
-        <div class="credit-note">
-          <strong>The fee comes back as credit</strong>
-          <p>Book a Sprint within 30 days and the full $199 comes off its price. Don't, and the audit and plan are still yours to keep — and to hand to whoever runs your ads.</p>
+      <p class="lede" style="margin-top:2rem" data-reveal>The fix isn't faster copying. It's not copying at all. <span style="color:var(--neon)">Reconstruct the rule, and you fire when they fire.</span></p>
+    </div>
+  </section>
+
+  <!-- ================= HOW IT WORKS ================= -->
+  <section id="how" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="kicker">How DOPPEL works</p>
+        <h2>Five stages between a stranger's fill and a strategy you can trust</h2>
+        <p>Polymarket international is the deepest prediction market in the world — and the only one where every fill is public, with identity, about two seconds after it prints. DOPPEL turns that transparency into an engine.</p>
+      </div>
+      <div class="steps">
+        <article class="step" data-reveal>
+          <span class="num">01</span>
+          <h3>Sense</h3>
+          <p>Every intl fill streams in with wallet identity, role, and fee — labeled roughly two seconds after it prints, reconciled against the chain.</p>
+          <span class="tagline">Identity tape · ~2s</span>
+        </article>
+        <article class="step" data-reveal>
+          <span class="num">02</span>
+          <h3>Score</h3>
+          <p>The Flow Atlas scores every operator point-in-time — skill measured only on what was knowable when they traded, never with hindsight. Luck and skill get separated, weekly, on frozen data.</p>
+          <span class="tagline">Flow Atlas · PIT skill</span>
+        </article>
+        <article class="step" data-reveal>
+          <span class="num">03</span>
+          <h3>Invert</h3>
+          <p>For operators whose skill is real, we rebuild the information state they had at the moment they acted — and learn the rule that explains it. The engine fires on the same trigger, in the same seconds.</p>
+          <span class="tagline">Policy inversion</span>
+        </article>
+        <article class="step" data-reveal>
+          <span class="num">04</span>
+          <h3>Prove</h3>
+          <p>Every reconstructed strategy is preregistered — hypothesis, metric, and kill rule written down before the trial — then paper-traded in a simulator with real queue and fee models. No gate pass, no promotion. The owner arms live trading personally, or it doesn't happen.</p>
+          <span class="tagline">Prereg + profit gate</span>
+        </article>
+        <article class="step" data-reveal>
+          <span class="num">05</span>
+          <h3>Defend</h3>
+          <p>Edges rot. A sentinel watches every promoted strategy's markouts for decay and demotes it automatically the moment the numbers say the edge is gone — no committee, no hope.</p>
+          <span class="tagline">Sentinel · auto-demote</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ENGINE / DOSSIER ================= -->
+  <section id="engine" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="kicker">The engine</p>
+        <h2>What a reconstruction looks like</h2>
+        <p>This is the artifact DOPPEL produces for every operator it inverts: not a list of their trades, but the strategy itself — per category, with the confidence and the operating criteria attached. Judge the format for yourself.</p>
+      </div>
+
+      <div class="dossier" data-reveal>
+        <div class="dossier-banner">⚠ Illustrative sample — fictional operator. This is the format of a DOPPEL reconstruction, not live output.</div>
+        <div class="dossier-body">
+          <div class="dossier-head">
+            <div class="who">
+              <div class="addr">OPERATOR K-7 · 0x7f3a…c41d</div>
+              <div class="sub2">Mechanism fingerprint: momentum-ignition, short crypto windows · Cluster: 3 linked wallets · Scored point-in-time, sample window</div>
+            </div>
+            <div class="conf">
+              <div class="big">0.78</div>
+              <div class="lbl">Reconstruction confidence</div>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr><th scope="col">Category</th><th scope="col">Reconstructed rule</th><th scope="col">Criteria</th><th scope="col">Confidence</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="cat">BTC · 5-min windows</td>
+                  <td>Fires YES when 60-second index drift exceeds +0.18% <em>and</em> intl book imbalance is ≥ 2.3:1, inside the final 90 seconds. Holds to settlement; never averages down.</td>
+                  <td>Median entry 1.9s after trigger print · size 400–1,200 sh · max 2 windows/day</td>
+                  <td><span class="cf">0.81</span></td>
+                </tr>
+                <tr>
+                  <td class="cat">ETH · 15-min windows</td>
+                  <td>Fades the first move: takes the opposite side when the opening 3 minutes move &gt; 0.9% without a matching move in the settlement index. Exits at mid-window if the gap closes.</td>
+                  <td>Reaction ~2.4s · size 300–900 sh · skips high-fee prints</td>
+                  <td><span class="cf">0.64</span></td>
+                </tr>
+                <tr>
+                  <td class="cat">NBA · in-play moneyline</td>
+                  <td>Enters only after a ≥ 6-point run inside 2 minutes of game time; treats the run as information, not noise. No pre-game positions.</td>
+                  <td>Event-to-entry ~4s · 1 position/game · thin sample</td>
+                  <td><span class="watch">0.57 · watch</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="dossier-foot"><b>How to read this:</b> confidence is how completely the operator's public information state explains their actions — unexplained operators don't get inverted, they get labeled toxic flow. Performance fields appear in the real product only for strategies that pass their preregistered gates. <b>None has yet</b> — see Status below.</p>
         </div>
-        <p class="card-link"><a href="mailto:hello@innait.ai?subject=Meta%20Ads%20Audit%20request">Request the audit</a></p>
-      </div>
-      <div class="card" data-reveal>
-        <h3>Tracking Setup &amp; Fix</h3>
-        <div class="price">$349</div>
-        <p>Meta Pixel + Conversions API + GA4 installed and verified in Events Manager and DebugView — so every lead is counted once, in the right place.</p>
-        <p class="card-link"><a href="mailto:hello@innait.ai?subject=Tracking%20Setup%20%26%20Fix">Fix my tracking</a></p>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="section band" id="frontdoor" aria-labelledby="frontdoor-h">
-  <div class="wrap">
-    <div class="feature-panel" data-reveal>
-      <div>
-        <h2 id="frontdoor-h">No website — or one that can't take a booking?</h2>
-        <p class="sub">The Digital Front Door package is built for local service businesses: a clean five-page mobile-first website in seven days, click-to-call and an estimate form, your Google Business Profile set up properly, and online card payments switched on — in your own accounts, which you own outright. One fixed price, in writing, before work starts.</p>
+  <!-- ================= THESIS / VENUES ================= -->
+  <section id="thesis" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="kicker">The thesis</p>
+        <h2>One market knows. The other can't watch. You can.</h2>
+        <p>The operators who are right on Polymarket international mostly can't trade Polymarket US or Kalshi. US traders can't trade international — but nothing stops them from reading it. That asymmetry is the whole business.</p>
       </div>
-      <p class="fd-price"><strong>Digital Front Door — $950 one-time</strong>, with an optional $79/mo care plan (hosting, updates, backups, and a quarterly report). <a href="mailto:hello@innait.ai?subject=Digital%20Front%20Door">Ask about a Front Door build</a>.</p>
+      <div class="grid-2">
+        <article class="venue sensor" data-reveal>
+          <span class="role">Sensor — read-only</span>
+          <h3>Polymarket International</h3>
+          <p>The deepest prediction market in the world, and radically transparent: every fill public, with identity, role, and fee, seconds after it prints. DOPPEL reads it the way a seismograph reads the earth. We never trade there — the data is the product's input, not its venue.</p>
+        </article>
+        <article class="venue exec" data-reveal>
+          <span class="role">Execution — US venues only</span>
+          <h3>Polymarket US + Kalshi</h3>
+          <p>The same short-dated crypto windows and the same sports, listed where the intl operators can't follow. One fair-value engine replicates all three settlement indexes — Chainlink TWAP, the PM US index, and Kalshi's BRTI — plus each venue's fee schedule, so a rule learned on intl data prices correctly on US books.</p>
+        </article>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="section section-dark" id="process" aria-labelledby="process-h">
-  <div class="wrap">
-    <h2 id="process-h" data-reveal>How it works</h2>
-    <ol class="steps">
-      <li data-reveal><strong>Audit</strong> — we verify what's true: tracking, structure, and where leads actually come from.</li>
-      <li data-reveal><strong>Build</strong> — tracking first, then campaign structure. Nothing launches on broken measurement.</li>
-      <li data-reveal><strong>Launch</strong> — small, instrumented, learning per dollar.</li>
-      <li data-reveal><strong>Report</strong> — a weekly scorecard in plain English: spend, leads, cost per lead, what changed and why.</li>
-    </ol>
-  </div>
-</section>
+  <!-- ================= STATUS ================= -->
+  <section id="status" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="kicker">Status</p>
+        <h2>We publish the gate, not promises</h2>
+        <p>This category runs on win-rate screenshots and rented Lambos. DOPPEL runs on a gate: a strategy trades live only after it passes a preregistered paper trial, and only when the owner arms it. Here is exactly where things stand — the same panel we'd show an investor.</p>
+      </div>
+      <div class="status-panel" data-reveal>
+        <ul class="status-list">
+          <li><span class="name">IDENTITY TAPE</span><span class="desc">Intl fills recorded and labeled ~2 seconds after print, reconciled to chain</span><span class="pill live">Recording</span></li>
+          <li><span class="name">FLOW ATLAS</span><span class="desc">Point-in-time operator skill scoring on weekly frozen snapshots</span><span class="pill run">Scoring</span></li>
+          <li><span class="name">PAPER TRIALS</span><span class="desc">Reconstructed strategies preregistered and running in the simulator</span><span class="pill run">Running</span></li>
+          <li><span class="name">GATE PASSES</span><span class="desc">Strategies that have passed their profit gate</span><span class="pill zero">0 — so far</span></li>
+          <li><span class="name">LIVE TRADING</span><span class="desc">Stays off until a strategy passes and the owner arms it. No exceptions, no soft launches</span><span class="pill off">Off</span></li>
+        </ul>
+      </div>
+      <p class="cta-note" data-reveal>When the first strategy passes, this panel changes — and the waitlist hears it first, with the trial record attached.</p>
+    </div>
+  </section>
 
-<section class="section" id="sample" aria-labelledby="sample-h">
-  <div class="wrap">
-    <h2 id="sample-h" data-reveal>What an audit looks like</h2>
-    <p class="sub" data-reveal>Our sample audit is built on a hypothetical account — it's the exact format and depth paying clients receive, with nothing invented about real businesses. Ask and we'll send it over: <a href="mailto:hello@innait.ai?subject=Sample%20audit%20request">hello@innait.ai</a>.</p>
-  </div>
-</section>
+  <!-- ================= EARLY ACCESS ================= -->
+  <section id="access" style="padding-top:0">
+    <div class="wrap">
+      <div class="access" data-reveal>
+        <p class="kicker">Early access</p>
+        <h2>Early access opens in cohorts</h2>
+        <p class="lede" style="font-size:var(--fs-body)">DOPPEL opens to a small cohort at a time, as capacity allows — and the first cohort opens when the first strategy passes its gate, not before. Joining the waitlist costs one email.</p>
+        <div class="gets">
+          <div class="get"><span class="n">01</span><h3>First access at the first pass</h3><p>When a strategy clears its gate, cohort members are the first in — with the full preregistered trial record published alongside it.</p></div>
+          <div class="get"><span class="n">02</span><h3>Founding-member terms</h3><p>Pricing is announced to the waitlist before it appears anywhere else, and founding members keep the terms they join on.</p></div>
+          <div class="get"><span class="n">03</span><h3>The build log, unfiltered</h3><p>Gate results as they land — passes and failures alike — plus sample reconstructions like the one above, as the atlas learns new operators.</p></div>
+        </div>
+        <a class="btn btn-primary" href="mailto:hello@innait.ai?subject=DOPPEL%20early%20access">Request early access</a>
+        <p class="cta-note">What happens next: your email opens with the subject set. We reply when a cohort opens. No wallet connection, no payment, no keys — ever.</p>
+      </div>
+    </div>
+  </section>
 
-<section class="section band faq" id="faq" aria-labelledby="faq-h">
-  <div class="wrap">
-    <h2 id="faq-h" data-reveal>FAQ</h2>
-    <details><summary>Is ad spend included?</summary><p>No. Ad spend is separate and paid by you directly to Meta, from your own ad account.</p></details>
-    <details><summary>Am I locked into a contract?</summary><p>No long-term contract on pilots. Retainers are month-to-month after the initial term we agree in writing.</p></details>
-    <details><summary>Who owns the accounts and data?</summary><p>You do. We work inside your ad account, your pixel, your pages — everything stays yours if we ever part ways.</p></details>
-    <details><summary>Where are you based?</summary><p>Klamath Falls, Oregon. US-based, working Pacific hours, serving clients across the US.</p></details>
-    <details><summary>I already have an agency. Why would I need this?</summary><p>Keep them. The audit is a standalone, independent review — you get the findings and the written 90-day plan, and what happens next is your call: hand the plan to your current agency, or have us implement it. Nothing about the audit requires changing who runs your ads, and everything takes place in your own account, where your agency can see the same evidence you do.</p></details>
-    <details><summary>Why not just use Meta's own reports?</summary><p>Ads Manager can only report what Meta's tracking actually recorded. It can't show you the conversion events that never arrived, the leads it counted twice, or which of the leads it credited later turned out to be junk in your CRM. The audit cross-checks Meta's numbers against your website, GA4, and your actual lead records — that gap between the systems is exactly where the leaks hide.</p></details>
-    <details><summary>What if the audit finds nothing wrong?</summary><p>Then you get that in writing: a verification of what's working, with the evidence, plus the 90-day plan for what to do next. A clean audit is a deliverable, not a dead end — you'll know your measurement is sound because someone checked it properly, not because nobody looked.</p></details>
-  </div>
-</section>
+  <!-- ================= FAQ ================= -->
+  <section id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="kicker">Questions</p>
+        <h2>Asked the way you'd ask them</h2>
+      </div>
+      <div class="faq">
+        <details data-reveal>
+          <summary>Is this copy trading?</summary>
+          <p>No — it's the opposite mechanism. Copy trading reacts to a skilled trader's fills after they print, which makes the copier late, predictable, and ultimately the operator's exit liquidity. DOPPEL reconstructs the operator's rule from the information they had when they acted, then fires on the same trigger, in the same seconds. You trade as their peer, not their echo. Our own research settled this years ago: copying is a negative-expectancy structure, and DOPPEL's design removes per-wallet copy tests entirely.</p>
+        </details>
+        <details data-reveal>
+          <summary>Is DOPPEL live? Can I use it today?</summary>
+          <p>Not yet — and that's deliberate. The research system is running: the tape records, the atlas scores, reconstructed strategies are in preregistered paper trials. No strategy has passed its profit gate, so nothing trades live and there is nothing to buy today. Early access opens in cohorts, starting when the first strategy passes.</p>
+        </details>
+        <details data-reveal>
+          <summary>Which venues does DOPPEL trade?</summary>
+          <p>Execution is US venues only: Polymarket US and Kalshi. Polymarket international is a read-only data source — every fill there is public, and DOPPEL uses that public record as its sensor. DOPPEL never places trades on the international venue.</p>
+        </details>
+        <details data-reveal>
+          <summary>What will it cost?</summary>
+          <p>Pricing hasn't been announced, and we won't invent a number to fill this space. It will be announced to the waitlist first, and founding members keep the founding-member terms they join on.</p>
+        </details>
+        <details data-reveal>
+          <summary>Why not just use a wallet tracker?</summary>
+          <p>Trackers are historians: they show what a wallet did, after it did it. That's genuinely useful for research — and useless for timing, because the fill is the end of the trade, not the beginning. DOPPEL answers the question trackers can't: <em>why</em> did they trade — what rule, fired on what information — and then runs that rule itself, gated and monitored.</p>
+        </details>
+        <details data-reveal>
+          <summary>Do you need my wallet or keys?</summary>
+          <p>No. Joining the waitlist is one email. We will never ask for your private keys or seed phrase — anyone who does is not us. When live access exists, it works through your own venue accounts, under your control; live trading is armed by the owner, never switched on silently.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
 </main>
 
-<footer>
+<footer class="site">
   <div class="wrap">
-    <p class="foot-brand"><a class="wordmark wordmark-light" href="/" aria-label="Innait — home">INN<span class="ai">AI</span>T</a></p>
-    <p class="foot-line">Innait · Klamath Falls, Oregon · <a href="mailto:hello@innait.ai">hello@innait.ai</a></p>
-    <p class="foot-line">Also from Innait: <a href="/assessment/">The INNAIT Assessment</a> — what AI can't replace is already inside you.</p>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <span class="word">DOPPE<b>L</b></span>
+        <p class="foot-meta">DOPPEL by Innait · Klamath Falls, Oregon · <a href="mailto:hello@innait.ai">hello@innait.ai</a></p>
+      </div>
+      <ul class="foot-links">
+        <li><a href="#thesis">Thesis</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#engine">The engine</a></li>
+        <li><a href="#access">Early access</a></li>
+        <li><a href="/check/">Innait tracking self-check</a></li>
+        <li><a href="/assessment/">The INNAIT assessment</a></li>
+      </ul>
+    </div>
+    <p class="foot-risk">DOPPEL is a research system in pre-launch. No strategy has passed its promotion gates and nothing on this page is a claim of trading performance — past or future. Sample artifacts are labeled as illustrative. Prediction markets involve substantial risk of loss; nothing here is financial advice. Polymarket international data referenced is public market data, used read-only.</p>
   </div>
 </footer>
 
-<div class="mobile-cta">
-  <a class="btn btn-primary" href="mailto:hello@innait.ai?subject=Meta%20Ads%20Audit%20request">Get the $199 Audit</a>
-  <a class="btn btn-ghost" href="/check/">Free tracking check</a>
+<div class="sticky-cta">
+  <a class="btn btn-primary" href="mailto:hello@innait.ai?subject=DOPPEL%20early%20access">Request early access</a>
+  <a class="btn btn-ghost" href="#how">How it works</a>
 </div>
 
 <script>
-/* Mobile nav toggle */
-(function () {
-  var btn = document.querySelector('.nav-toggle');
-  var nav = document.getElementById('site-nav');
-  if (!btn || !nav) return;
-  function close() {
-    nav.classList.remove('open');
-    btn.setAttribute('aria-expanded', 'false');
-    btn.setAttribute('aria-label', 'Open menu');
-  }
-  btn.addEventListener('click', function () {
-    var open = nav.classList.toggle('open');
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-  });
-  nav.addEventListener('click', function (e) { if (e.target.closest('a')) close(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
-  window.addEventListener('resize', function () { if (window.innerWidth >= 960) close(); });
-})();
-
-/* Scroll reveal */
-(function () {
-  var els = document.querySelectorAll('[data-reveal]');
-  if (!els.length) return;
-  if (!('IntersectionObserver' in window)) {
-    els.forEach(function (el) { el.classList.add('in'); });
-    return;
-  }
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) {
-      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+(function(){
+  // Mobile nav — progressive enhancement; without JS the nav stays visible/stacked.
+  var toggle = document.getElementById('navToggle');
+  var nav = document.getElementById('mainNav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', function(){
+      var open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
-  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-  els.forEach(function (el) { io.observe(el); });
-})();
-</script>
-
-<script>
-/* CALC-START */
-function calcLeak(spend, cpl, leakPct) {
-  var leads = spend / cpl;
-  var affected = leads * (leakPct / 100);
-  var value = affected * cpl;
-  return { leads: leads, affected: affected, value: value };
-}
-/* CALC-END */
-(function () {
-  var spendEl = document.getElementById('calcSpend');
-  var cplEl = document.getElementById('calcCpl');
-  var leakEl = document.getElementById('calcLeak');
-  var leakVal = document.getElementById('calcLeakVal');
-  var out = document.getElementById('calcOut');
-  var outSub = document.getElementById('calcOutSub');
-  function fmtMoney(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
-  function fmtLeads(n) { return (Math.round(n * 10) / 10).toLocaleString('en-US'); }
-  function update() {
-    var pct = parseFloat(leakEl.value) || 0;
-    leakVal.textContent = pct + '%';
-    leakEl.style.setProperty('--fill', (pct * 2) + '%');
-    var spend = parseFloat(spendEl.value);
-    var cpl = parseFloat(cplEl.value);
-    if (!(spend > 0) || !(cpl > 0)) {
-      out.textContent = 'Enter your spend and cost per lead to see the math.';
-      outSub.textContent = '';
-      return;
-    }
-    var r = calcLeak(spend, cpl, pct);
-    out.textContent = 'About ' + fmtLeads(r.affected) + ' leads a month \u2014 ' + fmtMoney(r.value) + ' in lead value \u2014 could be riding on bad numbers.';
-    outSub.textContent = 'That\u2019s out of roughly ' + fmtLeads(r.leads) + ' leads a month at your cost per lead, using your assumed ' + pct + '% leak. If the real leak is bigger, the number grows with it.';
+    nav.addEventListener('click', function(e){
+      if (e.target.closest('a')) {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && nav.classList.contains('open')) {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.focus();
+      }
+    });
   }
-  [spendEl, cplEl, leakEl].forEach(function (el) { el.addEventListener('input', update); });
-  update();
+  // Scroll reveal
+  var items = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window && items.length) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {threshold: 0.12});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
 })();
 </script>
 </body>
