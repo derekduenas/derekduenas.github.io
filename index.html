@@ -311,7 +311,7 @@
       <p class="lockup-spec">Polymarket intelligence <span class="arr">→</span> US-venue execution</p>
       <h1>Know who is right on Polymarket. <span class="neon">And why.</span></h1>
       <p class="sub">DOPPEL is Innait's flagship product. It learns which operators on Polymarket international are genuinely skilled — and reconstructs the rule behind their trades. Then it trades <strong>Polymarket US and Kalshi</strong> with that knowledge, <strong>in the same seconds</strong> the operators act.</p>
-      <p class="sub" style="margin-top:1rem">Copying a wallet makes you their exit liquidity. <strong>DOPPEL doesn't copy fills. It inverts the strategy</strong> — so you fire on the same trigger they do, not on their leftovers.</p>
+      <p class="sub" style="margin-top:1rem">Copying a wallet means trading after their fill — structurally late, every time. <strong>DOPPEL doesn't copy fills. It inverts the strategy</strong> — so you fire on the same trigger they do, not on their leftovers.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" href="mailto:hello@innait.ai?subject=DOPPEL%20early%20access">Request early access</a>
         <a class="btn btn-ghost" href="#how">See how it works</a>
@@ -348,24 +348,24 @@
     <div class="wrap">
       <div class="sec-head" data-reveal>
         <p class="kicker"><span class="idx">01 ·</span> The problem</p>
-        <h2>Copy trading is a machine for donating money</h2>
-        <p>Every wallet tracker and copy bot sells the same promise: see what the sharp money does, then do it too. The structure guarantees you lose. Three reasons, all mechanical:</p>
+        <h2>Copying is structurally late — and ranked by fame, not skill</h2>
+        <p>Every wallet tracker and copy bot sells the same promise: see what the sharp money does, then do it too. But a copy is late by construction — and the wallets you're told to copy are ranked by popularity, not performance. Three reasons, all mechanical:</p>
       </div>
       <div class="grid-3">
         <article class="card" data-reveal>
           <span class="glyph">Failure 01 — Latency</span>
           <h3>You're late by design</h3>
-          <p>A copy alert fires after the operator's fill has printed, settled into the book, and moved the price. You enter at the price their trade created — the worst version of their idea, every single time.</p>
+          <p>A copy alert fires after the operator's fill has printed, settled into the book, and moved the price. You enter at the price their trade created — and after realistic slippage of 1.5–3¢, against a replay break-even of ~1.3¢, the lag has eaten the edge the backtest promised.</p>
         </article>
         <article class="card" data-reveal>
-          <span class="glyph">Failure 02 — Liquidity</span>
-          <h3>You're their exit liquidity</h3>
-          <p>When a skilled operator unwinds, someone has to be on the other side. Copy bots queue their followers up to be exactly that: the predictable flow a sharp trader can sell into.</p>
+          <span class="glyph">Failure 02 — Ranking</span>
+          <h3>Ranked by fame, not skill</h3>
+          <p>Leaderboards rank wallets by visibility and raw profit — popularity, not performance. Followers copy who is famous, not who is skilled: the genuinely skilled are under 3.5% of accounts, and rarely the loudest. And fame doesn't persist — the results that made a wallet popular were earned before the crowd arrived.</p>
         </article>
         <article class="card" data-reveal>
-          <span class="glyph">Failure 03 — Decay</span>
-          <h3>The edge is gone before you arrive</h3>
-          <p>A fill is a fossil — evidence an edge existed a moment ago. By the time it's copied, the information is in the price. You're not trading their strategy. You're trading its remains.</p>
+          <span class="glyph">Failure 03 — Liquidity</span>
+          <h3>You become the exit</h3>
+          <p>When a skilled operator unwinds, someone has to take the other side. A copy queue is the most predictable flow in the market — delayed, one-directional, arriving on schedule. That is exactly the flow an operator can sell into: the follower's orders become part of the exit.</p>
         </article>
       </div>
       <p class="lede" style="margin-top:2rem" data-reveal>The fix isn't faster copying. It's not copying at all. <span style="color:var(--neon)">Reconstruct the rule, and you fire when they fire.</span></p>
@@ -597,7 +597,7 @@
       <div class="faq">
         <details data-reveal>
           <summary>Is this copy trading?</summary>
-          <p>No — it's the opposite mechanism. Copy trading reacts to a skilled trader's fills after they print, which makes the copier late, predictable, and ultimately the operator's exit liquidity. DOPPEL reconstructs the operator's rule from the information they had when they acted, then fires on the same trigger, in the same seconds. You trade as their peer, not their echo. Our own research settled this years ago: copying is a negative-expectancy structure, and DOPPEL's design removes per-wallet copy tests entirely.</p>
+          <p>No — it's the opposite mechanism. Copy trading reacts to a skilled trader's fills after they print, which makes the copier structurally late and predictable — and the wallets ranked highest to copy are ranked by popularity, not performance. DOPPEL reconstructs the operator's rule from the information they had when they acted, then fires on the same trigger, in the same seconds. You trade as their peer, not their echo. We tested copying in our own preregistered trials: per-wallet copy tests failed our gates, and DOPPEL's design removes them entirely.</p>
         </details>
         <details data-reveal>
           <summary>Is DOPPEL live? Can I use it today?</summary>
