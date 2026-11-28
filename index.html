@@ -87,6 +87,31 @@
   .card .card-link a{font-weight:600;text-decoration:none;border-bottom:2px solid var(--green-100);padding-bottom:1px}
   .card .card-link a:hover{border-color:var(--accent)}
 
+  /* Offer chips + risk reversal */
+  .chip{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:999px;background:var(--green-100);color:var(--accent-strong);margin-bottom:12px}
+  .chip-dark{background:var(--accent);color:#fff}
+  .credit-note{background:var(--green-050);border:1px solid var(--green-100);border-left:4px solid var(--accent);border-radius:12px;padding:14px 16px;margin-top:16px}
+  .credit-note strong{display:block;color:var(--ink);margin-bottom:2px;font-size:15.5px}
+  .credit-note p{color:var(--muted);font-size:15px;margin:0}
+  .hero-credit{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:14px 18px;max-width:680px;margin:24px 0 0;color:#fff;font-size:15.5px}
+  .hero-credit svg{flex:none;width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+  .hero-credit p{margin:0;font-size:15.5px;color:#fff;max-width:none}
+
+  /* Leak calculator */
+  .calc{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-sm);padding:28px;max-width:820px}
+  .calc .field{margin-bottom:20px}
+  .calc label{display:block;font-weight:600;margin-bottom:6px}
+  .calc label .val{color:var(--accent-strong)}
+  .calc .hintline{color:var(--muted);font-size:14.5px;margin:4px 0 0;font-weight:400}
+  .calc input[type=number]{width:100%;max-width:280px;min-height:48px;padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:16px;color:var(--ink);background:#fff}
+  .calc input[type=range]{width:100%;max-width:440px;accent-color:var(--accent);min-height:44px}
+  .calc .out{border-top:1px solid var(--line);padding-top:18px;margin-top:2px}
+  .calc .out .big{font-family:var(--font-display);font-size:30px;font-weight:700;line-height:1.25}
+  .calc .out p{color:var(--muted);margin:6px 0 0}
+  .calc .formula{color:var(--muted);font-size:13.5px;margin:16px 0 0}
+  .calc .cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:18px}
+  .calc .cta-row a.alt{font-weight:600}
+
   /* Front Door panel */
   .feature-panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:var(--shadow-sm)}
   .feature-panel h2{margin-top:0}
@@ -184,6 +209,10 @@
       <a class="btn btn-light" href="mailto:hello@innait.ai?subject=Meta%20Ads%20Audit%20request">Get the $199 Audit</a>
       <a class="btn btn-outline-light" href="#sample">See a sample audit</a>
     </div>
+    <div class="hero-credit">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 L19 5.8 V11 C19 15.8 15.9 19.4 12 21 C8.1 19.4 5 15.8 5 11 V5.8 Z"/><path d="M8.8 11.8 L11.2 14.2 L15.4 9.8"/></svg>
+      <p><strong>The audit fee comes back as credit.</strong> Start with the $199 audit — if you book a Build &amp; Launch Sprint within 30 days, the full $199 is credited toward it. If you don't, the audit and the 90-day plan are yours to keep either way.</p>
+    </div>
     <p class="hero-note">Not sure your tracking works? <a href="/check/">Take the free 2-minute tracking self-check</a> — no email required, nothing leaves your browser.</p>
   </div>
 </section>
@@ -213,34 +242,71 @@
   </div>
 </section>
 
+<section class="section" id="leak-calc" aria-labelledby="calc-h">
+  <div class="wrap">
+    <h2 id="calc-h">What is a tracking leak costing you?</h2>
+    <p class="sub">Run your own numbers. The spend and cost per lead are yours; the leak percentage is an assumption you choose — we don't fill it in with an industry average, because there isn't an honest one for your account. Pick the smallest leak you'd still care about.</p>
+    <div class="calc">
+      <div class="field">
+        <label for="calcSpend">Your monthly Meta ad spend</label>
+        <input type="number" id="calcSpend" min="0" step="any" inputmode="decimal" placeholder="$ per month">
+      </div>
+      <div class="field">
+        <label for="calcCpl">Your average cost per lead</label>
+        <input type="number" id="calcCpl" min="0" step="any" inputmode="decimal" placeholder="$ per lead">
+      </div>
+      <div class="field">
+        <label for="calcLeak">Assumed tracking leak: <span class="val" id="calcLeakVal">5%</span></label>
+        <input type="range" id="calcLeak" min="0" max="50" step="1" value="5" aria-describedby="calcLeakVal">
+        <p class="hintline">The share of leads you suspect are miscounted, double-counted, or credited to the wrong ad. Drag it — the math updates as you move.</p>
+      </div>
+      <div class="out" aria-live="polite">
+        <p class="big" id="calcOut">Enter your spend and cost per lead to see the math.</p>
+        <p id="calcOutSub"></p>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/check/">Take the free tracking self-check</a>
+        <a class="alt" href="mailto:hello@innait.ai?subject=Meta%20Ads%20Audit%20request">Or skip ahead: get the $199 Audit</a>
+      </div>
+      <p class="formula">How it's calculated — leads per month = your monthly spend ÷ your cost per lead. Leads affected = leads per month × your assumed leak %. Dollar value = leads affected × your cost per lead. Your numbers, your assumption; nothing here is a benchmark or a promise.</p>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="offers" aria-labelledby="offers-h">
   <div class="wrap">
     <h2 id="offers-h">Services</h2>
     <p class="sub">A simple ladder: verify what's true, fix the foundation, then scale what works. Every engagement starts with measurement — if the tracking is wrong, nothing downstream can be trusted.</p>
     <div class="grid">
       <div class="card">
-        <h3>Meta Ads Audit + 90-Day Plan</h3>
-        <div class="price">$199</div>
-        <p>A full audit of your account, tracking, and funnel, with a written 90-day plan. Delivered in 72 hours. The fee is credited toward a Build &amp; Launch Sprint within 30 days.</p>
-        <p class="card-link"><a href="mailto:hello@innait.ai?subject=Meta%20Ads%20Audit%20request">Request the audit</a></p>
+        <h3>Managed Growth Retainer</h3>
+        <div class="price">from $1,500<small>/mo</small></div>
+        <p>Ongoing management: creative testing, budget discipline, and a weekly scorecard — spend, leads, cost per lead, what changed and why.</p>
+        <p class="card-link"><a href="mailto:hello@innait.ai?subject=Managed%20Growth%20Retainer">Talk about management</a></p>
       </div>
       <div class="card">
+        <span class="chip chip-dark">Our recommended path</span>
         <h3>Campaign Build &amp; Launch Sprint</h3>
         <div class="price">$750</div>
         <p>Tracking, structure, and launch done for you: pixel and Conversions API verified, campaigns built to current best practice, and a clean handoff.</p>
         <p class="card-link"><a href="mailto:hello@innait.ai?subject=Build%20%26%20Launch%20Sprint">Ask about the Sprint</a></p>
       </div>
       <div class="card">
+        <span class="chip">Start here</span>
+        <h3>Meta Ads Audit + 90-Day Plan</h3>
+        <div class="price">$199</div>
+        <p>A full audit of your account, tracking, and funnel, with a written 90-day plan. Delivered in 72 hours. The fee is credited toward a Build &amp; Launch Sprint within 30 days.</p>
+        <div class="credit-note">
+          <strong>The fee comes back as credit</strong>
+          <p>Book a Sprint within 30 days and the full $199 comes off its price. Don't, and the audit and plan are still yours to keep — and to hand to whoever runs your ads.</p>
+        </div>
+        <p class="card-link"><a href="mailto:hello@innait.ai?subject=Meta%20Ads%20Audit%20request">Request the audit</a></p>
+      </div>
+      <div class="card">
         <h3>Tracking Setup &amp; Fix</h3>
         <div class="price">$349</div>
         <p>Meta Pixel + Conversions API + GA4 installed and verified in Events Manager and DebugView — so every lead is counted once, in the right place.</p>
         <p class="card-link"><a href="mailto:hello@innait.ai?subject=Tracking%20Setup%20%26%20Fix">Fix my tracking</a></p>
-      </div>
-      <div class="card">
-        <h3>Managed Growth Retainer</h3>
-        <div class="price">from $1,500<small>/mo</small></div>
-        <p>Ongoing management: creative testing, budget discipline, and a weekly scorecard — spend, leads, cost per lead, what changed and why.</p>
-        <p class="card-link"><a href="mailto:hello@innait.ai?subject=Managed%20Growth%20Retainer">Talk about management</a></p>
       </div>
     </div>
   </div>
@@ -284,6 +350,9 @@
     <details><summary>Am I locked into a contract?</summary><p>No long-term contract on pilots. Retainers are month-to-month after the initial term we agree in writing.</p></details>
     <details><summary>Who owns the accounts and data?</summary><p>You do. We work inside your ad account, your pixel, your pages — everything stays yours if we ever part ways.</p></details>
     <details><summary>Where are you based?</summary><p>Klamath Falls, Oregon. US-based, working Pacific hours, serving clients across the US.</p></details>
+    <details><summary>I already have an agency. Why would I need this?</summary><p>Keep them. The audit is a standalone, independent review — you get the findings and the written 90-day plan, and what happens next is your call: hand the plan to your current agency, or have us implement it. Nothing about the audit requires changing who runs your ads, and everything takes place in your own account, where your agency can see the same evidence you do.</p></details>
+    <details><summary>Why not just use Meta's own reports?</summary><p>Ads Manager can only report what Meta's tracking actually recorded. It can't show you the conversion events that never arrived, the leads it counted twice, or which of the leads it credited later turned out to be junk in your CRM. The audit cross-checks Meta's numbers against your website, GA4, and your actual lead records — that gap between the systems is exactly where the leaks hide.</p></details>
+    <details><summary>What if the audit finds nothing wrong?</summary><p>Then you get that in writing: a verification of what's working, with the evidence, plus the 90-day plan for what to do next. A clean audit is a deliverable, not a dead end — you'll know your measurement is sound because someone checked it properly, not because nobody looked.</p></details>
   </div>
 </section>
 </main>
@@ -299,5 +368,42 @@
   <a class="btn btn-primary" href="mailto:hello@innait.ai?subject=Meta%20Ads%20Audit%20request">Get the $199 Audit</a>
   <a class="btn btn-ghost" href="/check/">Free tracking check</a>
 </div>
+
+<script>
+/* CALC-START */
+function calcLeak(spend, cpl, leakPct) {
+  var leads = spend / cpl;
+  var affected = leads * (leakPct / 100);
+  var value = affected * cpl;
+  return { leads: leads, affected: affected, value: value };
+}
+/* CALC-END */
+(function () {
+  var spendEl = document.getElementById('calcSpend');
+  var cplEl = document.getElementById('calcCpl');
+  var leakEl = document.getElementById('calcLeak');
+  var leakVal = document.getElementById('calcLeakVal');
+  var out = document.getElementById('calcOut');
+  var outSub = document.getElementById('calcOutSub');
+  function fmtMoney(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+  function fmtLeads(n) { return (Math.round(n * 10) / 10).toLocaleString('en-US'); }
+  function update() {
+    var pct = parseFloat(leakEl.value) || 0;
+    leakVal.textContent = pct + '%';
+    var spend = parseFloat(spendEl.value);
+    var cpl = parseFloat(cplEl.value);
+    if (!(spend > 0) || !(cpl > 0)) {
+      out.textContent = 'Enter your spend and cost per lead to see the math.';
+      outSub.textContent = '';
+      return;
+    }
+    var r = calcLeak(spend, cpl, pct);
+    out.textContent = 'About ' + fmtLeads(r.affected) + ' leads a month \u2014 ' + fmtMoney(r.value) + ' in lead value \u2014 could be riding on bad numbers.';
+    outSub.textContent = 'That\u2019s out of roughly ' + fmtLeads(r.leads) + ' leads a month at your cost per lead, using your assumed ' + pct + '% leak. If the real leak is bigger, the number grows with it.';
+  }
+  [spendEl, cplEl, leakEl].forEach(function (el) { el.addEventListener('input', update); });
+  update();
+})();
+</script>
 </body>
 </html>

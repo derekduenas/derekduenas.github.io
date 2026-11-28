@@ -46,7 +46,12 @@
   /* Buttons */
   .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:13px 24px;border-radius:10px;font-weight:600;font-size:16px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;font-family:inherit;transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease}
   .btn-primary{background:var(--accent);color:#fff}
-  @media (hover:hover){.btn-primary:hover{background:var(--accent-strong);transform:translateY(-1px)}}
+  .btn-ghost{background:transparent;color:var(--accent);border-color:var(--accent)}
+  .btn-small{min-height:44px;padding:9px 18px;font-size:15px;margin-top:10px}
+  @media (hover:hover){
+    .btn-primary:hover{background:var(--accent-strong);transform:translateY(-1px)}
+    .btn-ghost:hover{background:var(--green-050)}
+  }
 
   /* Page hero */
   .page-hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(128deg,var(--green-950) 0%,var(--green-900) 40%,var(--accent) 100%);padding:52px 0 46px}
@@ -86,6 +91,16 @@
   #fixes li{margin-bottom:10px}
   #fixes strong{display:block;margin-bottom:2px}
   #allGood{color:var(--muted);max-width:720px;margin:0}
+
+  /* Commitment ladder (inside result) */
+  .next-steps{border-top:1px solid var(--line);margin-top:24px;padding-top:6px}
+  .ladder{list-style:none;counter-reset:lad;margin:0;padding:0;max-width:760px}
+  .ladder li{position:relative;padding:14px 0 16px 48px;border-bottom:1px solid var(--line);color:var(--muted)}
+  .ladder li:last-child{border-bottom:none;padding-bottom:2px}
+  .ladder li::before{counter-increment:lad;content:counter(lad);position:absolute;left:0;top:12px;width:31px;height:31px;border-radius:50%;background:var(--green-050);border:1.5px solid var(--accent);color:var(--accent-strong);font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
+  .ladder strong{color:var(--ink)}
+  .ladder .what{display:block;font-size:14.5px;margin-top:3px}
+  .ladder a{font-weight:600}
 
   /* Cards */
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}
@@ -152,7 +167,116 @@
 <section class="section" style="padding-top:26px">
   <div class="wrap">
     <form class="check" id="checkForm" novalidate>
-      <div id="items"></div>
+      <div id="items">
+      <div class="item">
+        <p class="q">1. The Meta Pixel is installed on every page of your site — including the thank-you page after a form is submitted.</p>
+        <p class="why">A pixel that's missing from key pages means whole steps of your funnel are invisible to Meta.</p>
+        <div class="opts" role="radiogroup" aria-label="Question 1">
+          <label><input type="radio" name="q0" value="yes"> Yes</label>
+          <label><input type="radio" name="q0" value="no"> No</label>
+          <label><input type="radio" name="q0" value="unsure"> Not sure</label>
+        </div>
+      </div>
+      <div class="item">
+        <p class="q">2. The Conversions API (server-side tracking) is connected — not just the browser pixel.</p>
+        <p class="why">Browsers and ad blockers drop a share of pixel events. The server connection is how Meta gets a more complete record of your leads.</p>
+        <div class="opts" role="radiogroup" aria-label="Question 2">
+          <label><input type="radio" name="q1" value="yes"> Yes</label>
+          <label><input type="radio" name="q1" value="no"> No</label>
+          <label><input type="radio" name="q1" value="unsure"> Not sure</label>
+        </div>
+      </div>
+      <div class="item">
+        <p class="q">3. Browser and server events are deduplicated with matching event IDs.</p>
+        <p class="why">Without deduplication, one lead can be counted twice — and inflated numbers make bad ads look good.</p>
+        <div class="opts" role="radiogroup" aria-label="Question 3">
+          <label><input type="radio" name="q2" value="yes"> Yes</label>
+          <label><input type="radio" name="q2" value="no"> No</label>
+          <label><input type="radio" name="q2" value="unsure"> Not sure</label>
+        </div>
+      </div>
+      <div class="item">
+        <p class="q">4. Your domain is verified in Meta Business Manager.</p>
+        <p class="why">Domain verification is what lets you control which conversion events your business can configure and use.</p>
+        <div class="opts" role="radiogroup" aria-label="Question 4">
+          <label><input type="radio" name="q3" value="yes"> Yes</label>
+          <label><input type="radio" name="q3" value="no"> No</label>
+          <label><input type="radio" name="q3" value="unsure"> Not sure</label>
+        </div>
+      </div>
+      <div class="item">
+        <p class="q">5. Aggregated Events / AEM settings are configured for your domain where they apply.</p>
+        <p class="why">For iOS-affected traffic, unconfigured event settings can leave your most important conversions unusable for optimization.</p>
+        <div class="opts" role="radiogroup" aria-label="Question 5">
+          <label><input type="radio" name="q4" value="yes"> Yes</label>
+          <label><input type="radio" name="q4" value="no"> No</label>
+          <label><input type="radio" name="q4" value="unsure"> Not sure</label>
+        </div>
+      </div>
+      <div class="item">
+        <p class="q">6. Someone has run Test Events in Events Manager within the last 7 days and seen your events arrive correctly.</p>
+        <p class="why">Tracking breaks silently — a site update or a new plugin can stop events overnight, and nothing warns you.</p>
+        <div class="opts" role="radiogroup" aria-label="Question 6">
+          <label><input type="radio" name="q5" value="yes"> Yes</label>
+          <label><input type="radio" name="q5" value="no"> No</label>
+          <label><input type="radio" name="q5" value="unsure"> Not sure</label>
+        </div>
+      </div>
+      <div class="item">
+        <p class="q">7. Your GA4 (or CRM) lead counts roughly match what Meta reports — differences are small and explainable.</p>
+        <p class="why">The two systems will never match exactly, but a wide or growing gap means one of them is lying to you.</p>
+        <div class="opts" role="radiogroup" aria-label="Question 7">
+          <label><input type="radio" name="q6" value="yes"> Yes</label>
+          <label><input type="radio" name="q6" value="no"> No</label>
+          <label><input type="radio" name="q6" value="unsure"> Not sure</label>
+        </div>
+      </div>
+      <div class="item">
+        <p class="q">8. Your lead event fires exactly once per lead — on form submit or on the thank-you page, never double-counted.</p>
+        <p class="why">Firing on both the submit and the thank-you page is one of the most common causes of phantom leads in reports.</p>
+        <div class="opts" role="radiogroup" aria-label="Question 8">
+          <label><input type="radio" name="q7" value="yes"> Yes</label>
+          <label><input type="radio" name="q7" value="no"> No</label>
+          <label><input type="radio" name="q7" value="unsure"> Not sure</label>
+        </div>
+      </div>
+      <div class="item">
+        <p class="q">9. Closed deals and lead quality from your CRM are uploaded back to Meta as offline conversions.</p>
+        <p class="why">Without offline data, Meta optimizes for form fills — including the junk ones — instead of customers.</p>
+        <div class="opts" role="radiogroup" aria-label="Question 9">
+          <label><input type="radio" name="q8" value="yes"> Yes</label>
+          <label><input type="radio" name="q8" value="no"> No</label>
+          <label><input type="radio" name="q8" value="unsure"> Not sure</label>
+        </div>
+      </div>
+      <div class="item">
+        <p class="q">10. A named person checks Events Manager at least weekly — it's someone's actual job, not a hope.</p>
+        <p class="why">Every item on this list drifts over time. The weekly check is what catches drift before a month of budget follows it.</p>
+        <div class="opts" role="radiogroup" aria-label="Question 10">
+          <label><input type="radio" name="q9" value="yes"> Yes</label>
+          <label><input type="radio" name="q9" value="no"> No</label>
+          <label><input type="radio" name="q9" value="unsure"> Not sure</label>
+        </div>
+      </div>
+      <div class="item">
+        <p class="q">11. You understand how iOS privacy changes affect your reporting — delayed and modeled conversions included.</p>
+        <p class="why">Post-iOS14 numbers arrive late and partially modeled. Reading day-one reports at face value leads to killing ads too early.</p>
+        <div class="opts" role="radiogroup" aria-label="Question 11">
+          <label><input type="radio" name="q10" value="yes"> Yes</label>
+          <label><input type="radio" name="q10" value="no"> No</label>
+          <label><input type="radio" name="q10" value="unsure"> Not sure</label>
+        </div>
+      </div>
+      <div class="item">
+        <p class="q">12. If your ads touch housing, employment, or credit, you know the Special Ad Category rules and how they limit targeting.</p>
+        <p class="why">These categories remove much of the usual targeting. Campaigns built without them in mind underperform or get rejected.</p>
+        <div class="opts" role="radiogroup" aria-label="Question 12">
+          <label><input type="radio" name="q11" value="yes"> Yes</label>
+          <label><input type="radio" name="q11" value="no"> No</label>
+          <label><input type="radio" name="q11" value="unsure"> Not sure</label>
+        </div>
+      </div>
+      </div>
       <div class="scorebar">
         <button type="submit" class="btn btn-primary">Get my score</button>
         <p id="hint" role="alert"></p>
@@ -165,9 +289,29 @@
         <span id="verdict"></span>
       </div>
       <p id="verdictText"></p>
-      <h3>Fix these first</h3>
+      <h3 id="fixesH">Fix these first</h3>
       <ol id="fixes"></ol>
       <p id="allGood" style="display:none">Every item passed. Keep the weekly Events Manager habit — tracking breaks quietly when websites, forms, or plugins change, and nobody gets an alert when it does.</p>
+      <div class="next-steps">
+        <h3>Your next steps — smallest first</h3>
+        <ol class="ladder">
+          <li>
+            <strong>Copy your fix list.</strong> It's yours — hand it to whoever manages your ads, or work through it yourself.
+            <span class="what">What happens next: nothing. No email to us, no follow-up, no catch.</span>
+            <button type="button" class="btn btn-ghost btn-small" id="copyFixes">Copy my fix list</button>
+          </li>
+          <li>
+            <strong>Get the tracking fixed for you — $349.</strong> The direct fix for most of what this check flags.
+            <span class="what">What happens next: the link below opens an email with the subject already set. We confirm the scope and timing in reply before any work starts; the work happens in your own accounts and is verified in Events Manager and DebugView.</span>
+            <a href="mailto:hello@innait.ai?subject=Tracking%20Setup%20%26%20Fix">Fix my tracking — $349</a>
+          </li>
+          <li>
+            <strong>Get the full picture — the $199 Audit.</strong> Tracking, account structure, and funnel, with a written 90-day plan.
+            <span class="what">What happens next: the link below opens an email with the subject already set. The audit is delivered in 72 hours, and the $199 fee is credited toward a Build &amp; Launch Sprint booked within 30 days.</span>
+            <a href="mailto:hello@innait.ai?subject=Meta%20Ads%20Audit%20request">Request the audit — $199</a>
+          </li>
+        </ol>
+      </div>
     </div>
   </div>
 </section>
@@ -202,66 +346,40 @@
 </footer>
 
 <script>
-var ITEMS = [
+var FIXES = [
   { q: "The Meta Pixel is installed on every page of your site — including the thank-you page after a form is submitted.",
-    why: "A pixel that's missing from key pages means whole steps of your funnel are invisible to Meta.",
     fix: "Install the base pixel site-wide, including confirmation and thank-you pages, and confirm each page fires in Meta's Test Events tool." },
   { q: "The Conversions API (server-side tracking) is connected — not just the browser pixel.",
-    why: "Browsers and ad blockers drop a share of pixel events. The server connection is how Meta gets a more complete record of your leads.",
     fix: "Connect the Conversions API through your website platform, a partner integration, or a server-side tag manager setup — then verify server events arriving in Events Manager." },
   { q: "Browser and server events are deduplicated with matching event IDs.",
-    why: "Without deduplication, one lead can be counted twice — and inflated numbers make bad ads look good.",
     fix: "Send the same event_id with each browser and server event pair, and check the deduplication status Meta shows in Events Manager." },
   { q: "Your domain is verified in Meta Business Manager.",
-    why: "Domain verification is what lets you control which conversion events your business can configure and use.",
     fix: "Verify your domain in Business Settings (DNS record, HTML file, or meta tag) under the Business Manager that owns your ad account." },
   { q: "Aggregated Events / AEM settings are configured for your domain where they apply.",
-    why: "For iOS-affected traffic, unconfigured event settings can leave your most important conversions unusable for optimization.",
     fix: "Review your domain's event configuration in Events Manager and make sure your lead event is among the events set up for measurement." },
   { q: "Someone has run Test Events in Events Manager within the last 7 days and seen your events arrive correctly.",
-    why: "Tracking breaks silently — a site update or a new plugin can stop events overnight, and nothing warns you.",
     fix: "Open Events Manager → Test Events, submit a test lead on your own site, and watch the event arrive with the right name and parameters." },
   { q: "Your GA4 (or CRM) lead counts roughly match what Meta reports — differences are small and explainable.",
-    why: "The two systems will never match exactly, but a wide or growing gap means one of them is lying to you.",
     fix: "Compare the same 30 days in both systems. If the gap is large, audit event firing and attribution windows before trusting either number." },
   { q: "Your lead event fires exactly once per lead — on form submit or on the thank-you page, never double-counted.",
-    why: "Firing on both the submit and the thank-you page is one of the most common causes of phantom leads in reports.",
     fix: "Pick one firing point, remove the other, and re-test with a real submission while watching Test Events." },
   { q: "Closed deals and lead quality from your CRM are uploaded back to Meta as offline conversions.",
-    why: "Without offline data, Meta optimizes for form fills — including the junk ones — instead of customers.",
     fix: "Set up an offline event set and a regular upload (manual CSV or an automated connection) of qualified leads and sales from your CRM." },
   { q: "A named person checks Events Manager at least weekly — it's someone's actual job, not a hope.",
-    why: "Every item on this list drifts over time. The weekly check is what catches drift before a month of budget follows it.",
     fix: "Name the owner, put a recurring 15-minute check on their calendar, and have them look at event volume, deduplication, and errors." },
   { q: "You understand how iOS privacy changes affect your reporting — delayed and modeled conversions included.",
-    why: "Post-iOS14 numbers arrive late and partially modeled. Reading day-one reports at face value leads to killing ads too early.",
     fix: "Judge ads on longer windows, expect reporting delay, and make sure the server-side connection above is doing its part." },
   { q: "If your ads touch housing, employment, or credit, you know the Special Ad Category rules and how they limit targeting.",
-    why: "These categories remove much of the usual targeting. Campaigns built without them in mind underperform or get rejected.",
     fix: "Declare the Special Ad Category where it applies and rebuild targeting around broader geography and creative-led qualification." }
 ];
 
-var itemsEl = document.getElementById('items');
-ITEMS.forEach(function (item, i) {
-  var div = document.createElement('div');
-  div.className = 'item';
-  var name = 'q' + i;
-  div.innerHTML =
-    '<p class="q">' + (i + 1) + '. ' + item.q + '</p>' +
-    '<p class="why">' + item.why + '</p>' +
-    '<div class="opts" role="radiogroup" aria-label="Question ' + (i + 1) + '">' +
-      '<label><input type="radio" name="' + name + '" value="yes"> Yes</label>' +
-      '<label><input type="radio" name="' + name + '" value="no"> No</label>' +
-      '<label><input type="radio" name="' + name + '" value="unsure"> Not sure</label>' +
-    '</div>';
-  itemsEl.appendChild(div);
-});
+var lastCopyText = '';
 
 document.getElementById('checkForm').addEventListener('submit', function (e) {
   e.preventDefault();
   var hint = document.getElementById('hint');
   var answers = [];
-  for (var i = 0; i < ITEMS.length; i++) {
+  for (var i = 0; i < FIXES.length; i++) {
     var sel = document.querySelector('input[name="q' + i + '"]:checked');
     if (!sel) {
       hint.textContent = 'Please answer all 12 questions — question ' + (i + 1) + ' is still blank.';
@@ -274,7 +392,7 @@ document.getElementById('checkForm').addEventListener('submit', function (e) {
 
   var points = 0;
   answers.forEach(function (a) { points += a === 'yes' ? 1 : (a === 'unsure' ? 0.5 : 0); });
-  var pct = Math.round((points / ITEMS.length) * 100);
+  var pct = Math.round((points / FIXES.length) * 100);
 
   var verdict, color, text;
   if (pct >= 85) {
@@ -295,16 +413,30 @@ document.getElementById('checkForm').addEventListener('submit', function (e) {
     return rank(a) - rank(b);
   });
 
+  var topFailed = failed.slice(0, 5);
   var fixesEl = document.getElementById('fixes');
   fixesEl.innerHTML = '';
-  failed.slice(0, 5).forEach(function (idx) {
+  topFailed.forEach(function (idx) {
     var li = document.createElement('li');
-    li.innerHTML = '<strong>' + ITEMS[idx].q + '</strong>' + ITEMS[idx].fix +
+    li.innerHTML = '<strong>' + FIXES[idx].q + '</strong>' + FIXES[idx].fix +
       (answers[idx] === 'unsure' ? ' <em>(First step: find out — "not sure" here means nobody owns this yet.)</em>' : '');
     fixesEl.appendChild(li);
   });
   document.getElementById('allGood').style.display = failed.length ? 'none' : 'block';
-  fixesEl.parentElement.querySelector('h3').style.display = failed.length ? 'block' : 'none';
+  document.getElementById('fixesH').style.display = failed.length ? 'block' : 'none';
+
+  var lines = ['My Meta tracking self-check \u2014 score ' + pct + '% (' + verdict + ')', ''];
+  if (failed.length) {
+    lines.push('Fix these first:');
+    topFailed.forEach(function (idx, n) {
+      lines.push((n + 1) + '. ' + FIXES[idx].q);
+      lines.push('   ' + FIXES[idx].fix + (answers[idx] === 'unsure' ? ' (First step: find out \u2014 "not sure" here means nobody owns this yet.)' : ''));
+    });
+  } else {
+    lines.push('Every item passed. Keep the weekly Events Manager habit \u2014 tracking breaks quietly when websites, forms, or plugins change, and nobody gets an alert when it does.');
+  }
+  lines.push('', 'Free self-check: https://innait.ai/check/');
+  lastCopyText = lines.join('\n');
 
   document.getElementById('scoreNum').textContent = pct + '%';
   var v = document.getElementById('verdict');
@@ -314,6 +446,29 @@ document.getElementById('checkForm').addEventListener('submit', function (e) {
   result.style.display = 'block';
   result.style.borderColor = color;
   result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+document.getElementById('copyFixes').addEventListener('click', function () {
+  var btn = this;
+  function done() {
+    btn.textContent = 'Copied \u2014 it\u2019s yours';
+    setTimeout(function () { btn.textContent = 'Copy my fix list'; }, 2600);
+  }
+  function fallback() {
+    var ta = document.createElement('textarea');
+    ta.value = lastCopyText;
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); }
+    catch (err) { btn.textContent = 'Copy didn\u2019t work here \u2014 your list is on screen above'; }
+    document.body.removeChild(ta);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(lastCopyText).then(done, fallback);
+  } else {
+    fallback();
+  }
 });
 </script>
 </body>
