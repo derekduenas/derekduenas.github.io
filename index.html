@@ -3,8 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Innait — DOPPEL | Know who is right on Polymarket, and why</title>
-<meta name="description" content="DOPPEL is the flagship product of Innait. It learns who is right on Polymarket international and why — reconstructing operator strategies instead of copying their fills — then trades Polymarket US and Kalshi with that knowledge. Pre-launch: early access opens in cohorts.">
+<title>Innait — DOPPEL | Find the signal behind the trade</title>
+<meta name="description" content="DOPPEL, the flagship product of Innait, analyzes public Polymarket trades to find patterns worth testing — reconstructing operator strategies, testing them on unseen data, and publishing every gate verdict. Pre-launch: paper research, 0 live strategies. Join early access.">
+<link rel="canonical" href="https://innait.ai/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Innait">
+<meta property="og:url" content="https://innait.ai/">
+<meta property="og:title" content="Innait — DOPPEL | Find the signal behind the trade">
+<meta property="og:description" content="DOPPEL analyzes public Polymarket trades to find patterns worth testing. See the evidence behind a candidate strategy and the checks it must pass before it can trade. Pre-launch · Paper research · 0 live strategies.">
+<meta property="og:image" content="https://innait.ai/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Innait — DOPPEL | Find the signal behind the trade">
+<meta name="twitter:description" content="DOPPEL analyzes public Polymarket trades to find patterns worth testing. See the evidence behind a candidate strategy and the checks it must pass before it can trade. Pre-launch · Paper research · 0 live strategies.">
+<meta name="twitter:image" content="https://innait.ai/og-image.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,9 +41,9 @@
     --fs-h3:clamp(1.125rem,1.06rem + .35vw,1.3125rem);
     --fs-h2:clamp(1.75rem,1.4rem + 1.7vw,2.5rem);
     --fs-h1:clamp(2.375rem,1.55rem + 4.1vw,4.25rem);
-    --fs-lockup:clamp(3rem,1.4rem + 11vw,6.75rem);
+    --fs-sig:clamp(1.625rem,1.3rem + 1.8vw,2.375rem);
     --section-y:clamp(4rem,3rem + 5vw,6.5rem);
-    --hero-y:clamp(3.5rem,2.2rem + 6vw,6.5rem);
+    --hero-y:clamp(3rem,2rem + 5vw,5.5rem);
     --wrap-x:clamp(1.25rem,1rem + 2.5vw,2rem);
     --r-sm:10px; --r-md:14px; --r-lg:20px; --r-pill:999px;
     --lift:inset 0 1px 0 rgba(255,255,255,.045);
@@ -72,7 +85,6 @@
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     html.js [data-reveal]{opacity:1;transform:none;transition:none}
-    .tape-track{animation:none !important}
     *{transition:none !important}
   }
 
@@ -108,38 +120,74 @@
   }
 
   /* ---------- Buttons ---------- */
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:52px;padding:.8rem 1.6rem;border-radius:var(--r-pill);font-weight:700;font-size:1rem;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .18s var(--ease),box-shadow .18s var(--ease),border-color .18s var(--ease),color .18s var(--ease),transform .18s var(--ease)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:52px;padding:.8rem 1.6rem;border-radius:var(--r-pill);font-weight:700;font-size:1rem;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:background .18s var(--ease),box-shadow .18s var(--ease),border-color .18s var(--ease),color .18s var(--ease),transform .18s var(--ease)}
   .btn-primary{background:var(--neon);color:#04120b;box-shadow:0 0 28px rgba(61,255,158,.35)}
   .btn-primary:hover{background:#5cffb0;box-shadow:0 0 38px rgba(61,255,158,.5)}
+  .btn-primary:disabled{opacity:.55;cursor:wait;box-shadow:none}
   .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
   .btn-ghost:hover{border-color:var(--neon-dim);color:var(--neon)}
+  .btn-ghost:disabled{opacity:.45;cursor:default}
   .cta-note{font-family:var(--font-mono);font-size:var(--fs-small);color:var(--muted);margin-top:.9rem;letter-spacing:.02em}
 
   /* ---------- Hero ---------- */
   .hero{padding:var(--hero-y) 0 clamp(3rem,2rem + 4vw,4.5rem);position:relative}
-  .hero-eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--font-mono);font-size:.6875rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);background:rgba(10,16,13,.7);border-radius:var(--r-pill);padding:.5rem .95rem;box-shadow:var(--lift)}
-  .hero-eyebrow b{color:var(--neon);font-weight:700}
-  .hero-eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--neon);box-shadow:0 0 10px rgba(61,255,158,.8);flex:none}
-  .product-lockup{font-family:var(--font-display);font-weight:700;font-size:var(--fs-lockup);line-height:1;letter-spacing:.05em;color:var(--ink);margin:1.6rem 0 0}
-  .product-lockup b{color:var(--neon);font-weight:700;text-shadow:0 0 34px rgba(61,255,158,.45)}
-  .lockup-spec{font-family:var(--font-mono);font-size:var(--fs-small);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:.9rem 0 0}
-  .lockup-spec .arr{color:var(--neon)}
-  .hero h1{font-size:var(--fs-h1);font-weight:700;max-width:14em;margin-top:2.6rem}
+  .hero-grid{display:grid;gap:2.6rem;grid-template-columns:1fr;align-items:start}
+  @media (min-width:1024px){.hero-grid{grid-template-columns:1.02fr .98fr;gap:3.2rem}}
+  .status-chip{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--font-mono);font-size:.6875rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--body);border:1px solid var(--line);background:rgba(10,16,13,.7);border-radius:var(--r-pill);padding:.5rem .95rem;box-shadow:var(--lift)}
+  .status-chip .dot{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px rgba(255,194,77,.8);flex:none}
+  .brand-sig{font-family:var(--font-display);font-weight:700;font-size:var(--fs-sig);line-height:1;letter-spacing:.14em;color:var(--ink);margin:1.5rem 0 0}
+  .brand-sig b{color:var(--neon);font-weight:700;text-shadow:0 0 22px rgba(61,255,158,.4)}
+  .brand-sig .sig-sub{display:block;font-family:var(--font-mono);font-weight:400;font-size:.6875rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:.6rem}
+  .hero h1{font-size:var(--fs-h1);font-weight:700;max-width:13em;margin-top:1.6rem}
   .hero h1 .neon{color:var(--neon);text-shadow:0 0 26px rgba(61,255,158,.35)}
-  .hero .sub{font-size:var(--fs-lede);max-width:40em;margin:1.4rem 0 0}
+  .hero .sub{font-size:var(--fs-lede);max-width:38em;margin:1.3rem 0 0}
   .hero .sub strong{color:var(--ink)}
-  .hero-ctas{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2.2rem}
-  .chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:2.4rem;list-style:none;padding:0}
-  .chips li{font-family:var(--font-mono);font-size:var(--fs-small);color:var(--body);border:1px solid var(--line);background:rgba(10,16,13,.7);border-radius:var(--r-pill);padding:.45rem .85rem;box-shadow:var(--lift)}
-  .chips li b{color:var(--neon);font-weight:700}
-  .chips li.warn b{color:var(--amber)}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2.1rem}
 
-  /* ---------- Tape ---------- */
+  /* ---------- Report card (hero mini + full sample report) ---------- */
+  .report-card{background:linear-gradient(180deg,#0c130f,#080d0a);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--lift),0 24px 60px rgba(0,0,0,.5),0 0 44px rgba(61,255,158,.05)}
+  .report-banner{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;background:rgba(255,194,77,.09);border-bottom:1px solid rgba(255,194,77,.35);color:var(--amber);font-family:var(--font-mono);font-size:var(--fs-small);letter-spacing:.06em;padding:.75rem 1.3rem;text-transform:uppercase}
+  .report-body{padding:clamp(1.3rem,1rem + 2vw,2rem)}
+  .report-head{border-bottom:1px solid var(--line-soft);padding-bottom:1rem;margin-bottom:.4rem}
+  .report-title{font-family:var(--font-mono);color:var(--ink);font-size:1.0625rem;letter-spacing:.03em}
+  .report-sub{font-family:var(--font-mono);color:var(--muted);font-size:var(--fs-small);margin-top:.3rem;line-height:1.6}
+  .chart{margin:1rem 0 .2rem;background:rgba(7,11,10,.6);border:1px solid var(--line-soft);border-radius:var(--r-md);padding:.9rem .9rem .55rem}
+  .chart svg{display:block;width:100%;height:auto}
+  .chart-cap{font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:.55rem 0 0}
+  .annots{display:grid;margin-top:.6rem}
+  .annot{display:flex;gap:.9rem;padding:.85rem 0;border-top:1px solid var(--line-soft)}
+  .annot:first-child{border-top:none}
+  .a-num{font-family:var(--font-mono);color:#04120b;background:var(--neon);border-radius:50%;width:24px;height:24px;flex:none;display:flex;align-items:center;justify-content:center;font-size:.8125rem;font-weight:700;margin-top:.15rem}
+  .annot h4{font-family:var(--font-display);color:var(--ink);margin:0 0 .25rem;font-size:1rem;font-weight:600}
+  .annot p{margin:0;color:var(--muted);font-size:.925rem}
+  .evidence{margin-top:1.1rem;font-family:var(--font-mono);font-size:var(--fs-small);color:var(--amber);border:1px solid rgba(255,194,77,.35);background:rgba(255,194,77,.07);border-radius:var(--r-md);padding:.8rem 1rem;line-height:1.65}
+  .evidence b{color:var(--ink);font-weight:700}
+  .report-more{display:inline-flex;align-items:center;min-height:44px;margin-top:.7rem;font-family:var(--font-mono);font-size:var(--fs-small);letter-spacing:.04em;color:var(--neon);text-decoration:none}
+  .report-more:hover{color:#5cffb0}
+  /* Full report parts */
+  .part{border-top:1px solid var(--line-soft);padding:1.35rem 0 .4rem}
+  .part-head{display:flex;gap:.8rem;align-items:baseline;margin-bottom:.9rem}
+  .part-head .p-num{font-family:var(--font-mono);color:#04120b;background:var(--neon);border-radius:50%;width:26px;height:26px;flex:none;display:flex;align-items:center;justify-content:center;font-size:.8125rem;font-weight:700;align-self:center}
+  .part-head h3{font-size:1.1875rem}
+  .obs-rows{margin:0}
+  .obs-row{display:grid;grid-template-columns:1fr;gap:.15rem;padding:.6rem 0;border-bottom:1px solid var(--line-soft)}
+  .obs-row:last-child{border-bottom:none}
+  @media (min-width:760px){.obs-row{grid-template-columns:13.5rem 1fr;gap:1.2rem}}
+  .obs-row dt{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-top:.15rem}
+  .obs-row dd{margin:0;color:var(--body);font-size:.95rem}
+  .rule-box{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r-md);padding:1.1rem 1.2rem;font-size:1rem;color:var(--ink);line-height:1.65}
+  .part p.note{color:var(--muted);font-size:.95rem;margin:.9rem 0 0}
+  .kill-list{list-style:none;padding:0;margin:0;display:grid;gap:.75rem}
+  .kill-list li{padding-left:1.55rem;position:relative;color:var(--muted);font-size:.95rem}
+  .kill-list li::before{content:"×";position:absolute;left:.1rem;color:var(--red);font-family:var(--font-mono);font-weight:700}
+  .kill-list li b{color:var(--body)}
+  .report-foot{font-size:var(--fs-small);color:var(--muted);margin-top:1.2rem;border-top:1px solid var(--line-soft);padding-top:1.1rem}
+  .report-foot b{color:var(--body)}
+
+  /* ---------- Tape (static) ---------- */
   .tape{border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);background:rgba(7,11,10,.75);overflow:hidden;padding:.65rem 0;position:relative}
   .tape-label{position:absolute;left:0;top:0;bottom:0;display:flex;align-items:center;padding:0 .9rem;background:var(--bg-2);border-right:1px solid var(--line);font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.18em;color:var(--amber);z-index:2;text-transform:uppercase}
-  .tape-track{display:flex;gap:3rem;width:max-content;animation:tape 46s linear infinite;padding-left:11.5rem}
-  .tape:hover .tape-track{animation-play-state:paused}
-  @keyframes tape{to{transform:translateX(-50%)}}
+  .tape-track{display:flex;flex-wrap:wrap;gap:.45rem 3rem;width:auto;padding-left:11.5rem;padding-right:1rem}
   .tape-item{font-family:var(--font-mono);font-size:.8125rem;color:var(--muted);white-space:nowrap}
   .tape-item b{color:var(--ink);font-weight:500}
   .tape-item .up{color:var(--neon)}
@@ -154,50 +202,40 @@
   .card h3{margin-bottom:.6rem}
   .card p{margin:0;color:var(--muted);font-size:.975rem}
 
-  /* ---------- Pipeline ---------- */
-  .steps{display:grid;gap:1.1rem;grid-template-columns:1fr}
-  @media (min-width:760px){.steps{grid-template-columns:repeat(2,1fr)}}
-  @media (min-width:1080px){.steps{grid-template-columns:repeat(5,1fr)}}
-  .step{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--r-lg);padding:1.4rem;position:relative;box-shadow:var(--lift);transition:border-color .22s var(--ease),transform .22s var(--ease)}
+  /* ---------- Method steps ---------- */
+  .steps3{display:grid;gap:1.1rem;grid-template-columns:1fr}
+  @media (min-width:900px){.steps3{grid-template-columns:repeat(3,1fr)}}
+  .step{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--r-lg);padding:1.5rem;position:relative;box-shadow:var(--lift);transition:border-color .22s var(--ease),transform .22s var(--ease)}
   .step:hover{border-color:var(--line-strong);transform:translateY(-2px)}
   .step .num{font-family:var(--font-mono);font-size:1.6rem;font-weight:700;color:var(--neon);text-shadow:0 0 16px rgba(61,255,158,.35);display:block;margin-bottom:.7rem}
-  .step h3{margin-bottom:.5rem;font-size:1.0625rem}
-  .step p{margin:0;color:var(--muted);font-size:.925rem}
+  .step h3{margin-bottom:.5rem}
+  .step p{margin:0;color:var(--muted);font-size:.95rem}
   .step .tagline{font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;color:var(--neon-dim);display:block;margin-top:.9rem}
+  .why-copy{margin-top:clamp(2.4rem,2rem + 2vw,3.4rem)}
+  .why-copy h3{font-size:1.375rem;margin-bottom:.6rem}
+  .why-copy .intro{color:var(--muted);max-width:46em;margin:0 0 1.4rem}
+  /* Technical methodology details */
+  .tech{margin-top:2.2rem;background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--r-md);padding:0 1.3rem;box-shadow:var(--lift)}
+  .tech summary{cursor:pointer;min-height:52px;display:flex;align-items:center;font-family:var(--font-mono);font-size:.8125rem;letter-spacing:.14em;text-transform:uppercase;color:var(--neon);list-style:none;padding:.4rem 0}
+  .tech summary::-webkit-details-marker{display:none}
+  .tech summary::after{content:"+";margin-left:auto;font-family:var(--font-mono);color:var(--neon);font-size:1.25rem;padding-left:1rem}
+  .tech[open ] summary::after{content:"–"}
+  .tech-body{padding-bottom:1.5rem}
+  .tech-grid{display:grid;gap:1rem;grid-template-columns:1fr}
+  @media (min-width:760px){.tech-grid{grid-template-columns:repeat(2,1fr)}}
+  @media (min-width:1080px){.tech-grid{grid-template-columns:repeat(5,1fr)}}
+  .tech-stage{background:var(--bg-2);border:1px solid var(--line-soft);border-radius:var(--r-md);padding:1.1rem}
+  .tech-stage .num{font-family:var(--font-mono);font-size:1.15rem;font-weight:700;color:var(--neon);display:block;margin-bottom:.5rem}
+  .tech-stage h4{font-family:var(--font-display);color:var(--ink);margin:0 0 .4rem;font-size:1rem;font-weight:600}
+  .tech-stage p{margin:0;color:var(--muted);font-size:.875rem}
+  .tech-stage .tagline{font-family:var(--font-mono);font-size:.625rem;letter-spacing:.14em;text-transform:uppercase;color:var(--neon-dim);display:block;margin-top:.7rem}
+  .tech-note{color:var(--muted);font-size:.925rem;margin:1.2rem 0 0;max-width:62em}
+  .tech-note b{color:var(--body)}
 
-  /* ---------- Dossier ---------- */
-  .dossier{background:linear-gradient(180deg,#0c130f,#080d0a);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--lift),0 24px 60px rgba(0,0,0,.5),0 0 44px rgba(61,255,158,.05)}
-  .dossier-banner{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;background:rgba(255,194,77,.09);border-bottom:1px solid rgba(255,194,77,.35);color:var(--amber);font-family:var(--font-mono);font-size:var(--fs-small);letter-spacing:.06em;padding:.8rem 1.4rem;text-transform:uppercase}
-  .dossier-body{padding:clamp(1.4rem,1rem + 2vw,2.2rem)}
-  .dossier-head{display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-end;justify-content:space-between;border-bottom:1px solid var(--line-soft);padding-bottom:1.2rem;margin-bottom:1.2rem}
-  .dossier-head .who{font-family:var(--font-mono)}
-  .dossier-head .who .addr{color:var(--ink);font-size:1.0625rem}
-  .dossier-head .who .sub2{color:var(--muted);font-size:var(--fs-small)}
-  .conf{font-family:var(--font-mono);text-align:right}
-  .conf .big{font-size:1.75rem;color:var(--neon);font-weight:700}
-  .conf .lbl{font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-  .dossier .table-scroll{overflow-x:auto}
-  .dossier table{width:100%;border-collapse:collapse;font-size:.9375rem;font-variant-numeric:tabular-nums}
-  .dossier th{font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);text-align:left;padding:.6rem .7rem;border-bottom:1px solid var(--line)}
-  .dossier td{padding:.85rem .7rem;border-bottom:1px solid var(--line-soft);vertical-align:top;color:var(--body)}
-  .dossier td.cat{font-family:var(--font-mono);color:var(--ink);white-space:nowrap;font-size:.875rem}
-  .dossier td .cf{font-family:var(--font-mono);color:var(--neon);white-space:nowrap}
-  .dossier td .watch{font-family:var(--font-mono);color:var(--amber);white-space:nowrap}
-  .dossier-foot{font-size:var(--fs-small);color:var(--muted);margin-top:1.1rem}
-  .dossier-foot b{color:var(--body)}
-
-  /* ---------- Venues / status ---------- */
-  .grid-2{display:grid;gap:1.1rem;grid-template-columns:1fr}
-  @media (min-width:820px){.grid-2{grid-template-columns:1fr 1fr}}
-  .venue{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--r-lg);padding:1.6rem;box-shadow:var(--lift);transition:border-color .22s var(--ease),transform .22s var(--ease)}
-  .venue:hover{border-color:var(--line-strong);transform:translateY(-2px)}
-  .venue .role{font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:.8rem;display:block}
-  .venue.sensor .role{color:var(--amber)}
-  .venue.exec .role{color:var(--neon)}
-  .venue h3{margin-bottom:.6rem}
-  .venue p{margin:0;color:var(--muted);font-size:.975rem}
+  /* ---------- Status / registry ---------- */
   .status-panel{background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(1.5rem,1.1rem + 2vw,2.4rem);box-shadow:var(--lift)}
-  .status-list{list-style:none;margin:1.4rem 0 0;padding:0}
+  .status-asof{font-family:var(--font-mono);font-size:var(--fs-small);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin:0}
+  .status-list{list-style:none;margin:1.2rem 0 0;padding:0}
   .status-list li{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:baseline;justify-content:space-between;padding:.85rem 0;border-bottom:1px solid var(--line-soft)}
   .status-list li:last-child{border-bottom:none}
   .status-list .name{font-family:var(--font-mono);color:var(--ink);font-size:.9375rem;letter-spacing:.04em}
@@ -207,45 +245,12 @@
   .pill.run{color:var(--neon);border:1px solid var(--neon-dim)}
   .pill.zero{color:var(--amber);border:1px solid rgba(255,194,77,.5)}
   .pill.off{color:var(--muted);border:1px solid var(--line)}
-
-  /* ---------- Copy-cost calculator ---------- */
-  .calc{background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(1.5rem,1.1rem + 2vw,2.4rem);box-shadow:var(--lift)}
-  .calc-grid{display:grid;gap:1.8rem;grid-template-columns:1fr}
-  @media (min-width:900px){.calc-grid{grid-template-columns:1fr 1fr;gap:2.4rem}}
-  .calc-form{display:grid;gap:1.15rem;grid-template-columns:1fr}
-  @media (min-width:560px){.calc-form{grid-template-columns:1fr 1fr}}
-  .field label{display:block;font-family:var(--font-mono);font-size:.6875rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:.45rem;line-height:1.5}
-  .field .input-wrap{display:flex;align-items:center;background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:0 .9rem;transition:border-color .18s var(--ease)}
-  .field .input-wrap:focus-within{border-color:var(--neon-dim)}
-  .field .unit{font-family:var(--font-mono);color:var(--neon-dim);font-size:1rem;flex:none}
-  .field input{flex:1;min-width:0;background:transparent;border:none;color:var(--ink);font-family:var(--font-mono);font-size:1.125rem;padding:.8rem .5rem;min-height:52px}
-  .field input:focus{outline:none}
-  .field .hint{font-size:.8125rem;color:var(--muted);margin:.45rem 0 0;line-height:1.5}
-  .calc-out{display:flex;flex-direction:column}
-  .readout{padding:1.05rem 0;border-bottom:1px solid var(--line-soft)}
-  .readout:first-child{padding-top:0}
-  .readout:last-child{border-bottom:none}
-  .readout .r-lbl{font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:block}
-  .readout .r-val{font-family:var(--font-mono);font-size:clamp(1.6rem,1.3rem + 1.5vw,2.1rem);font-weight:700;color:var(--ink);display:block;margin:.25rem 0;font-variant-numeric:tabular-nums}
-  .readout .r-val .per{font-size:.875rem;color:var(--muted);font-weight:400}
-  .readout.replay .r-val{color:var(--body)}
-  .readout.real .r-val{color:var(--neon)}
-  .readout.real.neg .r-val{color:var(--red)}
-  .readout.tax .r-val{color:var(--amber)}
-  .readout .r-sub{font-size:.875rem;color:var(--muted);margin:0}
-  .calc-verdict{margin:1.9rem 0 0;font-size:1.0625rem;color:var(--body);max-width:46em}
-  .calc-verdict b{color:var(--ink)}
-  .calc-formula{margin-top:1.9rem;border-top:1px solid var(--line-soft);padding-top:1.6rem}
-  .calc-formula h3{margin-bottom:1rem}
-  .calc-formula pre{font-family:var(--font-mono);font-size:.8125rem;line-height:1.9;color:var(--body);background:var(--bg-2);border:1px solid var(--line-soft);border-radius:var(--r-md);padding:1.1rem 1.2rem;overflow-x:auto;margin:0 0 1rem;white-space:pre}
-  .calc-formula p{font-size:var(--fs-small);color:var(--muted);margin:0;max-width:62em}
-
-  /* ---------- Gate registry ---------- */
   .registry{margin-top:1.6rem;background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(1.5rem,1.1rem + 2vw,2.4rem);box-shadow:var(--lift)}
   .registry h3{font-size:1.375rem;margin-bottom:.6rem}
   .registry-intro{color:var(--muted);margin:0 0 1.4rem;max-width:46em}
   .registry-counters{display:grid;gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);border-radius:var(--r-md);overflow:hidden;grid-template-columns:1fr;margin-bottom:1.7rem}
-  @media (min-width:760px){.registry-counters{grid-template-columns:repeat(3,1fr)}}
+  @media (min-width:560px){.registry-counters{grid-template-columns:repeat(2,1fr)}}
+  @media (min-width:1024px){.registry-counters{grid-template-columns:repeat(4,1fr)}}
   .counter{background:var(--bg-2);padding:1.1rem 1.2rem}
   .counter .c-num{font-family:var(--font-mono);font-size:1.9rem;font-weight:700;color:var(--amber);display:block;line-height:1.1;font-variant-numeric:tabular-nums}
   .counter .c-num.off{color:var(--muted)}
@@ -265,37 +270,72 @@
   .registry td.empty b{color:var(--ink)}
   .hypo{margin:1.2rem 0 0;font-family:var(--font-mono);font-size:var(--fs-small);color:var(--amber);border:1px solid rgba(255,194,77,.35);background:rgba(255,194,77,.07);border-radius:var(--r-md);padding:.85rem 1.1rem;line-height:1.6}
 
-  /* ---------- Membership tiers ---------- */
-  .tiers{display:grid;gap:1.1rem;grid-template-columns:1fr;align-items:stretch}
-  @media (min-width:960px){.tiers{grid-template-columns:repeat(3,1fr)}}
-  .tier{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--r-lg);padding:1.7rem;display:flex;flex-direction:column;box-shadow:var(--lift);transition:border-color .22s var(--ease),transform .22s var(--ease)}
-  .tier:hover{border-color:var(--line-strong);transform:translateY(-2px)}
-  .tier.featured{background:linear-gradient(180deg,var(--panel-3),var(--panel-2));border-color:var(--neon-dim);box-shadow:var(--lift),0 0 44px rgba(61,255,158,.07)}
-  @media (min-width:960px){.tier.featured{transform:scale(1.02)}.tier.featured:hover{transform:scale(1.02) translateY(-2px)}}
-  .tier .tier-top{display:flex;align-items:center;justify-content:space-between;gap:.8rem;margin-bottom:.4rem}
-  .tier .tier-name{font-family:var(--font-mono);font-size:.8125rem;font-weight:700;letter-spacing:.22em;color:var(--ink)}
-  .tier.featured .tier-name{color:var(--neon)}
-  .tier .tier-badge{font-family:var(--font-mono);font-size:.625rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#04120b;background:var(--neon);border-radius:var(--r-pill);padding:.28rem .65rem;white-space:nowrap;box-shadow:0 0 16px rgba(61,255,158,.4)}
-  .tier h3{font-size:1.375rem;margin-bottom:.5rem}
-  .tier .tier-sub{color:var(--muted);font-size:.95rem;margin:0 0 1.2rem}
-  .tier .tier-price{font-family:var(--font-mono);font-size:var(--fs-small);color:var(--body);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);padding:.8rem 0;margin-bottom:1.2rem}
-  .tier .tier-price b{color:var(--neon);font-weight:700}
-  .tier ul{list-style:none;margin:0 0 1.6rem;padding:0;display:flex;flex-direction:column;gap:.6rem}
-  .tier li{color:var(--body);font-size:.9375rem;padding-left:1.45rem;position:relative;line-height:1.5}
-  .tier li::before{content:"+";position:absolute;left:0;font-family:var(--font-mono);color:var(--neon);font-weight:700}
-  .tier li.plus{color:var(--muted);font-family:var(--font-mono);font-size:.8125rem;letter-spacing:.04em;padding-left:0}
-  .tier li.plus::before{content:none}
-  .tier .btn{margin-top:auto;width:100%}
-  .tiers-note{font-family:var(--font-mono);font-size:var(--fs-small);color:var(--muted);margin-top:1.4rem;letter-spacing:.02em;max-width:62em}
-  .tiers-note b{color:var(--amber);font-weight:700}
+  /* ---------- Copy-cost calculator ---------- */
+  .calc{background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(1.5rem,1.1rem + 2vw,2.4rem);box-shadow:var(--lift)}
+  .calc-grid{display:grid;gap:1.8rem;grid-template-columns:1fr}
+  @media (min-width:900px){.calc-grid{grid-template-columns:1fr 1fr;gap:2.4rem}}
+  .calc-form{display:grid;gap:1.15rem;grid-template-columns:1fr}
+  @media (min-width:560px){.calc-form{grid-template-columns:1fr 1fr}}
+  .field label{display:block;font-family:var(--font-mono);font-size:.6875rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:.45rem;line-height:1.5}
+  .field .input-wrap{display:flex;align-items:center;background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:0 .9rem;transition:border-color .18s var(--ease)}
+  .field .input-wrap:focus-within{border-color:var(--neon-dim)}
+  .field .unit{font-family:var(--font-mono);color:var(--neon-dim);font-size:1rem;flex:none}
+  .field input{flex:1;min-width:0;background:transparent;border:none;color:var(--ink);font-family:var(--font-mono);font-size:1.125rem;padding:.8rem .5rem;min-height:52px}
+  .field input:focus{outline:none}
+  .field .hint{font-size:.8125rem;color:var(--muted);margin:.45rem 0 0;line-height:1.5}
+  .calc-out{display:flex;flex-direction:column}
+  .readout{padding:1.05rem 0;border-bottom:1px solid var(--line-soft)}
+  .readout:first-child{padding-top:0}
+  .readout .r-lbl{font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:block}
+  .readout .r-val{font-family:var(--font-mono);font-size:clamp(1.6rem,1.3rem + 1.5vw,2.1rem);font-weight:700;color:var(--ink);display:block;margin:.25rem 0;font-variant-numeric:tabular-nums}
+  .readout .r-val .per{font-size:.875rem;color:var(--muted);font-weight:400}
+  .readout.lead .r-val{font-size:clamp(2.3rem,1.8rem + 2.4vw,3rem);color:var(--amber)}
+  .readout.replay .r-val{color:var(--body)}
+  .readout.real .r-val{color:var(--neon)}
+  .readout.real.neg .r-val{color:var(--red)}
+  .readout.tax .r-val{color:var(--amber)}
+  .readout .r-sub{font-size:.875rem;color:var(--muted);margin:0}
+  .pertrade-row{display:grid;grid-template-columns:1fr 1fr;gap:0 1.4rem}
+  .pertrade-row .readout{border-bottom:none;padding-bottom:.2rem}
+  .pertrade-row .readout .r-val{font-size:clamp(1.25rem,1.1rem + 1vw,1.6rem)}
+  .calc-more{margin-top:1.2rem;border-top:1px solid var(--line-soft)}
+  .calc-more summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-family:var(--font-mono);font-size:.8125rem;letter-spacing:.12em;text-transform:uppercase;color:var(--neon-dim);list-style:none;padding:.4rem 0}
+  .calc-more summary::-webkit-details-marker{display:none}
+  .calc-more summary::after{content:"+";margin-left:.6rem;font-size:1.1rem}
+  .calc-more[open ] summary::after{content:"–"}
+  .calc-verdict{margin:1.9rem 0 0;font-size:1.0625rem;color:var(--body);max-width:46em}
+  .calc-verdict b{color:var(--ink)}
+  .calc-formula{margin-top:1.9rem;border-top:1px solid var(--line-soft);padding-top:1.6rem}
+  .calc-formula h3{margin-bottom:1rem}
+  .calc-formula pre{font-family:var(--font-mono);font-size:.8125rem;line-height:1.9;color:var(--body);background:var(--bg-2);border:1px solid var(--line-soft);border-radius:var(--r-md);padding:1.1rem 1.2rem;overflow-x:auto;margin:0 0 1rem;white-space:pre}
+  .calc-formula p{font-size:var(--fs-small);color:var(--muted);margin:0;max-width:62em}
 
-  /* ---------- Access ---------- */
+  /* ---------- Early access / signup ---------- */
   .access{background:linear-gradient(180deg,rgba(61,255,158,.05),rgba(11,110,79,.07));border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(1.6rem,1.2rem + 2.5vw,2.8rem);box-shadow:var(--lift)}
   .access .gets{display:grid;gap:1rem;grid-template-columns:1fr;margin:1.6rem 0 2rem}
   @media (min-width:820px){.access .gets{grid-template-columns:repeat(3,1fr)}}
   .get h3{font-size:1rem;margin-bottom:.4rem}
   .get p{margin:0;color:var(--muted);font-size:.925rem}
   .get .n{font-family:var(--font-mono);color:var(--neon);font-size:.8125rem;display:block;margin-bottom:.5rem}
+  .ea-form{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:.4rem}
+  .ea-form input[type="email"]{flex:1 1 280px;min-width:0;min-height:52px;background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r-pill);padding:.8rem 1.25rem;color:var(--ink);font-family:var(--font-body);font-size:1rem;transition:border-color .18s var(--ease)}
+  .ea-form input[type="email"]:focus{border-color:var(--neon-dim);outline:none}
+  .ea-form input[type="email"]:disabled{opacity:.55}
+  .ea-form .btn{flex:none}
+  .privacy-note{font-size:var(--fs-small);color:var(--muted);margin:1rem 0 0;max-width:56em}
+  .privacy-note b{color:var(--body)}
+  .ea-error{margin-top:1.1rem;border:1px solid rgba(255,107,107,.5);background:rgba(255,107,107,.08);color:#ffc9c9;border-radius:var(--r-md);padding:.95rem 1.15rem;font-size:.95rem;line-height:1.6}
+  .ea-error a{color:#ffb3b3;font-weight:600}
+  .ea-confirm{border:1px solid var(--neon-dim);background:rgba(61,255,158,.06);border-radius:var(--r-md);padding:1.3rem 1.4rem;margin-top:.4rem}
+  .ea-confirm h3{color:var(--neon);margin-bottom:.5rem}
+  .ea-confirm h3:focus{outline:none}
+  .ea-confirm p{margin:0;color:var(--body);font-size:.975rem;max-width:52em}
+  .ea-interest{margin-top:1.6rem;border-top:1px solid var(--line-soft);padding-top:1.4rem}
+  .ea-interest .q{font-family:var(--font-display);font-weight:600;color:var(--ink);font-size:1.0625rem;margin:0 0 .3rem}
+  .ea-interest .sub2{color:var(--muted);font-size:.9rem;margin:0 0 1rem}
+  .interest-btns{display:flex;flex-wrap:wrap;gap:.6rem}
+  .interest-btns .btn{min-height:48px;padding:.6rem 1.2rem;font-size:.9375rem}
+  .interest-thanks{color:var(--neon);font-size:.95rem;margin:1rem 0 0}
 
   /* ---------- FAQ ---------- */
   .faq{max-width:52em}
@@ -309,8 +349,7 @@
   .faq details p strong{color:var(--ink)}
 
   /* ---------- Footer ---------- */
-  footer.site{border-top:1px solid var(--line-soft);padding:3rem 0 7.5rem;background:var(--bg-2)}
-  @media (min-width:960px){footer.site{padding-bottom:3rem}}
+  footer.site{border-top:1px solid var(--line-soft);padding:3rem 0 7rem;background:var(--bg-2)}
   .foot-grid{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-between;align-items:flex-start}
   .foot-brand .word{font-family:var(--font-display);font-weight:700;font-size:1.375rem;letter-spacing:.16em;color:var(--ink)}
   .foot-brand .word b{color:var(--neon);font-weight:700;text-shadow:0 0 16px rgba(61,255,158,.45)}
@@ -318,20 +357,18 @@
   .foot-product b{color:var(--ink);font-weight:700;letter-spacing:.1em}
   .foot-product b i{font-style:normal;color:var(--neon)}
   .foot-meta{font-family:var(--font-mono);font-size:var(--fs-small);color:var(--muted);margin-top:.4rem}
-  .foot-meta a{color:var(--neon-dim);text-decoration:none}
-  .foot-meta a:hover{color:var(--neon)}
   .foot-risk{color:var(--muted);font-size:var(--fs-small);max-width:62em;margin-top:2rem}
   .foot-links{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;padding:0;margin:1.4rem 0 0;font-size:var(--fs-small)}
   .foot-links a{color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
   .foot-links a:hover{color:var(--neon)}
 
-  /* ---------- Sticky mobile CTA ---------- */
-  .sticky-cta{display:none}
-  @media (max-width:959px){
-    .sticky-cta{display:flex;gap:.6rem;position:fixed;left:0;right:0;bottom:0;z-index:90;padding:.65rem var(--wrap-x) calc(.65rem + env(safe-area-inset-bottom));background:rgba(6,11,10,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
-    .sticky-cta a{flex:1}
-    .sticky-cta .btn{min-height:50px;width:100%;padding:.6rem .8rem;font-size:.9375rem}
-  }
+  /* ---------- Sticky CTA (appears only after the hero CTA scrolls away) ---------- */
+  .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:90;background:rgba(6,11,10,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:.6rem 0 calc(.6rem + env(safe-area-inset-bottom));visibility:hidden;transform:translateY(110%);transition:transform .32s var(--ease),visibility 0s linear .32s}
+  .sticky-cta.show{visibility:visible;transform:none;transition:transform .32s var(--ease)}
+  .sticky-in{display:flex;align-items:center;gap:1rem;justify-content:space-between}
+  .sticky-txt{font-family:var(--font-mono);font-size:var(--fs-small);color:var(--muted);letter-spacing:.02em}
+  @media (max-width:640px){.sticky-txt{display:none}.sticky-in{justify-content:stretch}.sticky-cta .btn{flex:1}}
+  .sticky-cta .btn{min-height:50px;padding:.6rem 1.4rem;font-size:.9375rem;flex:none}
 </style>
 </head>
 <body>
@@ -348,15 +385,14 @@
     </button>
     <nav class="main" id="mainNav" aria-label="Main">
       <ul>
-        <li><a href="#thesis">Thesis</a></li>
-        <li><a href="#how">How it works</a></li>
-        <li><a href="#calculator">Calculator</a></li>
-        <li><a href="#engine">The engine</a></li>
-        <li><a href="#plans">Membership</a></li>
+        <li><a href="#report">Sample report</a></li>
+        <li><a href="#method">Method</a></li>
         <li><a href="#status">Registry</a></li>
+        <li><a href="#calculator">Calculator</a></li>
+        <li><a href="#faq">FAQ</a></li>
       </ul>
     </nav>
-    <a class="header-cta" href="mailto:hello@innait.ai?subject=DOPPEL%20early%20access">Request early access</a>
+    <a class="header-cta" href="#early-access" data-cta="header">Join early access</a>
   </div>
 </header>
 
@@ -364,36 +400,60 @@
 
   <!-- ================= HERO ================= -->
   <div class="hero">
-    <div class="wrap">
-      <span class="hero-eyebrow"><span class="dot" aria-hidden="true"></span>Innait · Flagship product <b>001</b></span>
-      <div class="product-lockup" role="img" aria-label="DOPPEL">DOPPE<b>L</b></div>
-      <p class="lockup-spec">Polymarket intelligence <span class="arr">→</span> US-venue execution</p>
-      <h1>Know who is right on Polymarket. <span class="neon">And why.</span></h1>
-      <p class="sub">DOPPEL is Innait's flagship product. It learns which operators on Polymarket international are genuinely skilled — and reconstructs the rule behind their trades. Then it trades <strong>Polymarket US and Kalshi</strong> with that knowledge, <strong>in the same seconds</strong> the operators act.</p>
-      <p class="sub" style="margin-top:1rem">Copying a wallet means trading after their fill — structurally late, every time. <strong>DOPPEL doesn't copy fills. It inverts the strategy</strong> — so you fire on the same trigger they do, not on their leftovers.</p>
-      <div class="hero-ctas">
-        <a class="btn btn-primary" href="mailto:hello@innait.ai?subject=DOPPEL%20early%20access">Request early access</a>
-        <a class="btn btn-ghost" href="#how">See how it works</a>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="status-chip"><span class="dot" aria-hidden="true"></span>Pre-launch · Paper research · 0 live strategies</span>
+        <div class="brand-sig" role="img" aria-label="DOPPEL">DOPPE<b>L</b><span class="sig-sub">A product of Innait</span></div>
+        <h1>Find the signal behind <span class="neon">the trade.</span></h1>
+        <p class="sub">DOPPEL analyzes public Polymarket trades to find patterns worth testing. See the evidence behind a candidate strategy and the checks it must pass before it can trade.</p>
+        <div class="hero-ctas" id="heroCtas">
+          <a class="btn btn-primary" href="#early-access" data-cta="hero">Join early access</a>
+          <a class="btn btn-ghost" href="#report" data-sample="hero">View a sample report</a>
+        </div>
+        <p class="cta-note">Email only. No payment, no wallet connection — we will never ask for your keys.</p>
       </div>
-      <p class="cta-note">One email, subject already set. No wallet connection, no payment — we will never ask for your keys.</p>
-      <ul class="chips" aria-label="Key facts">
-        <li><b>~2s</b> identity tape after every intl fill</li>
-        <li><b>3</b> settlement indexes replicated</li>
-        <li><b>2</b> US venues — execution only</li>
-        <li class="warn"><b>0</b> strategies live — gates first</li>
-      </ul>
+
+      <div class="report-card" aria-label="Illustrative sample reconstruction report">
+        <div class="report-banner">⚠ Illustrative sample — fictional operator. The format of a DOPPEL report, not live output.</div>
+        <div class="report-body">
+          <div class="report-head">
+            <div class="report-title">BTC · 5-MINUTE RECONSTRUCTION REPORT</div>
+            <div class="report-sub">Operator cluster K-7 · 3 linked wallets · Polymarket international, public tape</div>
+          </div>
+          <div class="chart">
+            <svg viewBox="0 0 320 150" role="img" aria-label="Illustrative price timeline for one BTC 5-minute window: price drifts sideways, then rises sharply inside the final 90 seconds after a trigger print; the operator enters about 2 seconds later.">
+              <line x1="14" y1="38" x2="312" y2="38" stroke="#122720" stroke-width="1"/>
+              <line x1="14" y1="76" x2="312" y2="76" stroke="#122720" stroke-width="1"/>
+              <line x1="14" y1="114" x2="312" y2="114" stroke="#122720" stroke-width="1"/>
+              <line x1="233" y1="14" x2="233" y2="128" stroke="#ffc24d" stroke-width="1" stroke-dasharray="3 4" opacity=".65"/>
+              <text x="236" y="24" fill="#ffc24d" font-family="JetBrains Mono, monospace" font-size="7.5">FINAL 90S</text>
+              <path d="M14,80 L44,75 L74,82 L104,73 L134,78 L164,71 L194,66 L218,61 L233,55 L247,45 L267,37 L290,30 L312,25" fill="none" stroke="#3dff9e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+              <circle cx="233" cy="55" r="3.5" fill="#05080a" stroke="#ffc24d" stroke-width="2"/>
+              <text x="196" y="46" fill="#ffc24d" font-family="JetBrains Mono, monospace" font-size="7.5">TRIGGER</text>
+              <circle cx="247" cy="45" r="3.5" fill="#3dff9e"/>
+              <text x="252" y="38" fill="#3dff9e" font-family="JetBrains Mono, monospace" font-size="7.5">ENTRY +1.9S</text>
+              <text x="14" y="146" fill="#8fa89b" font-family="JetBrains Mono, monospace" font-size="7.5">0S</text>
+              <text x="288" y="146" fill="#8fa89b" font-family="JetBrains Mono, monospace" font-size="7.5">300S</text>
+              <text x="14" y="24" fill="#8fa89b" font-family="JetBrains Mono, monospace" font-size="7.5">YES PRICE</text>
+            </svg>
+            <p class="chart-cap">One window · YES price · illustrative</p>
+          </div>
+          <div class="annots">
+            <div class="annot"><span class="a-num" aria-hidden="true">1</span><div><h4>What we observed</h4><p>A wallet cluster buying BTC 5-minute YES in the final 90 seconds — only after a sharp index drift and a one-sided book.</p></div></div>
+            <div class="annot"><span class="a-num" aria-hidden="true">2</span><div><h4>What the rule would predict</h4><p>A buy within ~2 seconds of the next qualifying trigger — and silence on every window that doesn't qualify.</p></div></div>
+            <div class="annot"><span class="a-num" aria-hidden="true">3</span><div><h4>What would invalidate it</h4><p>Two qualifying windows traded against the rule, or entries with no trigger present. Either kills the explanation.</p></div></div>
+          </div>
+          <p class="evidence"><b>Evidence status:</b> pattern observed in-sample · not yet tested on unseen data · not a strategy you can trade</p>
+          <a class="report-more" href="#report" data-sample="hero-card">Read the full sample report ↓</a>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- ================= TAPE (illustrative) ================= -->
+  <!-- ================= TAPE (illustrative, static) ================= -->
   <div class="tape" aria-label="Illustrative sample of the identity tape format">
     <span class="tape-label">Sample tape</span>
-    <div class="tape-track" aria-hidden="true">
-      <span class="tape-item"><b>0x7f3a…c41d</b> BTC-5M · YES 0.62 · 850 sh <span class="up">+1.9s</span> <span class="tag">INFORMED</span></span>
-      <span class="tape-item"><b>0x19be…77a0</b> ETH-15M · NO 0.44 · 2,300 sh <span class="up">+2.1s</span> <span class="tag">NEUTRAL</span></span>
-      <span class="tape-item"><b>0xd402…9e18</b> NBA · LAL 0.57 · 640 sh <span class="up">+1.7s</span> <span class="tag">INFORMED</span></span>
-      <span class="tape-item"><b>0x63c9…02bf</b> SOL-5M · YES 0.51 · 410 sh <span class="up">+2.0s</span> <span class="tag">RETAIL</span></span>
-      <span class="tape-item"><b>0xaa17…f3d6</b> BTC-15M · NO 0.38 · 1,975 sh <span class="up">+1.8s</span> <span class="tag">INFORMED</span></span>
+    <div class="tape-track">
       <span class="tape-item"><b>0x7f3a…c41d</b> BTC-5M · YES 0.62 · 850 sh <span class="up">+1.9s</span> <span class="tag">INFORMED</span></span>
       <span class="tape-item"><b>0x19be…77a0</b> ETH-15M · NO 0.44 · 2,300 sh <span class="up">+2.1s</span> <span class="tag">NEUTRAL</span></span>
       <span class="tape-item"><b>0xd402…9e18</b> NBA · LAL 0.57 · 640 sh <span class="up">+1.7s</span> <span class="tag">INFORMED</span></span>
@@ -402,32 +462,216 @@
     </div>
   </div>
 
-  <!-- ================= PROBLEM ================= -->
-  <section id="problem">
+  <!-- ================= SAMPLE REPORT ================= -->
+  <section id="report">
     <div class="wrap">
       <div class="sec-head" data-reveal>
-        <p class="kicker"><span class="idx">01 ·</span> The problem</p>
-        <h2>Copying is structurally late — and ranked by fame, not skill</h2>
-        <p>Every wallet tracker and copy bot sells the same promise: see what the sharp money does, then do it too. But a copy is late by construction — and the wallets you're told to copy are ranked by popularity, not performance. Three reasons, all mechanical:</p>
+        <p class="kicker"><span class="idx">01 ·</span> Sample report</p>
+        <h2>The product is the report</h2>
+        <p>This is the full example — no email gate, nothing held back. A reconstruction is shown the way DOPPEL writes it: what was observed, what the inferred rule predicts, and what would kill the explanation, kept in three separate parts so you can see exactly what the system knows, what it assumes, and what it still has to prove.</p>
       </div>
-      <div class="grid-3">
-        <article class="card" data-reveal>
-          <span class="glyph">Failure 01 — Latency</span>
-          <h3>You're late by design</h3>
-          <p>A copy alert fires after the operator's fill has printed, settled into the book, and moved the price. You enter at the price their trade created — and after realistic slippage of 1.5–3¢, against a replay break-even of ~1.3¢, the lag has eaten the edge the backtest promised.</p>
+
+      <div class="report-card" data-reveal>
+        <div class="report-banner">⚠ Illustrative sample — fictional operator. This is the format of a DOPPEL reconstruction report, not live output.</div>
+        <div class="report-body">
+          <div class="report-head">
+            <div class="report-title">BTC · 5-MINUTE RECONSTRUCTION REPORT</div>
+            <div class="report-sub">Operator cluster K-7 · 0x7f3a…c41d + 2 linked wallets · Mechanism fingerprint: momentum-ignition, short crypto windows · Scored point-in-time, sample window</div>
+          </div>
+          <div class="chart">
+            <svg viewBox="0 0 320 150" role="img" aria-label="Illustrative price timeline for one BTC 5-minute window: price drifts sideways, then rises sharply inside the final 90 seconds after a trigger print; the operator enters about 2 seconds later.">
+              <line x1="14" y1="38" x2="312" y2="38" stroke="#122720" stroke-width="1"/>
+              <line x1="14" y1="76" x2="312" y2="76" stroke="#122720" stroke-width="1"/>
+              <line x1="14" y1="114" x2="312" y2="114" stroke="#122720" stroke-width="1"/>
+              <line x1="233" y1="14" x2="233" y2="128" stroke="#ffc24d" stroke-width="1" stroke-dasharray="3 4" opacity=".65"/>
+              <text x="236" y="24" fill="#ffc24d" font-family="JetBrains Mono, monospace" font-size="7.5">FINAL 90S</text>
+              <path d="M14,80 L44,75 L74,82 L104,73 L134,78 L164,71 L194,66 L218,61 L233,55 L247,45 L267,37 L290,30 L312,25" fill="none" stroke="#3dff9e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+              <circle cx="233" cy="55" r="3.5" fill="#05080a" stroke="#ffc24d" stroke-width="2"/>
+              <text x="196" y="46" fill="#ffc24d" font-family="JetBrains Mono, monospace" font-size="7.5">TRIGGER</text>
+              <circle cx="247" cy="45" r="3.5" fill="#3dff9e"/>
+              <text x="252" y="38" fill="#3dff9e" font-family="JetBrains Mono, monospace" font-size="7.5">ENTRY +1.9S</text>
+              <text x="14" y="146" fill="#8fa89b" font-family="JetBrains Mono, monospace" font-size="7.5">0S</text>
+              <text x="288" y="146" fill="#8fa89b" font-family="JetBrains Mono, monospace" font-size="7.5">300S</text>
+              <text x="14" y="24" fill="#8fa89b" font-family="JetBrains Mono, monospace" font-size="7.5">YES PRICE</text>
+            </svg>
+            <p class="chart-cap">One window · YES price · illustrative</p>
+          </div>
+
+          <div class="part">
+            <div class="part-head"><span class="p-num" aria-hidden="true">1</span><h3>What we observed</h3></div>
+            <dl class="obs-rows">
+              <div class="obs-row"><dt>Market</dt><dd>BTC · 5-minute windows on Polymarket international, settled against the index. Every fill is public, with wallet identity, about two seconds after it prints.</dd></div>
+              <div class="obs-row"><dt>Trigger state</dt><dd>The cluster entered only when two things were true at once: the 60-second index drift had moved at least +0.18% in one direction, <em>and</em> the international book was imbalanced at least 2.3:1 toward that side.</dd></div>
+              <div class="obs-row"><dt>Entry timing</dt><dd>Median entry 1.9 seconds after the trigger print, always inside the final 90 seconds of the window. No entries earlier in the window, in the sample observed.</dd></div>
+              <div class="obs-row"><dt>Sizing</dt><dd>400–1,200 shares per entry, scaled to visible book depth — larger when the book could absorb it, absent when it couldn't.</dd></div>
+              <div class="obs-row"><dt>Behaviour</dt><dd>Positions held to settlement. Never averages down. On windows where either trigger condition failed, the cluster did not trade at all.</dd></div>
+            </dl>
+          </div>
+
+          <div class="part">
+            <div class="part-head"><span class="p-num" aria-hidden="true">2</span><h3>What the rule would predict</h3></div>
+            <div class="rule-box">When, inside the final 90 seconds of a BTC 5-minute window, the settlement index has drifted at least 0.18% within 60 seconds <em>and</em> the international book is imbalanced at least 2.3:1 in the same direction — buy the drift side, sized 400–1,200 shares by book depth, and hold to settlement.</div>
+            <p class="note">Read forward, the rule makes a sharp prediction: on the next qualifying window, this operator buys within about two seconds of the trigger. On every non-qualifying window, it does nothing. Both halves are testable — a rule that only explains the past is not a rule.</p>
+          </div>
+
+          <div class="part">
+            <div class="part-head"><span class="p-num" aria-hidden="true">3</span><h3>What would invalidate it</h3></div>
+            <ul class="kill-list">
+              <li><b>The operator breaks it.</b> Two consecutive qualifying windows traded against the rule — or sat out entirely — and the rule is not what they run.</li>
+              <li><b>Entries appear without the trigger.</b> If the cluster trades windows where neither condition held, the real trigger is something else, and this explanation is wrong.</li>
+              <li><b>It fails on unseen data.</b> The rule is preregistered and paper-traded on windows it was not built from. If it fails its gate there, the pattern was in-sample fit — and the reconstruction is rejected, not re-tuned until it fits.</li>
+            </ul>
+            <p class="note">A reconstruction that cannot say what would kill it is a story. This one can — so it can be tested, and the test result gets published either way.</p>
+          </div>
+
+          <p class="evidence"><b>Evidence status:</b> pattern observed in-sample · not yet tested on unseen data · not a strategy you can trade</p>
+          <p class="report-foot"><b>How to read this:</b> Part 1 is data — the public record. Part 2 is inference — our best explanation of that record. Part 3 is the discipline that keeps Part 2 honest. Performance fields appear in real reports only for strategies that pass their preregistered gates. <b>None has yet</b> — see the registry below.</p>
+        </div>
+      </div>
+      <p class="cta-note" data-reveal>New sample reports go to the early-access list first. <a href="#early-access" data-cta="report">Join early access ↓</a></p>
+    </div>
+  </section>
+
+  <!-- ================= METHOD ================= -->
+  <section id="method" class="flush">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="kicker"><span class="idx">02 ·</span> The method</p>
+        <h2>How DOPPEL tests a rule</h2>
+        <p>Three steps, in order, with no shortcuts. A pattern earns attention; only unseen data earns belief; and the verdict — pass, fail, or abstain — is published either way.</p>
+      </div>
+      <div class="steps3">
+        <article class="step" data-reveal>
+          <span class="num">01</span>
+          <h3>Observe a pattern</h3>
+          <p>Every public Polymarket international fill streams in with wallet identity. DOPPEL scores operators point-in-time — skill measured only on what was knowable when they traded, never with hindsight — and reconstructs the rule behind the operators whose skill survives that scoring.</p>
+          <span class="tagline">Public tape · Point-in-time skill</span>
         </article>
-        <article class="card" data-reveal>
-          <span class="glyph">Failure 02 — Ranking</span>
-          <h3>Ranked by fame, not skill</h3>
-          <p>Leaderboards rank wallets by visibility and raw profit — popularity, not performance. Followers copy who is famous, not who is skilled: the genuinely skilled are under 3.5% of accounts, and rarely the loudest. And fame doesn't persist — the results that made a wallet popular were earned before the crowd arrived.</p>
+        <article class="step" data-reveal>
+          <span class="num">02</span>
+          <h3>Test it on unseen data</h3>
+          <p>The reconstructed rule is preregistered — hypothesis, metric, and kill rule written down and timestamped before the trial — then paper-traded in a simulator with real queue and fee models, on data the rule was never built from. In-sample fit earns nothing.</p>
+          <span class="tagline">Preregistered · Paper trial</span>
         </article>
-        <article class="card" data-reveal>
-          <span class="glyph">Failure 03 — Liquidity</span>
-          <h3>You become the exit</h3>
-          <p>When a skilled operator unwinds, someone has to take the other side. A copy queue is the most predictable flow in the market — delayed, one-directional, arriving on schedule. That is exactly the flow an operator can sell into: the follower's orders become part of the exit.</p>
+        <article class="step" data-reveal>
+          <span class="num">03</span>
+          <h3>Publish the decision</h3>
+          <p>Pass, fail, or abstain: the verdict goes on the public registry with the trial record attached, at equal weight. Promotion follows only a pass — and live trading is armed by the owner personally, or it doesn't happen at all.</p>
+          <span class="tagline">Registry · Every verdict</span>
         </article>
       </div>
-      <p class="lede" style="margin-top:2rem" data-reveal>The fix isn't faster copying. It's not copying at all. <span style="color:var(--neon)">Reconstruct the rule, and you fire when they fire.</span></p>
+
+      <div class="why-copy" data-reveal>
+        <h3>Why not just copy the trades?</h3>
+        <p class="intro">Because a copy is late by construction — and the wallets you're told to copy are ranked by popularity, not performance. Copying is structurally late, popularity-ranked, and charged a slippage the replays never show. Three reasons, all mechanical:</p>
+        <div class="grid-3">
+          <article class="card">
+            <span class="glyph">Failure 01 — Latency</span>
+            <h3>You're late by design</h3>
+            <p>A copy alert fires after the operator's fill has printed and moved the price. You enter at the price their trade created — and after realistic slippage of 1.5–3¢, against a replay break-even of ~1.3¢, the lag has eaten the edge the backtest promised.</p>
+          </article>
+          <article class="card">
+            <span class="glyph">Failure 02 — Ranking</span>
+            <h3>Ranked by fame, not skill</h3>
+            <p>Leaderboards rank wallets by visibility and raw profit — popularity, not performance. The genuinely skilled are under 3.5% of accounts, and rarely the loudest. And fame doesn't persist — the results that made a wallet popular were earned before the crowd arrived.</p>
+          </article>
+          <article class="card">
+            <span class="glyph">Failure 03 — Liquidity</span>
+            <h3>You become the exit</h3>
+            <p>When a skilled operator unwinds, someone takes the other side. A copy queue is the most predictable flow in the market — delayed, one-directional, arriving on schedule. That is exactly the flow an operator can sell into: the follower's orders become part of the exit.</p>
+          </article>
+        </div>
+      </div>
+
+      <details class="tech" data-reveal>
+        <summary>Read the technical methodology</summary>
+        <div class="tech-body">
+          <div class="tech-grid">
+            <div class="tech-stage">
+              <span class="num">01</span>
+              <h4>Sense</h4>
+              <p>Every intl fill streams in with wallet identity, role, and fee — labeled roughly two seconds after it prints, reconciled against the chain.</p>
+              <span class="tagline">Identity tape · ~2s</span>
+            </div>
+            <div class="tech-stage">
+              <span class="num">02</span>
+              <h4>Score</h4>
+              <p>The Flow Atlas scores every operator point-in-time on frozen weekly snapshots. Luck and skill get separated without hindsight.</p>
+              <span class="tagline">Flow Atlas · PIT skill</span>
+            </div>
+            <div class="tech-stage">
+              <span class="num">03</span>
+              <h4>Invert</h4>
+              <p>For operators whose skill is real, we rebuild the information state they had at the moment they acted — and learn the rule that explains it.</p>
+              <span class="tagline">Policy inversion</span>
+            </div>
+            <div class="tech-stage">
+              <span class="num">04</span>
+              <h4>Prove</h4>
+              <p>Reconstructions are preregistered, then paper-traded with real queue and fee models. No gate pass, no promotion — the owner arms live trading personally, or it doesn't happen.</p>
+              <span class="tagline">Prereg + profit gate</span>
+            </div>
+            <div class="tech-stage">
+              <span class="num">05</span>
+              <h4>Defend</h4>
+              <p>Edges rot. A sentinel watches every promoted strategy's markouts for decay and demotes it automatically when the numbers say the edge is gone.</p>
+              <span class="tagline">Sentinel · auto-demote</span>
+            </div>
+          </div>
+          <p class="tech-note"><b>Sensor vs. execution:</b> Polymarket international is a read-only sensor — DOPPEL never trades there. Execution, if live trading is ever armed after a gate pass, is US venues only: Polymarket US and Kalshi, priced by one fair-value engine replicating the Chainlink TWAP, PM US, and BRTI settlement indexes plus each venue's fee schedule. Today, live trading is off.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ================= STATUS & REGISTRY ================= -->
+  <section id="status" class="flush">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="kicker"><span class="idx">03 ·</span> Status &amp; registry</p>
+        <h2>We publish the gate, not promises</h2>
+        <p>This category runs on win-rate screenshots. DOPPEL runs on a gate: a strategy trades live only after it passes a preregistered paper trial, and only when the owner arms it. Here is exactly where things stand — the same panel we'd show an investor.</p>
+      </div>
+      <div class="status-panel" data-reveal>
+        <p class="status-asof">Status as of November 28, 2026</p>
+        <ul class="status-list">
+          <li><span class="name">IDENTITY TAPE</span><span class="desc">Intl fills recorded and labeled ~2 seconds after print, reconciled to chain</span><span class="pill live">Recording</span></li>
+          <li><span class="name">FLOW ATLAS</span><span class="desc">Point-in-time operator skill scoring on weekly frozen snapshots</span><span class="pill run">Scoring</span></li>
+          <li><span class="name">PAPER TRIALS</span><span class="desc">Reconstructions preregistered and paper-traded in the simulator; completed trials publish to the registry below</span><span class="pill run">Running</span></li>
+          <li><span class="name">GATE PASSES</span><span class="desc">Strategies that have passed their profit gate</span><span class="pill zero">0 — so far</span></li>
+          <li><span class="name">LIVE TRADING</span><span class="desc">Stays off until a strategy passes and the owner arms it. No exceptions, no soft launches</span><span class="pill off">Off</span></li>
+        </ul>
+      </div>
+      <div class="registry" data-reveal>
+        <h3>The gate registry</h3>
+        <p class="registry-intro">The panel above is the summary. This is the record itself — the promotion register, kept public and permanent. Passes, failures, and abstentions appear here at equal weight, and they do not leave.</p>
+        <div class="registry-counters">
+          <div class="counter"><span class="c-num">0</span><span class="c-lbl">Published trials</span><span class="c-sub">Preregistered paper trials completed and published to this register</span></div>
+          <div class="counter"><span class="c-num">0</span><span class="c-lbl">Gate passes</span><span class="c-sub">Strategies promoted past a preregistered profit gate</span></div>
+          <div class="counter"><span class="c-num">0</span><span class="c-lbl">Strategies live</span><span class="c-sub">Trading on Polymarket US or Kalshi today</span></div>
+          <div class="counter"><span class="c-num off">OFF</span><span class="c-lbl">Live trading</span><span class="c-sub">Stays off until a strategy passes and the owner arms it</span></div>
+        </div>
+        <p class="rules-title">Standing rules of the register</p>
+        <ul class="rules">
+          <li><span class="r-name">Preregistered before it runs</span><p>Every strategy's hypothesis, metric, and kill rule are written down and timestamped before its paper trial begins. Nothing is backdated, and nothing is quietly re-specified mid-trial.</p></li>
+          <li><span class="r-name">Promotion only past the gate</span><p>A strategy joins this register's live ranks only by passing its preregistered profit gate in paper trading. There is no discretionary promotion and no soft launch.</p></li>
+          <li><span class="r-name">Failures and abstentions publish too</span><p>Failures and abstentions publish alongside passes — the register shows every verdict. A trial that fails its gate, and a reconstruction the system declines to promote, are recorded at the same weight as a pass.</p></li>
+          <li><span class="r-name">Demotion is automatic</span><p>The sentinel watches every promoted strategy's markouts for decay. When the numbers say the edge is gone, the strategy is demoted — no committee, no hope, no exceptions.</p></li>
+          <li><span class="r-name">Nothing leaves the record</span><p>Failed, demoted, and terminated strategies stay on the register, marked as such. A register that only shows passes is marketing; this one is a record.</p></li>
+        </ul>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th scope="col">Strategy</th><th scope="col">Preregistered</th><th scope="col">Paper trial</th><th scope="col">Verdict</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="empty" colspan="4"><b>No entries yet.</b> The register is empty because no trial has completed and been published yet — not one pass, but also not one published failure. That emptiness is the product working as designed: the gate is the pitch, and the gate is currently shut. When the first trial completes, its full record appears here — the preregistration, the trial, and the verdict, whatever it is.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="hypo">Standing label: every result that ever appears on this register is a paper-trading result — hypothetical performance from a simulator, not live trading and not a promise of future results.</p>
+      </div>
+      <p class="cta-note" data-reveal>When the first verdict publishes, this panel changes — and the early-access list hears it first, with the trial record attached.</p>
     </div>
   </section>
 
@@ -435,9 +679,9 @@
   <section id="calculator" class="flush">
     <div class="wrap">
       <div class="sec-head" data-reveal>
-        <p class="kicker"><span class="idx">02 ·</span> The copy tax</p>
+        <p class="kicker"><span class="idx">04 ·</span> The copy tax</p>
         <h2>Don't take our word for it. Price the copy yourself.</h2>
-        <p>The section above is our argument. This is your arithmetic. Set the numbers the way you would actually copy a leaderboard wallet — your stake, your pace, the edge a naive replay credits the operator — then charge the copy the one cost every replay leaves out: the lag.</p>
+        <p>The method above is our argument. This is your arithmetic. Set the numbers the way you would actually copy a leaderboard wallet — your stake, your pace, the edge a naive replay credits the operator — then charge the copy the one cost every replay leaves out: the lag.</p>
       </div>
       <div class="calc" data-reveal>
         <div class="calc-grid">
@@ -455,7 +699,7 @@
             <div class="field">
               <label for="ccSlip">Slippage per trade — ¢ per share</label>
               <div class="input-wrap"><input id="ccSlip" type="number" inputmode="decimal" min="0" max="10" step="0.25" value="2.25"><span class="unit">¢</span></div>
-              <p class="hint">What the lag costs you per share, entering after the operator's fill has moved the price. The realistic range measured for copied fills is 1.5–3¢.</p>
+              <p class="hint">What the lag costs you per share, entering after the operator's fill has moved the price. The realistic range measured for copied fills is 1.5–3¢. Set it to zero and the modeled copy cost disappears — that's the assumption every replay makes for you.</p>
             </div>
             <div class="field">
               <label for="ccEdge">Operator's edge, per the replay — ¢ per share</label>
@@ -464,274 +708,96 @@
             </div>
           </div>
           <div class="calc-out" aria-live="polite">
-            <div class="readout replay">
-              <span class="r-lbl">The replay promises</span>
-              <span class="r-val"><output id="ccReplay">+$104.00</output> <span class="per">/ month</span></span>
-              <p class="r-sub">The operator's trades at the operator's prices — the number the backtest shows you.</p>
+            <div class="readout lead">
+              <span class="r-lbl">The lag tax — per copied trade</span>
+              <span class="r-val"><output id="ccTaxTrade">$4.50</output> <span class="per">/ trade</span></span>
+              <p class="r-sub">What the lag costs on every single trade you copy — charged before the trade wins or loses.</p>
             </div>
-            <div class="readout real neg" id="ccRealWrap">
-              <span class="r-lbl">After the lag</span>
-              <span class="r-val"><output id="ccReal">−$76.00</output> <span class="per">/ month</span></span>
-              <p class="r-sub">The same trades, entered when a copier can actually enter — after slippage.</p>
+            <div class="pertrade-row">
+              <div class="readout replay">
+                <span class="r-lbl">Replay credits you</span>
+                <span class="r-val"><output id="ccReplayTrade">+$2.60</output> <span class="per">/ trade</span></span>
+              </div>
+              <div class="readout real neg" id="ccRealTradeWrap">
+                <span class="r-lbl">After the lag</span>
+                <span class="r-val"><output id="ccRealTrade">−$1.90</output> <span class="per">/ trade</span></span>
+              </div>
             </div>
-            <div class="readout tax">
-              <span class="r-lbl">The lag tax</span>
-              <span class="r-val"><output id="ccTax">$180.00</output> <span class="per">/ month</span></span>
-              <p class="r-sub">The difference. Not lost on a bad call — paid to the structure, every month, by construction.</p>
-            </div>
+            <details class="calc-more">
+              <summary>See the monthly picture</summary>
+              <div class="readout replay">
+                <span class="r-lbl">The replay promises</span>
+                <span class="r-val"><output id="ccReplay">+$104.00</output> <span class="per">/ month</span></span>
+                <p class="r-sub">The operator's trades at the operator's prices — the number the backtest shows you.</p>
+              </div>
+              <div class="readout real neg" id="ccRealWrap">
+                <span class="r-lbl">After the lag</span>
+                <span class="r-val"><output id="ccReal">−$76.00</output> <span class="per">/ month</span></span>
+                <p class="r-sub">The same trades, entered when a copier can actually enter — after slippage.</p>
+              </div>
+              <div class="readout tax">
+                <span class="r-lbl">The lag tax</span>
+                <span class="r-val"><output id="ccTax">$180.00</output> <span class="per">/ month</span></span>
+                <p class="r-sub">The difference. Not lost on a bad call — paid to the structure, every month, by construction.</p>
+              </div>
+            </details>
           </div>
         </div>
-        <p class="calc-verdict">The lag tax is not a trading loss. It is <b>rent — paid to the structure, every month</b>, on top of an edge that was measured before the crowd arrived. Change any input above; the mechanism doesn't move.</p>
+        <p class="calc-verdict">The lag tax is not a trading loss. It is <b>rent — paid to the structure on every trade</b>, on top of an edge that was measured before the crowd arrived. Change any input above; the mechanism doesn't move.</p>
         <div class="calc-formula">
           <h3>The arithmetic, in the open</h3>
-          <pre>shares per trade       =  stake ÷ $0.50
-replay result / month  =  shares × edge × trades ÷ 100
-realistic result / mo  =  shares × (edge − slippage) × trades ÷ 100
-lag tax / month        =  shares × slippage × trades ÷ 100</pre>
+          <pre>shares per trade        =  stake ÷ $0.50
+lag tax per trade       =  shares × slippage ÷ 100
+your result per trade   =  shares × (edge − slippage) ÷ 100
+replay result / month   =  shares × edge × trades ÷ 100
+realistic result / mo   =  shares × (edge − slippage) × trades ÷ 100
+lag tax / month         =  shares × slippage × trades ÷ 100</pre>
           <p>Assumptions, stated so you can argue with them: contracts are bought at an average entry price of 50¢, so each $1 of stake controls 2 shares; edge and slippage are per share; and the operator's edge is granted exactly as the naive replay reports it — the model charges the copy nothing but its lag. The slippage band (1.5–3¢) and the replay break-even (~1.3¢) come from our own market research into copy-trading replays. This is an illustrative model of a mechanism, with its assumptions printed next to it — not a prediction about any specific wallet, and not a claim about DOPPEL's performance.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= HOW IT WORKS ================= -->
-  <section id="how" class="flush">
-    <div class="wrap">
-      <div class="sec-head" data-reveal>
-        <p class="kicker"><span class="idx">03 ·</span> How DOPPEL works</p>
-        <h2>Five stages between a stranger's fill and a strategy you can trust</h2>
-        <p>Polymarket international is the deepest prediction market in the world — and the only one where every fill is public, with identity, about two seconds after it prints. DOPPEL turns that transparency into an engine.</p>
-      </div>
-      <div class="steps">
-        <article class="step" data-reveal>
-          <span class="num">01</span>
-          <h3>Sense</h3>
-          <p>Every intl fill streams in with wallet identity, role, and fee — labeled roughly two seconds after it prints, reconciled against the chain.</p>
-          <span class="tagline">Identity tape · ~2s</span>
-        </article>
-        <article class="step" data-reveal>
-          <span class="num">02</span>
-          <h3>Score</h3>
-          <p>The Flow Atlas scores every operator point-in-time — skill measured only on what was knowable when they traded, never with hindsight. Luck and skill get separated, weekly, on frozen data.</p>
-          <span class="tagline">Flow Atlas · PIT skill</span>
-        </article>
-        <article class="step" data-reveal>
-          <span class="num">03</span>
-          <h3>Invert</h3>
-          <p>For operators whose skill is real, we rebuild the information state they had at the moment they acted — and learn the rule that explains it. The engine fires on the same trigger, in the same seconds.</p>
-          <span class="tagline">Policy inversion</span>
-        </article>
-        <article class="step" data-reveal>
-          <span class="num">04</span>
-          <h3>Prove</h3>
-          <p>Every reconstructed strategy is preregistered — hypothesis, metric, and kill rule written down before the trial — then paper-traded in a simulator with real queue and fee models. No gate pass, no promotion. The owner arms live trading personally, or it doesn't happen.</p>
-          <span class="tagline">Prereg + profit gate</span>
-        </article>
-        <article class="step" data-reveal>
-          <span class="num">05</span>
-          <h3>Defend</h3>
-          <p>Edges rot. A sentinel watches every promoted strategy's markouts for decay and demotes it automatically the moment the numbers say the edge is gone — no committee, no hope.</p>
-          <span class="tagline">Sentinel · auto-demote</span>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= ENGINE / DOSSIER ================= -->
-  <section id="engine" class="flush">
-    <div class="wrap">
-      <div class="sec-head" data-reveal>
-        <p class="kicker"><span class="idx">04 ·</span> The engine</p>
-        <h2>What a reconstruction looks like</h2>
-        <p>This is the artifact DOPPEL produces for every operator it inverts: not a list of their trades, but the strategy itself — per category, with the confidence and the operating criteria attached. Judge the format for yourself.</p>
-      </div>
-
-      <div class="dossier" data-reveal>
-        <div class="dossier-banner">⚠ Illustrative sample — fictional operator. This is the format of a DOPPEL reconstruction, not live output.</div>
-        <div class="dossier-body">
-          <div class="dossier-head">
-            <div class="who">
-              <div class="addr">OPERATOR K-7 · 0x7f3a…c41d</div>
-              <div class="sub2">Mechanism fingerprint: momentum-ignition, short crypto windows · Cluster: 3 linked wallets · Scored point-in-time, sample window</div>
-            </div>
-            <div class="conf">
-              <div class="big">0.78</div>
-              <div class="lbl">Reconstruction confidence</div>
-            </div>
-          </div>
-          <div class="table-scroll">
-            <table>
-              <thead>
-                <tr><th scope="col">Category</th><th scope="col">Reconstructed rule</th><th scope="col">Criteria</th><th scope="col">Confidence</th></tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="cat">BTC · 5-min windows</td>
-                  <td>Fires YES when 60-second index drift exceeds +0.18% <em>and</em> intl book imbalance is ≥ 2.3:1, inside the final 90 seconds. Holds to settlement; never averages down.</td>
-                  <td>Median entry 1.9s after trigger print · size 400–1,200 sh · max 2 windows/day</td>
-                  <td><span class="cf">0.81</span></td>
-                </tr>
-                <tr>
-                  <td class="cat">ETH · 15-min windows</td>
-                  <td>Fades the first move: takes the opposite side when the opening 3 minutes move &gt; 0.9% without a matching move in the settlement index. Exits at mid-window if the gap closes.</td>
-                  <td>Reaction ~2.4s · size 300–900 sh · skips high-fee prints</td>
-                  <td><span class="cf">0.64</span></td>
-                </tr>
-                <tr>
-                  <td class="cat">NBA · in-play moneyline</td>
-                  <td>Enters only after a ≥ 6-point run inside 2 minutes of game time; treats the run as information, not noise. No pre-game positions.</td>
-                  <td>Event-to-entry ~4s · 1 position/game · thin sample</td>
-                  <td><span class="watch">0.57 · watch</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="dossier-foot"><b>How to read this:</b> confidence is how completely the operator's public information state explains their actions — unexplained operators don't get inverted, they get labeled toxic flow. Performance fields appear in the real product only for strategies that pass their preregistered gates. <b>None has yet</b> — see Status below.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= THESIS / VENUES ================= -->
-  <section id="thesis" class="flush">
-    <div class="wrap">
-      <div class="sec-head" data-reveal>
-        <p class="kicker"><span class="idx">05 ·</span> The thesis</p>
-        <h2>One market knows. The other can't watch. You can.</h2>
-        <p>The operators who are right on Polymarket international mostly can't trade Polymarket US or Kalshi. US traders can't trade international — but nothing stops them from reading it. That asymmetry is the whole business.</p>
-      </div>
-      <div class="grid-2">
-        <article class="venue sensor" data-reveal>
-          <span class="role">Sensor — read-only</span>
-          <h3>Polymarket International</h3>
-          <p>The deepest prediction market in the world, and radically transparent: every fill public, with identity, role, and fee, seconds after it prints. DOPPEL reads it the way a seismograph reads the earth. We never trade there — the data is the product's input, not its venue.</p>
-        </article>
-        <article class="venue exec" data-reveal>
-          <span class="role">Execution — US venues only</span>
-          <h3>Polymarket US + Kalshi</h3>
-          <p>The same short-dated crypto windows and the same sports, listed where the intl operators can't follow. One fair-value engine replicates all three settlement indexes — Chainlink TWAP, the PM US index, and Kalshi's BRTI — plus each venue's fee schedule, so a rule learned on intl data prices correctly on US books.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= STATUS ================= -->
-  <section id="status" class="flush">
-    <div class="wrap">
-      <div class="sec-head" data-reveal>
-        <p class="kicker"><span class="idx">06 ·</span> Status</p>
-        <h2>We publish the gate, not promises</h2>
-        <p>This category runs on win-rate screenshots and rented Lambos. DOPPEL runs on a gate: a strategy trades live only after it passes a preregistered paper trial, and only when the owner arms it. Here is exactly where things stand — the same panel we'd show an investor.</p>
-      </div>
-      <div class="status-panel" data-reveal>
-        <ul class="status-list">
-          <li><span class="name">IDENTITY TAPE</span><span class="desc">Intl fills recorded and labeled ~2 seconds after print, reconciled to chain</span><span class="pill live">Recording</span></li>
-          <li><span class="name">FLOW ATLAS</span><span class="desc">Point-in-time operator skill scoring on weekly frozen snapshots</span><span class="pill run">Scoring</span></li>
-          <li><span class="name">PAPER TRIALS</span><span class="desc">Reconstructed strategies preregistered and running in the simulator</span><span class="pill run">Running</span></li>
-          <li><span class="name">GATE PASSES</span><span class="desc">Strategies that have passed their profit gate</span><span class="pill zero">0 — so far</span></li>
-          <li><span class="name">LIVE TRADING</span><span class="desc">Stays off until a strategy passes and the owner arms it. No exceptions, no soft launches</span><span class="pill off">Off</span></li>
-        </ul>
-      </div>
-      <div class="registry" data-reveal>
-        <h3>The gate registry</h3>
-        <p class="registry-intro">The panel above is the summary. This is the record itself — the promotion register, kept public and permanent. When strategies pass, fail, or are demoted, they appear here at equal weight, and they do not leave.</p>
-        <div class="registry-counters">
-          <div class="counter"><span class="c-num">0</span><span class="c-lbl">Gate passes</span><span class="c-sub">Strategies promoted past a preregistered profit gate</span></div>
-          <div class="counter"><span class="c-num">0</span><span class="c-lbl">Strategies live</span><span class="c-sub">Trading on Polymarket US or Kalshi today</span></div>
-          <div class="counter"><span class="c-num off">OFF</span><span class="c-lbl">Live trading</span><span class="c-sub">Stays off until a strategy passes and the owner arms it</span></div>
-        </div>
-        <p class="rules-title">Standing rules of the register</p>
-        <ul class="rules">
-          <li><span class="r-name">Preregistered before it runs</span><p>Every strategy's hypothesis, metric, and kill rule are written down and timestamped before its paper trial begins. Nothing is backdated, and nothing is quietly re-specified mid-trial.</p></li>
-          <li><span class="r-name">Promotion only past the gate</span><p>A strategy joins this register only by passing its preregistered profit gate in paper trading. There is no discretionary promotion and no soft launch.</p></li>
-          <li><span class="r-name">Demotion is automatic</span><p>The sentinel watches every promoted strategy's markouts for decay. When the numbers say the edge is gone, the strategy is demoted — no committee, no hope, no exceptions.</p></li>
-          <li><span class="r-name">Nothing leaves the record</span><p>Failed, demoted, and terminated strategies stay on the register, marked as such. A register that only shows passes is marketing; this one is a record.</p></li>
-        </ul>
-        <div class="table-scroll">
-          <table>
-            <thead>
-              <tr><th scope="col">Strategy</th><th scope="col">Preregistered</th><th scope="col">Paper trial</th><th scope="col">Gate result</th></tr>
-            </thead>
-            <tbody>
-              <tr><td class="empty" colspan="4"><b>No entries.</b> The register is empty because nothing has passed — and that emptiness is the product working as designed. The gate is the pitch, and the gate is currently shut. When the first strategy passes, its full record appears here: the preregistration, the trial, the result.</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="hypo">Standing label: every result that ever appears on this register is a paper-trading result — hypothetical performance from a simulator, not live trading and not a promise of future results.</p>
-      </div>
-      <p class="cta-note" data-reveal>When the first strategy passes, this panel changes — and the waitlist hears it first, with the trial record attached.</p>
-    </div>
-  </section>
-
-  <!-- ================= MEMBERSHIP / TIERS ================= -->
-  <section id="plans" class="flush">
-    <div class="wrap">
-      <div class="sec-head" data-reveal>
-        <p class="kicker"><span class="idx">07 ·</span> Membership</p>
-        <h2>Three ways in, when the gate opens</h2>
-        <p>DOPPEL membership is built in three tiers, so you buy the layer you actually use — the atlas, the reconstructions, or the full desk. Membership opens with the first cohort; until then, every tier is a waitlist seat.</p>
-      </div>
-      <div class="tiers">
-        <article class="tier" data-reveal>
-          <div class="tier-top"><span class="tier-name">OBSERVER</span></div>
-          <h3>Read the atlas</h3>
-          <p class="tier-sub">Know who is actually skilled on Polymarket — and who is just loud.</p>
-          <p class="tier-price"><b>Founding pricing</b> — announced to the waitlist</p>
-          <ul>
-            <li>Operator leaderboards with point-in-time skill scores</li>
-            <li>Market flow digests — every fill labeled informed, neutral, or retail</li>
-            <li>Category heat maps across crypto windows and sports</li>
-            <li>The build log — gate results and status changes as they land</li>
-          </ul>
-          <a class="btn btn-ghost" href="mailto:hello@innait.ai?subject=DOPPEL%20early%20access%20%E2%80%94%20OBSERVER">Request early access</a>
-        </article>
-        <article class="tier featured" data-reveal>
-          <div class="tier-top"><span class="tier-name">OPERATOR</span><span class="tier-badge">The flagship tier</span></div>
-          <h3>Get the strategies</h3>
-          <p class="tier-sub">The full reconstruction — the rule, the criteria, the confidence — for every operator DOPPEL inverts.</p>
-          <p class="tier-price"><b>Founding pricing</b> — announced to the waitlist</p>
-          <ul>
-            <li class="plus">Everything in Observer, plus:</li>
-            <li>Full strategy reconstructions — rules, criteria, and confidence, per category</li>
-            <li>Complete operator dossiers: mechanism fingerprint and wallet-cluster map</li>
-            <li>New-reconstruction alerts the moment a new operator is inverted</li>
-            <li>Reconstruction updates when a rule decays, shifts, or is revised</li>
-          </ul>
-          <a class="btn btn-primary" href="mailto:hello@innait.ai?subject=DOPPEL%20early%20access%20%E2%80%94%20OPERATOR">Request early access</a>
-        </article>
-        <article class="tier" data-reveal>
-          <div class="tier-top"><span class="tier-name">DESK</span></div>
-          <h3>Run the gated feed</h3>
-          <p class="tier-sub">For traders who want the strategies that survive the gate — and the evidence behind every one.</p>
-          <p class="tier-price"><b>Founding pricing</b> — announced to the waitlist</p>
-          <ul>
-            <li class="plus">Everything in Operator, plus:</li>
-            <li>The gated strategy feed — every strategy that passes its preregistered gate, with the full trial record</li>
-            <li>Paper-trial results in real time: preregistrations, markouts, kill-rule status</li>
-            <li>Sentinel alerts — decay warnings and auto-demotions as they happen</li>
-            <li>Cohort briefings with the Innait desk</li>
-          </ul>
-          <a class="btn btn-ghost" href="mailto:hello@innait.ai?subject=DOPPEL%20early%20access%20%E2%80%94%20DESK">Request early access</a>
-        </article>
-      </div>
-      <p class="tiers-note" data-reveal><b>Nothing is billed today.</b> DOPPEL is pre-launch — there is no checkout and no charge. Founding pricing is announced to the waitlist before each cohort opens, and founding members keep the terms they join on.</p>
-    </div>
-  </section>
-
   <!-- ================= EARLY ACCESS ================= -->
-  <section id="access" class="flush">
+  <section id="early-access" class="flush">
     <div class="wrap">
       <div class="access" data-reveal>
-        <p class="kicker"><span class="idx">08 ·</span> Early access</p>
-        <h2>Early access opens in cohorts</h2>
-        <p class="lede" style="font-size:var(--fs-body)">DOPPEL opens to a small cohort at a time, as capacity allows — and the first cohort opens when the first strategy passes its gate, not before. Joining the waitlist costs one email.</p>
+        <p class="kicker"><span class="idx">05 ·</span> Early access</p>
+        <h2>Join early access</h2>
+        <p class="lede" style="font-size:var(--fs-body)">DOPPEL opens to a small cohort at a time — and the first cohort opens when the first strategy passes its gate, not before. Joining the list takes one email address.</p>
         <div class="gets">
-          <div class="get"><span class="n">01</span><h3>First access at the first pass</h3><p>When a strategy clears its gate, cohort members are the first in — with the full preregistered trial record published alongside it.</p></div>
-          <div class="get"><span class="n">02</span><h3>Founding-member terms</h3><p>Pricing is announced to the waitlist before it appears anywhere else, and founding members keep the terms they join on.</p></div>
-          <div class="get"><span class="n">03</span><h3>The build log, unfiltered</h3><p>Gate results as they land — passes and failures alike — plus sample reconstructions like the one above, as the atlas learns new operators.</p></div>
+          <div class="get"><span class="n">01</span><h3>A sample report in your inbox</h3><p>Reconstructions in the format above, as the atlas learns new operators — the evidence, not a pitch.</p></div>
+          <div class="get"><span class="n">02</span><h3>Research updates as the registry grows</h3><p>Every published verdict — passes, failures, and abstentions — with the trial record attached.</p></div>
+          <div class="get"><span class="n">03</span><h3>First access at the first pass</h3><p>When a strategy clears its gate, the list is invited first, before any public opening.</p></div>
         </div>
-        <a class="btn btn-primary" href="mailto:hello@innait.ai?subject=DOPPEL%20early%20access">Request early access</a>
-        <p class="cta-note">What happens next: your email opens with the subject set. We reply when a cohort opens. No wallet connection, no payment, no keys — ever.</p>
+
+        <form class="ea-form" id="eaForm" action="https://formsubmit.co/hello@innait.ai" method="POST">
+          <input type="hidden" name="_subject" value="DOPPEL early access">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_next" value="https://innait.ai/#early-access">
+          <label class="skip" for="eaEmail">Email address</label>
+          <input type="email" id="eaEmail" name="email" placeholder="you@example.com" autocomplete="email" required>
+          <button class="btn btn-primary" type="submit" id="eaSubmit">Join early access</button>
+        </form>
+        <div class="ea-error" id="eaError" role="alert" hidden>
+          <span id="eaErrorText">That didn't go through.</span>
+          Or email us directly at <a href="mailto:hello@innait.ai?subject=DOPPEL%20early%20access">hello@innait.ai</a>.
+        </div>
+        <div class="ea-confirm" id="eaConfirm" hidden>
+          <h3 tabindex="-1" id="eaConfirmHead">You're on the list.</h3>
+          <p>What happens next: your sample report and research updates arrive by email as the registry grows. When a strategy passes its gate, the list hears it first — with the full preregistered trial record attached. Cohorts open at the first gate pass, not before.</p>
+          <div class="ea-interest" id="eaInterest">
+            <p class="q">One optional question: what are you here for?</p>
+            <p class="sub2">It only changes which updates we weight toward you. Skipping costs nothing.</p>
+            <div class="interest-btns">
+              <button type="button" class="btn btn-ghost" data-interest="Wallet research">Wallet research</button>
+              <button type="button" class="btn btn-ghost" data-interest="Strategy reports">Strategy reports</button>
+              <button type="button" class="btn btn-ghost" data-interest="The gated feed">The gated feed</button>
+            </div>
+            <p class="interest-thanks" id="eaInterestThanks" hidden></p>
+          </div>
+        </div>
+        <p class="privacy-note"><b>Privacy:</b> your email is used only to send DOPPEL sample reports, research updates, and cohort invitations. We don't sell addresses, and every email carries an unsubscribe. <b>No payment. No wallet connection. No keys — ever.</b> Anyone who asks for your keys is not us.</p>
       </div>
     </div>
   </section>
@@ -740,25 +806,25 @@ lag tax / month        =  shares × slippage × trades ÷ 100</pre>
   <section id="faq" class="flush">
     <div class="wrap">
       <div class="sec-head" data-reveal>
-        <p class="kicker"><span class="idx">09 ·</span> Questions</p>
+        <p class="kicker"><span class="idx">06 ·</span> Questions</p>
         <h2>Asked the way you'd ask them</h2>
       </div>
       <div class="faq">
         <details data-reveal>
           <summary>This sounds too good to be true.</summary>
-          <p>Parts of this category's pitch are — so judge us on the record instead of the copy. Here is the record, plainly: <strong>zero strategies have passed our gates.</strong> Nothing trades live. Nothing is billed today — there is no checkout on this page. The gate registry above is the entire pitch, and right now it is empty, because the gate stays shut until a strategy earns its way through it. If that record doesn't persuade you, no paragraph we could write should.</p>
+          <p>Parts of this category's pitch are — so judge us on the record instead of the copy. Here is the record, plainly: <strong>zero strategies have passed our gates, and zero trials have been published.</strong> Nothing trades live. Nothing is billed today — there is no checkout on this page. The gate registry above is the entire pitch, and right now it is empty, because no trial has completed yet. If that record doesn't persuade you, no paragraph we could write should.</p>
         </details>
         <details data-reveal>
           <summary>How many strategies have passed your gates?</summary>
-          <p>Zero. Not "none we're ready to announce" — zero, as of today. The registry above will show the first pass the day it happens, with the preregistered trial record attached, and failures and demotions will be published at the same weight. We would rather show you an empty register than a decorated one.</p>
+          <p>Zero. Not "none we're ready to announce" — zero, as of November 28, 2026. The registry above will show the first verdict the day a trial completes, with the preregistered trial record attached, and failures and abstentions will be published at the same weight as passes. We would rather show you an empty register than a decorated one.</p>
         </details>
         <details data-reveal>
           <summary>Is this copy trading?</summary>
-          <p>No — it's the opposite mechanism. Copy trading reacts to a skilled trader's fills after they print, which makes the copier structurally late and predictable — and the wallets ranked highest to copy are ranked by popularity, not performance. DOPPEL reconstructs the operator's rule from the information they had when they acted, then fires on the same trigger, in the same seconds. You trade as their peer, not their echo. We tested copying in our own preregistered trials: per-wallet copy tests failed our gates, and DOPPEL's design removes them entirely.</p>
+          <p>No — it's the opposite mechanism. Copy trading reacts to a skilled trader's fills after they print, which makes the copier structurally late and predictable — and the wallets ranked highest to copy are ranked by popularity, not performance. DOPPEL instead reconstructs the operator's rule from the information they had when they acted, so a strategy can act on the same trigger the operator acted on, rather than on their fill. That is the design; today, every reconstruction runs in preregistered paper trials only. We tested copying in our own preregistered trials: per-wallet copy tests failed our gates, and DOPPEL's design removes them entirely.</p>
         </details>
         <details data-reveal>
           <summary>What would make me cancel?</summary>
-          <p>The honest answers. The gate goes quiet: if no strategy is passing, the gated feed has nothing new to sell you, and we will say so rather than fill it. Or a strategy decays: the sentinel demotes it automatically when its markouts say the edge is gone, and the demotion is published on the register, not whispered. Either way, the same record that would have sold you the membership is the record that tells you to leave.</p>
+          <p>The honest answers. The gate goes quiet: if no strategy is passing, there is nothing new to sell you, and we will say so rather than fill the silence. Or a strategy decays: the sentinel demotes it automatically when its markouts say the edge is gone, and the demotion is published on the register, not whispered. Either way, the same record that would have sold you the membership is the record that tells you to leave.</p>
         </details>
         <details data-reveal>
           <summary>Is DOPPEL live? Can I use it today?</summary>
@@ -766,19 +832,19 @@ lag tax / month        =  shares × slippage × trades ÷ 100</pre>
         </details>
         <details data-reveal>
           <summary>Which venues does DOPPEL trade?</summary>
-          <p>Execution is US venues only: Polymarket US and Kalshi. Polymarket international is a read-only data source — every fill there is public, and DOPPEL uses that public record as its sensor. DOPPEL never places trades on the international venue.</p>
+          <p>Today, none — live trading is off. By design, execution is US venues only: Polymarket US and Kalshi, and only after a strategy passes its gate and the owner arms it. Polymarket international is a read-only data source — every fill there is public, and DOPPEL uses that public record as its sensor. DOPPEL never places trades on the international venue.</p>
         </details>
         <details data-reveal>
           <summary>What will it cost?</summary>
-          <p>Pricing hasn't been announced, and we won't invent a number to fill this space. Membership comes in three tiers — Observer, Operator, and Desk — and founding pricing will be announced to the waitlist first, before each cohort opens. Founding members keep the founding-member terms they join on.</p>
+          <p>Joining the early-access list is free, and pricing hasn't been announced — we won't invent a number to fill this space. Membership terms will be announced to the list first, before the first cohort opens, and founding members keep the terms they join on.</p>
         </details>
         <details data-reveal>
           <summary>Why not just use a wallet tracker?</summary>
-          <p>Trackers are historians: they show what a wallet did, after it did it. That's genuinely useful for research — and useless for timing, because the fill is the end of the trade, not the beginning. DOPPEL answers the question trackers can't: <em>why</em> did they trade — what rule, fired on what information — and then runs that rule itself, gated and monitored.</p>
+          <p>Trackers are historians: they show what a wallet did, after it did it. That's genuinely useful for research — and useless for timing, because the fill is the end of the trade, not the beginning. DOPPEL answers the question trackers can't: <em>why</em> did they trade — what rule, fired on what information — and then tests that rule itself, gated and monitored.</p>
         </details>
         <details data-reveal>
           <summary>Do you need my wallet or keys?</summary>
-          <p>No. Joining the waitlist is one email. We will never ask for your private keys or seed phrase — anyone who does is not us. When live access exists, it works through your own venue accounts, under your control; live trading is armed by the owner, never switched on silently.</p>
+          <p>No. Joining the list is one email address. We will never ask for your private keys or seed phrase — anyone who does is not us. When live access exists, it works through your own venue accounts, under your control; live trading is armed by the owner, never switched on silently.</p>
         </details>
       </div>
     </div>
@@ -792,32 +858,59 @@ lag tax / month        =  shares × slippage × trades ÷ 100</pre>
       <div class="foot-brand">
         <span class="word">INN<b>AI</b>T</span>
         <p class="foot-product"><b>DOPPE<i>L</i></b> is a product of Innait</p>
-        <p class="foot-meta">Innait · Klamath Falls, Oregon · <a href="mailto:hello@innait.ai">hello@innait.ai</a></p>
+        <p class="foot-meta">Innait · Klamath Falls, Oregon · hello@innait.ai</p>
       </div>
       <ul class="foot-links">
-        <li><a href="#thesis">Thesis</a></li>
-        <li><a href="#how">How it works</a></li>
-        <li><a href="#engine">The engine</a></li>
-        <li><a href="#calculator">Copy-cost calculator</a></li>
-        <li><a href="#plans">Membership</a></li>
+        <li><a href="#report">Sample report</a></li>
+        <li><a href="#method">Method</a></li>
         <li><a href="#status">Gate registry</a></li>
-        <li><a href="#access">Early access</a></li>
-        <li><a href="/check/">Innait tracking self-check</a></li>
-        <li><a href="/assessment/">The INNAIT assessment</a></li>
+        <li><a href="#calculator">Copy-cost calculator</a></li>
+        <li><a href="#early-access">Early access</a></li>
+        <li><a href="#faq">FAQ</a></li>
       </ul>
     </div>
     <p class="foot-risk">DOPPEL is a research system in pre-launch. No strategy has passed its promotion gates and nothing on this page is a claim of trading performance — past or future. Sample artifacts are labeled as illustrative. Prediction markets involve substantial risk of loss; nothing here is financial advice. Polymarket international data referenced is public market data, used read-only.</p>
   </div>
 </footer>
 
-<div class="sticky-cta">
-  <a class="btn btn-primary" href="mailto:hello@innait.ai?subject=DOPPEL%20early%20access">Request early access</a>
-  <a class="btn btn-ghost" href="#how">How it works</a>
+<div class="sticky-cta" id="stickyCta" aria-hidden="true">
+  <div class="wrap sticky-in">
+    <span class="sticky-txt">DOPPEL is pre-launch — cohorts open at the first gate pass.</span>
+    <a class="btn btn-primary" href="#early-access" data-cta="sticky">Join early access</a>
+  </div>
 </div>
 
 <script>
 (function(){
-  // Mobile nav — progressive enhancement; without JS the nav stays visible/stacked.
+  // ---------- Funnel analytics ----------
+  // Events are queued on window.dataLayer and counted in localStorage.
+  // WIRING NOTE: connecting a hosted analytics backend (e.g. Plausible or GA)
+  // is the one remaining step and needs Derek's go-ahead. Email addresses are
+  // NEVER included in any event payload — events carry only the event name,
+  // a CTA placement tag, and a device class.
+  window.dataLayer = window.dataLayer || [];
+  var funnelKey = 'doppelFunnel.v1';
+  window.doppelTrack = function(event, props){
+    var payload = { event: event };
+    if (props) { for (var k in props) { payload[k] = props[k]; } }
+    payload.device = window.innerWidth < 768 ? 'mobile' : 'desktop';
+    window.dataLayer.push(payload);
+    try {
+      var counts = JSON.parse(localStorage.getItem(funnelKey) || '{}');
+      counts[event] = (counts[event] || 0) + 1;
+      localStorage.setItem(funnelKey, JSON.stringify(counts));
+    } catch (e) {}
+  };
+  var lastPlacement = 'direct';
+  window.doppelPlacement = function(){ return lastPlacement; };
+  document.addEventListener('click', function(e){
+    var cta = e.target.closest('a[data-cta]');
+    if (cta) lastPlacement = cta.getAttribute('data-cta');
+    var sample = e.target.closest('a[data-sample]');
+    if (sample) window.doppelTrack('sample_opened', { placement: sample.getAttribute('data-sample') });
+  });
+
+  // ---------- Mobile nav ----------
   var toggle = document.getElementById('navToggle');
   var nav = document.getElementById('mainNav');
   if (toggle && nav) {
@@ -839,7 +932,8 @@ lag tax / month        =  shares × slippage × trades ÷ 100</pre>
       }
     });
   }
-  // Scroll reveal
+
+  // ---------- Scroll reveal ----------
   var items = document.querySelectorAll('[data-reveal]');
   if ('IntersectionObserver' in window && items.length) {
     var io = new IntersectionObserver(function(entries){
@@ -851,20 +945,52 @@ lag tax / month        =  shares × slippage × trades ÷ 100</pre>
   } else {
     items.forEach(function(el){ el.classList.add('in'); });
   }
+
+  // ---------- sample_opened on scroll into the report ----------
+  var report = document.getElementById('report');
+  if (report && 'IntersectionObserver' in window) {
+    var so = new IntersectionObserver(function(entries){
+      if (entries[0].isIntersecting) {
+        window.doppelTrack('sample_opened', { placement: 'scroll' });
+        so.disconnect();
+      }
+    }, {threshold: 0.2});
+    so.observe(report);
+  }
+
+  // ---------- Sticky CTA: only after the hero CTA scrolls away ----------
+  var sticky = document.getElementById('stickyCta');
+  var heroCtas = document.getElementById('heroCtas');
+  if (sticky && heroCtas && 'IntersectionObserver' in window) {
+    var st = new IntersectionObserver(function(entries){
+      var show = !entries[0].isIntersecting;
+      sticky.classList.toggle('show', show);
+      sticky.setAttribute('aria-hidden', show ? 'false' : 'true');
+    }, {threshold: 0});
+    st.observe(heroCtas);
+  } else if (sticky) {
+    sticky.classList.add('show');
+    sticky.setAttribute('aria-hidden', 'false');
+  }
 })();
 </script>
 <script>
 (function(){
   // Copy-cost calculator — the visitor's own inputs; the formula is printed beside it on the page.
+  // Lead output is the modeled cost per trade (the lag tax); monthly projections live in the expanded view.
   var stake = document.getElementById('ccStake'),
       trades = document.getElementById('ccTrades'),
       slip = document.getElementById('ccSlip'),
       edge = document.getElementById('ccEdge'),
+      outTaxTrade = document.getElementById('ccTaxTrade'),
+      outReplayTrade = document.getElementById('ccReplayTrade'),
+      outRealTrade = document.getElementById('ccRealTrade'),
+      realTradeWrap = document.getElementById('ccRealTradeWrap'),
       outReplay = document.getElementById('ccReplay'),
       outReal = document.getElementById('ccReal'),
       outTax = document.getElementById('ccTax'),
       realWrap = document.getElementById('ccRealWrap');
-  if (!stake || !trades || !slip || !edge || !outReplay || !outReal || !outTax) return;
+  if (!stake || !trades || !slip || !edge || !outTaxTrade || !outReplay || !outReal || !outTax) return;
   function num(el){
     var v = parseFloat(el.value);
     if (isNaN(v) || v < 0) v = 0;
@@ -879,19 +1005,122 @@ lag tax / month        =  shares × slippage × trades ÷ 100</pre>
   function calc(){
     var shares = num(stake) / 0.5;              // average entry price 50¢ → 2 shares per $1
     var t = num(trades), s = num(slip), e = num(edge);
-    var replay = shares * e * t / 100;
-    var real = shares * (e - s) * t / 100;
-    var tax = shares * s * t / 100;
-    outReplay.textContent = signed(replay);
-    outReal.textContent = signed(real);
-    outTax.textContent = fmt(tax);
-    if (realWrap) realWrap.classList.toggle('neg', real < 0);
+    var taxTrade = shares * s / 100;
+    var replayTrade = shares * e / 100;
+    var realTrade = shares * (e - s) / 100;
+    outTaxTrade.textContent = fmt(taxTrade);
+    outReplayTrade.textContent = signed(replayTrade);
+    outRealTrade.textContent = signed(realTrade);
+    if (realTradeWrap) realTradeWrap.classList.toggle('neg', realTrade < 0);
+    outReplay.textContent = signed(replayTrade * t);
+    outReal.textContent = signed(realTrade * t);
+    outTax.textContent = fmt(taxTrade * t);
+    if (realWrap) realWrap.classList.toggle('neg', realTrade < 0);
   }
   [stake, trades, slip, edge].forEach(function(el){
     el.addEventListener('input', calc);
     el.addEventListener('change', calc);
   });
   calc();
+})();
+</script>
+<script>
+(function(){
+  // Early-access signup — one form for the whole page. A signup counts only
+  // when the endpoint confirms receipt; every failure path offers a retry.
+  var ENDPOINT = 'https://formsubmit.co/ajax/hello@innait.ai';
+  var form = document.getElementById('eaForm');
+  if (!form) return;
+  var email = document.getElementById('eaEmail'),
+      btn = document.getElementById('eaSubmit'),
+      errBox = document.getElementById('eaError'),
+      errText = document.getElementById('eaErrorText'),
+      confirmBox = document.getElementById('eaConfirm'),
+      confirmHead = document.getElementById('eaConfirmHead'),
+      interestBox = document.getElementById('eaInterest'),
+      interestThanks = document.getElementById('eaInterestThanks');
+  var started = false, submitted = false, userEmail = '';
+  function placement(){ return window.doppelPlacement ? window.doppelPlacement() : 'form'; }
+  function markStarted(){
+    if (!started) { started = true; window.doppelTrack('signup_started', { placement: placement() }); }
+  }
+  email.addEventListener('focus', markStarted);
+  email.addEventListener('input', markStarted);
+  function showError(msg){
+    errText.textContent = msg;
+    errBox.hidden = false;
+  }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (submitted) return;
+    var val = (email.value || '').trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)) {
+      window.doppelTrack('signup_failed', { reason: 'validation', placement: placement() });
+      showError('That email address doesn\'t look complete — check it and try again.');
+      email.focus();
+      return;
+    }
+    errBox.hidden = true;
+    btn.disabled = true;
+    email.disabled = true;
+    btn.textContent = 'Joining…';
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 12000) : null;
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ email: val, _subject: 'DOPPEL early access', _template: 'table' }),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function(res){
+      if (timer) clearTimeout(timer);
+      if (!res.ok) { var httpErr = new Error('http'); httpErr.reason = 'http'; throw httpErr; }
+      return res.json().catch(function(){ return {}; });
+    }).then(function(data){
+      if (data && (data.success === 'true' || data.success === true)) {
+        submitted = true;
+        userEmail = val;
+        window.doppelTrack('signup_succeeded', { placement: placement() });
+        form.hidden = true;
+        confirmBox.hidden = false;
+        if (confirmHead) confirmHead.focus();
+      } else {
+        var unconf = new Error('unconfirmed');
+        unconf.reason = 'unconfirmed';
+        throw unconf;
+      }
+    }).catch(function(err){
+      if (timer) clearTimeout(timer);
+      var reason = (err && err.reason) || (err && err.name === 'AbortError' ? 'timeout' : 'network');
+      window.doppelTrack('signup_failed', { reason: reason, placement: placement() });
+      btn.disabled = false;
+      email.disabled = false;
+      btn.textContent = 'Try again';
+      showError('That didn\'t go through — the form service didn\'t confirm receipt, so you are not on the list yet. Check your connection and try again.');
+    });
+  });
+  // Optional post-signup interest question — best-effort second POST; the
+  // answer changes nothing about the signup itself.
+  if (interestBox) {
+    interestBox.addEventListener('click', function(e){
+      var b = e.target.closest('button[data-interest]');
+      if (!b || interestBox.classList.contains('done')) return;
+      var choice = b.getAttribute('data-interest');
+      interestBox.classList.add('done');
+      window.doppelTrack('interest_selected', { interest: choice });
+      interestBox.querySelectorAll('button[data-interest]').forEach(function(x){ x.disabled = true; });
+      if (interestThanks) {
+        interestThanks.textContent = 'Thanks — noted. We\'ll weight your updates toward ' + choice.toLowerCase() + '.';
+        interestThanks.hidden = false;
+      }
+      if (userEmail) {
+        fetch(ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ email: userEmail, interest: choice, _subject: 'DOPPEL early access — interest', _template: 'table' })
+        }).catch(function(){});
+      }
+    });
+  }
 })();
 </script>
 </body>
